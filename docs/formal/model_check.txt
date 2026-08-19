@@ -1,0 +1,14 @@
+EXPLICIT-STATE MODEL CHECK  --  SwapStateMachineV2 product automaton  M_E x M_B
+  reachable states |S|                    : 16
+  transitions |R|                         : 29
+  terminal states                         : ['E4/B2', 'E5/B0', 'E5/B3', 'ES/BS']
+
+  (P1) AG EF Terminal  (deadlock-freedom) : HOLDS
+  (P2) AG (~Terminal => EX true)          : HOLDS
+  (P3) AG ~Contradictory (state sync)     : HOLDS
+  (P4) bounded recovery: diameter k       : 2
+  (P5) AG ~Inconsistent (atomicity)       : HOLDS
+  (RF) race-freedom (P5 over all schedules): HOLDS
+
+  reachable simple paths to terminals     : 16 total  ->  E4/B2=3, E5/B0=2, E5/B3=10, ES/BS=1
+  RESULT: atomicity + deadlock-freedom + race-freedom VERIFIED over all 16 reachable states.

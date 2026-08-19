@@ -1,0 +1,13 @@
+  D-E0.1  R5     fault=Y steps=0 gas=      0 -> ES     resolved cons
+  D-E0.2  R5     fault=Y steps=0 gas=      0 -> ES     resolved cons
+  D-E0.3  R5     fault=Y steps=0 gas=      0 -> E0/B0  OPEN cons
+  D-E0.4  R5     fault=Y steps=1 gas=  31990 -> ES     resolved cons
+  D-E1.1  R1     fault=Y steps=1 gas=  47230 -> E5     resolved cons
+  D-E1.2  R1     fault=Y steps=1 gas=  47218 -> E5     resolved cons
+  D-E1.4  R1     fault=Y steps=1 gas=  47230 -> E5     resolved cons
+  D-E1.3  R1     fault=- steps=1 gas=  47230 -> E5     resolved cons
+  D-E1.5  R1     fault=- steps=1 gas=  47230 -> E5     resolved cons
+  D-E1.6  R3     fault=Y steps=1 gas=  49448 -> E5     resolved cons
+  D-E2.1  R1     fault=Y steps=2 gas= 123199 -> E5     resolved cons
+  D-E2.2  R1     fault=- steps=2 gas= 128100 -> E4     resolved cons
+  D-E2.3  R3     fault=Y steps=3 gas= 160178 -> E4     resolved cons

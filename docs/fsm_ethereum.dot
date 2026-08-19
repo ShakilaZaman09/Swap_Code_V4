@@ -1,0 +1,21 @@
+digraph M {
+rankdir=LR; splines=true; overlap=false;
+nodesep=0.45; ranksep=0.85; labelloc="t"; fontname="Helvetica-Bold"; fontsize=14;
+label="Ethereum automaton  M_E  (happy path + timeout refund)   event [guard] / action";
+node [fontname="Helvetica-Bold", fontsize=12, style="filled", color="#2C3E50", penwidth=1.6];
+edge [fontname="Helvetica", fontsize=9.5, color="#34495E", penwidth=1.4];
+__start [shape=point, width=0.10, color="#2C3E50"];
+__start -> "E0" [label="start", fontsize=9];
+"E0" [label="E0\nProposed", shape=ellipse, fillcolor="#EAF2FB"];
+"E1" [label="E1\nETH Locked", shape=ellipse, fillcolor="#EAF2FB"];
+"E2" [label="E2\nBTC-Lock Mirrored", shape=ellipse, fillcolor="#EAF2FB"];
+"E3" [label="E3\nBTC-Redeem Mirrored", shape=ellipse, fillcolor="#EAF2FB"];
+"E4" [label="E4\nRedeemed", shape=doublecircle, fillcolor="#8ECFA4"];
+"E5" [label="E5\nRefunded", shape=doublecircle, fillcolor="#9DC3E6"];
+"E0" -> "E1" [label="lockEth() / escrow v_E"];
+"E1" -> "E2" [label="mirrorBtcLock()  [SPV proof, H,v_B,T_B match] / record BTC lock"];
+"E2" -> "E3" [label="mirrorBtcRedeem(x)  [SPV proof, sha256(x)=H] / sync secret"];
+"E3" -> "E4" [label="finalizeRedeem() / pay Bob"];
+"E1" -> "E5" [label="refund()  [t>=T_E] / refund Alice (timeout)"];
+"E2" -> "E5" [label="refund()  [t>=T_E] / refund Alice (timeout)"];
+}

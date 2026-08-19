@@ -1,0 +1,73 @@
+% ============================================================================
+%  Cost by initiator direction and settlement path.
+%  Single-column ACM (acmsmall). Requires: booktabs, array, and xcolor loaded
+%  with the [table] option (colortbl).  Colours match tab_direction_cost.tex.
+%
+%  Measured: real Hardhat + Bitcoin Core regtest, solc 0.8.24, optimiser 200
+%  runs, viaIR, EVM cancun, k = 3.  Source: base_vs_full.json.
+% ============================================================================
+\definecolor{swBand}{HTML}{1F4E5F}   % panel band  (deep teal)
+\definecolor{swHead}{HTML}{D9E7EC}   % column header tint
+\definecolor{swRow}{HTML}{EBF2F5}    % row banding
+\definecolor{swKey}{HTML}{DFF0E4}    % highlighted "answer" rows
+\definecolor{swTot}{HTML}{FBEFD6}    % totals
+
+\newcommand{\swPanel}[1]{%
+  \rowcolor{swBand}\multicolumn{3}{@{}l@{}}{%
+    \color{white}\bfseries\hspace{2pt}#1\hspace{2pt}\rule[-2.4pt]{0pt}{10pt}}\\}
+
+\begin{table}[t]
+\centering
+\caption{Ethereum gas by initiator direction and settlement path. In
+ETH\,$\rightarrow$\,BTC the initiator escrows the ether and the secret becomes public on
+Bitcoin; in BTC\,$\rightarrow$\,ETH the initiator locks the HTLC and it becomes public on
+Ethereum. The two cost the same because no guard reads which party initiated:
+\textsf{alice} is whoever escrows and \textsf{bob} whoever locks the HTLC, so direction is
+not observable on-chain and the same sequence executes either way. Completion exceeds
+abort by $4{,}913$ gas ($1.14\%$), all of it in the two steps that differ --- the redeem
+mirror checks the preimage and publishes it, the refund mirror checks the CLTV height.
+Neither path is materially cheaper, so cost asymmetry cannot push a counterparty toward an
+outcome.}
+\label{tab:dir-path-cost}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\arrayrulecolor{swBand}
+\begin{tabular}{@{}%
+  >{\raggedright\arraybackslash}p{0.46\linewidth}%
+  >{\raggedleft\arraybackslash}p{0.23\linewidth}%
+  >{\raggedleft\arraybackslash}p{0.23\linewidth}@{}}
+\toprule
+
+\swPanel{(a)\ \ Total by initiator direction}
+\rowcolor{swHead}
+\textbf{direction} & \textbf{completion} & \multicolumn{1}{r@{}}{\textbf{abort}}\\
+ETH $\rightarrow$ BTC & 435\,478 & 430\,565\\
+\rowcolor{swRow}
+BTC $\rightarrow$ ETH & 435\,478 & 430\,565\\
+\rowcolor{swKey}
+\textbf{difference} & \textbf{0} & \textbf{0}\\
+
+\swPanel{(b)\ \ Per call --- same sequence both directions}
+\rowcolor{swHead}
+\textbf{call} & \textbf{completion} & \multicolumn{1}{r@{}}{\textbf{abort}}\\
+\textsc{propose}          & 138\,239 & 138\,239\\
+\rowcolor{swRow}
+\textsc{lockEth}          &  58\,618 &  58\,618\\
+\textsc{mirrorBtcLock}    & 110\,521 & 110\,521\\
+\rowcolor{swKey}
+\emph{shared prefix}      & \emph{307\,378} & \emph{307\,378}\\
+\textsc{mirrorBtcRedeem}  &  81\,100 & ---\\
+\rowcolor{swRow}
+\textsc{finalizeRedeem}   &  47\,000 & ---\\
+\textsc{mirrorBtcRefund}  & ---      &  77\,770\\
+\rowcolor{swRow}
+\textsc{refund}           & ---      &  45\,417\\
+\rowcolor{swTot}
+\textbf{total}            & \textbf{435\,478} & \textbf{430\,565}\\
+completion $-$ abort      &          & 4\,913\ \small(1.14\%)\\
+
+\bottomrule
+\end{tabular}
+\arrayrulecolor{black}
+\end{table}

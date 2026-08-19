@@ -1,0 +1,42 @@
+# --- secrets: never commit ---
+.env
+.env.local
+*.pem
+*.key
+
+# --- build / generated ---
+# node_modules is a SYMLINK to a sibling checkout in the working tree, so the
+# directory-only pattern would not catch it; both forms are listed.
+node_modules
+node_modules/
+artifacts/
+cache/
+typechain-types/
+__pycache__/
+
+# --- local runtime state ---
+deployments.json
+*.log
+*.bak
+
+# --- OS noise ---
+.DS_Store
+
+# --- manuscripts: never publish ---
+# The papers are prepared for blind review, so a public copy under the author's
+# own account would defeat the anonymity. Result tables and figures are kept;
+# manuscript prose is not.
+paper/
+newpaper/
+New_Result/newpaper/
+New_Result/newpaper_main.pdf
+docs/mirroring_section.pdf
+
+# a stray backup ".env.bak-18453" slipped past "*.bak" — match suffixed forms too
+.env*
+!.env.example
+
+# removed from the public repo at the author's request
+State_Machine_pic/
+New_Result/
+New-Result_version5/

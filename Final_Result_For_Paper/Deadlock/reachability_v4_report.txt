@@ -1,0 +1,8 @@
+V4 deadlock suite — EMPIRICAL reachability over 30 conditions
+  observed states                 : 19
+  observed transitions            : 19
+  terminals                       : ['E4/B2', 'E5/B0', 'E5/B3', 'ES/BS']
+  states with NO path to terminal : none   <- must be none
+  measured recovery diameter      : 3
+  conditions resolved             : 30/30
+  value conserved                 : 30/30

@@ -1,0 +1,30 @@
+id,side,state,cause,trigger,Rk,rollback_path,terminal
+D-E0.1,ETH,E0,vf,malformed invitation,R5,E0->ES,ES
+D-E0.2,ETH,E0,vf,TB>=TE timelock invariant violated,R5,E0->ES,ES
+D-E0.3,ETH,E0,vf,hashlock H collision,R5,E0->ES,ES
+D-E0.4,ETH,E0,ab,Alice abandons (no ETH lock),R5,E0->ES,ES
+D-E1.1,ETH,E1,ab,Bob never locks BTC,R1,E1->E5,E5
+D-E1.2,ETH,E1,ev,Bob BTC lock evicted,R1,E1->E5,E5
+D-E1.3,ETH,E1,vf,funding tx does not fund the agreed HTLC (H or vB),R1,E1->E5,E5
+D-E1.4,ETH,E1,st,SPV proof never submitted,R1,E1->E5,E5
+D-E1.5,ETH,E1,vf,SPV proof malformed,R1,E1->E5,E5
+D-E1.6,ETH,E1,rg,Ethereum reorg invalidates E1,R3->R1,E1->ER->E5,E5
+D-E2.1,ETH,E2,ab/st,Alice never reveals secret (sore-loser),R1,E2->E5,E5
+D-E2.2,ETH,E2,vf,Alice claim wrong preimage; reverts,R1,E2->E5,E5
+D-E2.3,ETH,E2,rg,Bitcoin reorg invalidates lock mirror,R3,E2->ER->E2->E3->E4,E4
+D-E2.4,ETH,E2,rc/bd,boundary race near TB-eps,R4,E2->ED->E4,E4
+D-E3.1,ETH,E3,st/ev,Bob never finalizes; claim tx evicted,R2,E3->E4 (permissionless),E4
+D-E3.2,ETH,E3,rg,reorg eats redeem-mirror evidence,R3,E3->ER->E3->E4,E4
+D-ER.1,ETH,ER,rg,reorg unresolved before TR and b!=B2,R1,ER->E5,E5
+D-ER.2,ETH,ER,rg,reorg unresolved before TR and b==B2,R3->R2,ER->E4,E4
+D-ED.1,ETH,ED,bd,verdict stalls (no admissible evidence),R1,ED->E5,E5
+D-ED.2,ETH,ED,rc,claim presented after the BTC refund (grab-both attempt),R1,ED->E5,E5
+D-B0.1,BTC,B0,ab,Bob abandons (no txB),-,B0 idle; ETH R1,(E5)
+D-B0.2,BTC,B0,vf,funding output is not the agreed P2WSH HTLC,R5,B0->BS,BS
+D-B0.3,BTC,B0,vf,Bob detects invitation mismatch,R5,B0->BS,BS
+D-B1.1,BTC,B1,ab,Alice never claims redeem-leaf,R1,B1->B3 (t>=TB),B3
+D-B1.2,BTC,B1,rg,Bitcoin reorg orphans the B1 lock,R3,B1->(re-mirror canonical)->B1->B2->E4,E4
+D-B1.3,BTC,B1,ev,redeem tx evicted,R1+RBF,B1->B3,B3
+D-B1.4,BTC,B1,vf,Alice claim invalid sig/preimage,R1,B1->B3,B3
+D-B2.1,BTC,B2,ab/st,secret x not relayed to L_E,R2,B2 stable; E2->E3->E4,E4
+D-B2.2,BTC,B2,rg,reorg orphans the redeem-leaf spend,R3,B2->(re-mirror canonical)->B2->E4,E4

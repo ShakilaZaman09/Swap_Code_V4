@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-08-07T19:44:25.355Z",
+  "network": "chainId 31337",
+  "baseContract": "SwapStateMachineBaseV4",
+  "fullContract": "SwapStateMachineV2",
+  "params": {
+    "minConf": 3,
+    "minMargin": 3600,
+    "reorgWindow": 3600
+  },
+  "solc": "0.8.24",
+  "optimizer": {
+    "enabled": true,
+    "runs": 200,
+    "viaIR": true
+  },
+  "evmVersion": "cancun",
+  "correctness": {
+    "base": {
+      "happy": true,
+      "abortB3": true,
+      "refundB0": true
+    },
+    "full": {
+      "happy": true,
+      "abortB3": true,
+      "refundB0": true
+    }
+  },
+  "stateNotes": {
+    "refund": "abort path: measured at (E2,B3), i.e. AFTER mirrorBtcRefund. Under C9 this is V4's only refund route once a BTC HTLC has been mirrored.",
+    "refundNoBtcLock": "the other C9 exit: b == B0 at t >= T_E, no BTC HTLC ever mirrored. Direct analogue of the refund row v2 measured.",
+    "mirrorBtcRefund": "B1 -> B3. V4-only prerequisite of the abort path; v2's refund was timeout-carried and needed no such evidence."
+  },
+  "order": [
+    "propose",
+    "lockEth",
+    "mirrorBtcLock",
+    "mirrorBtcRedeem",
+    "finalizeRedeem",
+    "mirrorBtcRefund",
+    "refund",
+    "refundNoBtcLock"
+  ],
+  "base": {
+    "propose": 137280,
+    "lockEth": 31261,
+    "mirrorBtcLock": 87096,
+    "mirrorBtcRedeem": 57893,
+    "finalizeRedeem": 42976,
+    "mirrorBtcRefund": 54904,
+    "refund": 41112,
+    "refundNoBtcLock": 43274
+  },
+  "full": {
+    "propose": 138239,
+    "lockEth": 58618,
+    "mirrorBtcLock": 110521,
+    "mirrorBtcRedeem": 81100,
+    "finalizeRedeem": 47000,
+    "mirrorBtcRefund": 77770,
+    "refund": 45417,
+    "refundNoBtcLock": 47230
+  },
+  "delta": {
+    "propose": 959,
+    "lockEth": 27357,
+    "mirrorBtcLock": 23425,
+    "mirrorBtcRedeem": 23207,
+    "finalizeRedeem": 4024,
+    "mirrorBtcRefund": 22866,
+    "refund": 4305,
+    "refundNoBtcLock": 3956
+  },
+  "happyTotal": {
+    "base": 219226,
+    "full": 297239,
+    "delta": 78013
+  },
+  "happyTotalInclPropose": {
+    "base": 356506,
+    "full": 435478,
+    "delta": 78972
+  },
+  "deploy": {
+    "BTCMirror": 654595,
+    "SwapStateMachineBaseV4": 1840535,
+    "SwapStateMachineV2": 3151604
+  }
+}

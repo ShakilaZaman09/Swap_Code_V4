@@ -1,0 +1,24 @@
+AUDIT  --  reachability_model_v4_annotated.dot  vs  the TLC model check
+==============================================================================
+
+The figure is parsed from the .dot it was rendered from; the ground truth is
+TLC's own state dump. Every check below can fail.
+
+  nodes drawn                :  19   TLC projected:  19   OK
+  terminals doubled          :   4   TLC finals   :   4   OK
+  edges drawn                :  52   TLC projected:  52   OK
+  edge labels                :  52/52 agree     OK
+  heavy border = live run    :  19   run occupied :  19   OK
+  green = fault-free path    :   4   true path    :   4   OK
+      E0/B0->E1/B0 , E1/B0->E2/B1 , E2/B1->E3/B2 , E3/B2->E4/B2
+
+  CAPTION: none in the figure; the numbers live in the LaTeX caption
+
+NOTES  (presentation, not correctness)
+  - the legend offers a 'model only' category, but the live run occupied all 19 drawn states, so no node is in it. The distinction is real in the data and empty in this picture.
+  - the 5 'R3b restore' edges are drawn like every other recovery edge, although the caption's own bound excludes them (they need the orphaned block back, which no party can force). Nothing is overstated -- the caption reports both numbers -- but the exclusion is not visible.
+
+==============================================================================
+VERDICT: PASS — the figure draws exactly the automaton TLC verified, its terminals and edge
+   labels are right, its heavy borders match the live run, and every number in
+   its caption is confirmed.

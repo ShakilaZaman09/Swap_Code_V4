@@ -1,0 +1,24 @@
+{
+  "states": 16,
+  "transitions": 29,
+  "terminals": [
+    "E4/B2",
+    "E5/B0",
+    "E5/B3",
+    "ES/BS"
+  ],
+  "P1_deadlock_free": true,
+  "P2_no_sink": true,
+  "P3_state_sync_wellformed": true,
+  "P4_diameter": 2,
+  "P5_atomicity_no_grabboth": true,
+  "RF_race_free": true,
+  "grab_both_reachable": false,
+  "paths_to_terminals": {
+    "E4/B2": 3,
+    "E5/B0": 2,
+    "E5/B3": 10,
+    "ES/BS": 1
+  },
+  "verified": true
+}

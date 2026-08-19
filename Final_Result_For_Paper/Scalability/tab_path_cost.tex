@@ -1,0 +1,69 @@
+% ============================================================================
+%  Completion vs abort path cost, initiator direction.
+%  Single-column ACM (acmsmall). Requires: booktabs, xcolor with the [table]
+%  option (colortbl), array.  Colours match tab_direction_cost.tex.
+%
+%  Measured: real Hardhat + Bitcoin Core regtest run, solc 0.8.24, optimiser
+%  200 runs, viaIR, EVM cancun, k = 3.  Source: base_vs_full.json.
+% ============================================================================
+\definecolor{swBand}{HTML}{1F4E5F}
+\definecolor{swHead}{HTML}{D9E7EC}
+\definecolor{swRow}{HTML}{EBF2F5}
+\definecolor{swTot}{HTML}{FBEFD6}
+\definecolor{swKey}{HTML}{DFF0E4}
+
+\begin{table}[t]
+\centering
+\caption{Ethereum gas for the two settlement paths, initiator direction. The first
+three calls are shared; the paths diverge only at the evidence step. Completion costs
+$4{,}913$ gas more than abort ($1.14\%$), all of it in the two steps that differ: the
+redeem mirror checks the preimage and publishes it, where the refund mirror checks the
+CLTV height instead. Neither path is materially cheaper, so cost asymmetry cannot be
+used to push a counterparty toward one outcome. Both initiator directions execute this
+same sequence at these same costs: the escrow is held on Ethereum and every settlement
+fact is a Bitcoin fact, and no guard in the contract reads which party initiated --
+\textsf{alice} denotes whoever escrows and \textsf{bob} whoever locks the HTLC, so
+direction is not observable on-chain. What differs between directions is only the
+off-chain choreography, which consumes no gas here.}
+\label{tab:path-cost}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\arrayrulecolor{swBand}
+\begin{tabular}{@{}%
+  >{\raggedright\arraybackslash}p{0.40\linewidth}%
+  >{\raggedleft\arraybackslash}p{0.26\linewidth}%
+  >{\raggedleft\arraybackslash}p{0.26\linewidth}@{}}
+\toprule
+\rowcolor{swHead}
+\textbf{call} & \textbf{completion} & \multicolumn{1}{r@{}}{\textbf{abort}}\\
+\rowcolor{swHead}
+\multicolumn{3}{@{}l@{}}{\footnotesize\itshape identical for initiator-on-ETH and
+initiator-on-BTC}\\
+\midrule
+\textsc{propose}          & 138\,239 & 138\,239\\
+\rowcolor{swRow}
+\textsc{lockEth}          &  58\,618 &  58\,618\\
+\textsc{mirrorBtcLock}    & 110\,521 & 110\,521\\
+\rowcolor{swKey}
+\multicolumn{1}{@{}l}{\emph{shared prefix}} & \emph{307\,378} & \emph{307\,378}\\
+\midrule
+\textsc{mirrorBtcRedeem}  &  81\,100 & ---\\
+\rowcolor{swRow}
+\textsc{finalizeRedeem}   &  47\,000 & ---\\
+\textsc{mirrorBtcRefund}  & ---      &  77\,770\\
+\rowcolor{swRow}
+\textsc{refund}           & ---      &  45\,417\\
+\midrule
+\rowcolor{swTot}
+\textbf{total}            & \textbf{435\,478} & \textbf{430\,565}\\
+\multicolumn{2}{@{}l}{difference} & 4\,913\ \ (1.14\%)\\
+\midrule
+\multicolumn{3}{@{}p{0.94\linewidth}@{}}{\footnotesize
+Abort with no Bitcoin leg --- the responder never funds, so nothing is mirrored and the
+initiator withdraws at $T_E$: \textsc{propose}\,+\,\textsc{lockEth}\,+\,\textsc{refund}
+$=$ \textbf{244\,087} gas.}\\
+\bottomrule
+\end{tabular}
+\arrayrulecolor{black}
+\end{table}

@@ -1,0 +1,371 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{parskip}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue!50!black, urlcolor=blue!50!black}
+
+\definecolor{codebg}{rgb}{0.975,0.975,0.97}
+\definecolor{kw}{rgb}{0.10,0.10,0.60}
+\definecolor{cmt}{rgb}{0.30,0.50,0.30}
+\definecolor{str}{rgb}{0.60,0.20,0.20}
+\definecolor{num}{rgb}{0.5,0.5,0.5}
+
+\lstdefinelanguage{Solidity}{
+  morekeywords={pragma,solidity,import,contract,library,interface,function,external,public,private,internal,view,pure,payable,returns,return,require,emit,event,struct,enum,mapping,address,uint256,uint8,bytes32,bytes,bool,string,memory,storage,calldata,immutable,constant,modifier,constructor,if,else,for,while,true,false,this,msg,block,indexed,is,new,hours,abi},
+  morecomment=[l]{//}, morecomment=[s]{/*}{*/}, morestring=[b]", sensitive=true}
+\lstdefinelanguage{TypeScript}{
+  morekeywords={import,from,export,const,let,var,function,async,await,return,if,else,for,while,new,class,interface,extends,implements,public,private,readonly,type,as,typeof,true,false,null,undefined,this,void,Promise,number,string,boolean,any,Buffer,throw,catch,try,of,in},
+  morecomment=[l]{//}, morecomment=[s]{/*}{*/}, morestring=[b]", morestring=[b]', sensitive=true}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  backgroundcolor=\color{codebg},
+  numbers=left, numberstyle=\tiny\color{num}, numbersep=7pt,
+  breaklines=true, breakatwhitespace=true, showstringspaces=false,
+  keywordstyle=\color{kw}\bfseries, commentstyle=\color{cmt}\itshape, stringstyle=\color{str},
+  frame=single, framesep=3pt, rulecolor=\color{gray!50}, xleftmargin=16pt, tabsize=2,
+  literate={—}{{{-}{-}}}2 {–}{{-}}1 {→}{{$\rightarrow$}}1 {⇄}{{$\leftrightarrows$}}1
+           {⇆}{{$\leftrightarrows$}}1 {≥}{{$\geq$}}1 {≤}{{$\leq$}}1 {×}{{$\times$}}1
+           {✓}{{$\checkmark$}}1 {✗}{{x}}1 {≈}{{$\approx$}}1 {•}{{$\bullet$}}1 {≠}{{$\neq$}}1
+}
+\newcommand{\file}[1]{\subsection{\texttt{#1}}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{\textbf{SwapStateMachineV2 --- Implementation Guide}\\[4pt]
+\large A line-by-line documentation of every contract, library, and script}
+\author{}\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+\section{Overview: how the pieces fit}
+The project implements a state-machine cross-chain atomic swap between
+\textbf{Ethereum} (programmable, the \emph{enforced} side) and \textbf{Bitcoin}
+(scriptless, the \emph{emulated} side). The code has three layers.
+
+\textbf{(1) Solidity (on Ethereum).} Four contracts.
+\code{libraries/BtcMerkle.sol} verifies a Bitcoin Merkle proof; \code{BTCMirror.sol}
+stores Bitcoin block headers and answers ``is this tx in that block?'';
+\code{SwapStateMachineV2.sol} is the swap state machine $\mathcal{M}_E$ that also
+mirrors the Bitcoin state $\mathcal{M}_B$ on-chain; \code{EthLockVerifier.sol} lets
+the Bitcoin side verify the Ethereum lock before committing.
+
+\textbf{(2) Bitcoin harness (TypeScript, \code{src/btc/}).} Talks to a real
+\code{bitcoind} over JSON-RPC (\code{rpc.ts}), builds the P2WSH HTLC and its
+redeem/refund transactions and \code{OP\_RETURN} commitments (\code{htlc.ts}), and
+builds the SPV Merkle proof that Ethereum verifies (\code{merkle.ts}).
+
+\textbf{(3) Orchestration \& tests (\code{scripts/}, \code{test/}).}
+\code{deploy.ts} deploys the three contracts; \code{runSwap.ts} drives the full
+coupled swap end-to-end against Hardhat + \code{bitcoind}; \code{swapV2.test.ts}
+unit-tests the state machine with a mock SPV proof.
+
+\textbf{Data flow of one swap.} Alice \code{propose}s and \code{lockEth} on
+Ethereum ($E_0\!\to\!E_1$). Bob verifies that lock through \code{EthLockVerifier},
+funds a Bitcoin HTLC, and commits the Ethereum \code{stateHash} in an
+\code{OP\_RETURN}. A relayer proves that funding to Ethereum via \code{BTCMirror}
+($E_1\!\to\!E_2$). Alice redeems the BTC (revealing the secret); the redeem is
+mirrored back ($E_2\!\to\!E_3$) or Bob claims directly with the secret; the ETH is
+released ($\to\!E_4$). If anything stalls, timelock refunds (and the reorg/dispute
+paths) return both legs safely.
+
+% ============================================================================
+\section{Part I --- Solidity (the Ethereum side)}
+
+\file{contracts/libraries/BtcMerkle.sol}
+\lstinputlisting[language=Solidity]{../contracts/libraries/BtcMerkle.sol}
+\textbf{Purpose.} Pure functions that reproduce Bitcoin's Merkle-tree math so the
+EVM can check that a transaction id sits under a block's Merkle root.
+\begin{itemize}\itemsep1pt
+\item \code{hash256} (double SHA-256) is Bitcoin's hash: \code{sha256(sha256(x))}.
+Solidity's built-in \code{sha256} is called twice.
+\item \code{\_parent(left,right)} combines two child hashes exactly as Bitcoin
+does: concatenate the 32-byte children and \code{hash256} them.
+\item \code{verify(txidLE, merkleRoot, proof, index)} walks the proof from leaf to
+root. For each sibling in \code{proof}: if the current \code{index} is odd the node
+is a right child, so the parent is \code{\_parent(sibling, h)}; if even it is a left
+child, \code{\_parent(h, sibling)}; then \code{index >>= 1} moves up one level.
+After consuming all siblings it returns whether the computed hash equals
+\code{merkleRoot}. All hashes are in Bitcoin \emph{internal} (little-endian) order.
+\item \code{merkleRootFromHeader(header)} extracts the 32-byte Merkle root from an
+80-byte block header. The header layout is
+version(4)$\,\|\,$prevBlock(32)$\,\|\,$merkleRoot(32)$\,\|\dots$, so the root begins
+at byte 36; the assembly \code{mload(add(header,68))} reads it (32 for the
+\code{bytes} length slot $+$ 36 offset).
+\end{itemize}
+
+\file{contracts/BTCMirror.sol}
+\lstinputlisting[language=Solidity]{../contracts/BTCMirror.sol}
+\textbf{Purpose.} A minimal SPV relay: a relayer submits Bitcoin block headers;
+anyone can then prove a transaction was in a submitted block.
+\begin{itemize}\itemsep1pt
+\item Storage maps a block hash to its Merkle root (\code{merkleRootOf}), height
+(\code{heightOf}), and a ``known'' flag (\code{known}).
+\item \code{submitHeader(header, height)}: requires the header is exactly 80 bytes,
+computes the block hash as \code{hash256(header)}, extracts and stores the Merkle
+root via \code{BtcMerkle.merkleRootFromHeader}, marks the block known, and emits an
+event. \emph{Security note in the file:} for the regtest demo it does not validate
+proof-of-work, so the relayer is trusted to submit honest headers; a production
+deployment must verify PoW and chain continuity.
+\item \code{verifyTx(blockHashLE, txidLE, proof, index)}: looks up the stored root,
+requires the block is known, and delegates to \code{BtcMerkle.verify}. This is the
+single function \code{SwapStateMachineV2} calls to admit any Bitcoin fact.
+\end{itemize}
+
+\file{contracts/SwapStateMachineV2.sol}
+\textbf{Purpose.} The heart of the system: the Ethereum swap automaton
+$\mathcal{M}_E$, which also holds the mirrored Bitcoin automaton $\mathcal{M}_B$ as
+the variable \code{s.b}. We list it in full, then walk every function.
+\lstinputlisting[language=Solidity]{../contracts/SwapStateMachineV2.sol}
+
+\paragraph{Types and storage (lines 54--106).}
+\code{EState} enumerates the nine Ethereum states $E_0\dots E_S$ (values 0--8);
+\code{BState} the six mirrored Bitcoin states $B_0\dots B_S$. \code{Cause} tags a
+transition with the fault class that triggered it (for auditing). The \code{Swap}
+struct is one swap's entire state: the two parties, the two amounts (\code{vE} wei,
+\code{vB} sats), the hashlock \code{H}, the two timelocks \code{TE}/\code{TB}, the
+reorg deadline \code{TR}, the current states \code{e}/\code{b}, the saved
+\code{reorgPrev}, the revealed \code{secret}, the two proven Bitcoin txids, a
+\code{funded} flag, and the last \code{cause}. Storage: \code{btcMirror} (the SPV
+relay, immutable), \code{swaps} (id~$\to$~Swap), \code{hashlockActive} (rejects a
+reused \code{H}), \code{reorgWindow} (how long a reorg hold lasts), and
+\code{\_locked} (the reentrancy flag).
+
+\paragraph{Events, guard, constructor (lines 108--123).}
+Three events log every state change: \code{Transition} (the full $e,b$, cause,
+rollback tag, and operation name), \code{EthStateChanged} (carries the
+\code{stateHash} that the Bitcoin side mirrors), and \code{SecretRevealed}. The
+\code{nonReentrant} modifier is the classic flag lock (set 2 on entry, back to 1 on
+exit) protecting the three value-moving functions. The constructor stores the
+\code{BTCMirror} address.
+
+\paragraph{\code{propose} (128--163) --- setup, $\to E_0$.}
+Loads the swap slot; \code{require} it is empty (no \code{alice}, still $E_0$, no
+\code{H}) so a swap id cannot be overwritten. Writes the agreed terms. Then the
+\emph{R5 pre-commitment checks}: malformed inputs, the timelock invariant
+$T_B\!\ge\!T_E$, a past \code{TE}, or a colliding hashlock each call \code{\_reject}
+and return, sending the swap to $E_S/B_S$. If all pass, it marks \code{H} active,
+sets $E_0/B_0$, sets a one-hour proposal deadline, and emits.
+
+\paragraph{\code{\_reject} (165--170) --- R5.}
+Private helper that drives both legs to the rejection terminals $E_S/B_S$ and logs
+the tag. Because \code{propose} \code{return}s its result, a rejected setup never
+locks funds.
+
+\paragraph{\code{cancelAtE0} (173--179) --- R5 abandon.}
+If Alice proposed but never funded, after the proposal deadline anyone can cancel
+the swap to $E_S$. No funds are at risk (nothing was locked).
+
+\paragraph{\code{lockEth} (184--195) --- $E_0\!\to\!E_1$.}
+\code{payable}. Requires state $E_0$ and unfunded, the caller is \code{alice}, the
+sent \code{msg.value} equals the agreed \code{vE}, and the proposal has not expired.
+Sets \code{funded} and $E_1$, and emits. This is the only place ETH enters the
+contract.
+
+\paragraph{\code{mirrorBtcLock} (199--220) --- $E_1\!\to\!E_2$, $B_0\!\to\!B_1$.}
+The BTC$\to$ETH lock mirror. Requires $E_1$; requires a non-zero txid;
+\emph{verifies the SPV proof} via \code{btcMirror.verifyTx}; then
+\emph{content-checks} the observed lock parameters $(obsH, obsVB, obsTB)$ against
+the agreed $(H, vB, TB)$ --- so the mirror records a real lock of the right amount
+and timelock, not just any included transaction. Stores the txid, advances both
+$e\!\to\!E_2$ and the mirrored $b\!\to\!B_1$.
+
+\paragraph{\code{mirrorBtcRedeem} (227--248) --- $E_2\!\to\!E_3$, $B_1\!\to\!B_2$.}
+The BTC$\to$ETH redeem mirror and the state-synchronization step. Requires $E_2$;
+requires \code{sha256(secret)==H} (the preimage is self-certifying); requires the
+SPV proof of the redeem transaction. Stores the secret and the redeem txid,
+advances $e\!\to\!E_3$ and $b\!\to\!B_2$. Setting $b=B_2$ is what \emph{arms the
+refund guard} (Sec.~below). Emits \code{SecretRevealed}.
+
+\paragraph{\code{finalizeRedeem} (252--256) --- $E_3\!\to\!E_4$, R2.}
+Permissionless. Requires $E_3$ and calls \code{\_payBob}. Anyone may push it; the
+payout is fixed to \code{bob}, so a front-runner cannot redirect it.
+
+\paragraph{\code{redeemWithSecret} (261--269) --- $E_1|E_2\!\to\!E_4$, direct route.}
+The one-transaction liveness path. Requires state $E_1$ or $E_2$ and a valid
+preimage; stores the secret, sets the mirrored $b=B_2$ (the secret \emph{proves} the
+BTC redeem), and pays Bob. Needs no SPV proof, so Bob can always claim the instant
+Alice's Bitcoin redeem makes the secret public.
+
+\paragraph{\code{\_payBob} (271--278).}
+Private. Sets terminal $E_4$, then sends \code{vE} to \code{bob} with a low-level
+\code{call} and requires success. Note the checks-effects-interactions order: the
+state is set to $E_4$ \emph{before} the external call, and \code{nonReentrant}
+guards the public entry points, so a malicious \code{bob} contract cannot re-enter.
+
+\paragraph{\code{refund} (285--292) --- $E_1|E_2\!\to\!E_5$, R1.}
+The timelock refund to Alice, and the \textbf{grab-both guard}. Requires state
+$E_1$ or $E_2$, requires \code{block.timestamp >= TE}, and crucially requires
+\code{s.b != B2}: if the Bitcoin redeem has been mirrored, refund is forbidden and
+Bob must be paid instead. This single \code{require} is what excludes the grab-both
+state.
+
+\paragraph{\code{\_refundAlice} (294--301).} Symmetric to \code{\_payBob}: terminal
+$E_5$, sends \code{vE} back to \code{alice}, same CEI discipline.
+
+\paragraph{\code{mirrorBtcRefund} (305--318) --- $B_1\!\to\!B_3$, R1 (BTC side).}
+Records, under SPV proof and after \code{TB}, that Bob took the native CLTV refund
+on Bitcoin. Purely informational synchronization (rollback evidence); it advances
+only the mirrored \code{b}.
+
+\paragraph{\code{flagReorg} / \code{reorgResume} / \code{reorgEscape} (324--355) --- R3.}
+\code{flagReorg} is \emph{party-restricted} (only \code{alice} or \code{bob}, to
+prevent griefing): from $E_1/E_2/E_3$ it saves the current state in
+\code{reorgPrev}, enters the transient hold $E_R$, and sets the escape deadline
+\code{TR = now + reorgWindow}. \code{reorgResume} (before \code{TR}) returns to the
+saved state --- the reorg cleared. \code{reorgEscape} (at/after \code{TR}, and only
+if \code{b != B2}) refunds Alice --- the hold expired.
+
+\paragraph{\code{openDispute} / \code{resolveDispute} (360--383) --- R4.}
+\code{openDispute} (party-restricted) moves $E_2\!\to\!E_D$. \code{resolveDispute}
+issues a \emph{deterministic verdict}: if a valid preimage is supplied, it pays Bob
+($E_4$); otherwise, once \code{TE} has passed, it refunds Alice ($E_5$). The verdict
+is a function of on-chain evidence, so a stalling party cannot game it.
+
+\paragraph{Views (387--409).}
+\code{stateHash} is the canonical 32-byte commitment to the swap's state (the value
+the Bitcoin side mirrors in an \code{OP\_RETURN}); it hashes the id, both states,
+parties, amounts, hashlock, and timelocks. \code{isTerminal} reports whether the
+Ethereum leg has finished. \code{getSwap} is a convenience getter for scripts and
+tests.
+
+\file{contracts/EthLockVerifier.sol}
+\lstinputlisting[language=Solidity]{../contracts/EthLockVerifier.sol}
+\textbf{Purpose.} The endpoint the Bitcoin-side party queries \emph{before} locking
+BTC, realizing the $B_0\!\to\!B_1$ decision. Bitcoin cannot verify Ethereum, so this
+gives Bob (or a watchtower) a way to confirm, at the source, that Alice's ETH is
+genuinely locked, and to check a commitment decoded from an \code{OP\_RETURN}.
+\begin{itemize}\itemsep1pt
+\item \code{isEthLocked(id)}: reads the swap's state through \code{getSwap} and
+returns true while the ETH is escrowed (states $E_1$, $E_2$, $E_3$) and false
+otherwise (before the lock, or after redeem/refund).
+\item \code{ethLockCommitment(id)}: returns the canonical \code{stateHash} that Bob
+embeds in the Bitcoin \code{OP\_RETURN}.
+\item \code{verify(id, claimed)}: returns true iff \code{claimed} equals the live
+\code{stateHash} --- so a commitment read back from an \code{OP\_RETURN} is accepted
+only if it matches the current Ethereum state.
+\item \code{attest(id)}: emits an event-logged, PoW-independent timestamp of the
+commitment; reverts unless the ETH is actually locked.
+\end{itemize}
+
+% ============================================================================
+\section{Part II --- Bitcoin harness (TypeScript)}
+
+\file{src/config.ts}
+\lstinputlisting[language=TypeScript]{../src/config.ts}
+Reads \code{bitcoind} RPC settings and swap amounts from environment variables
+(with regtest defaults), and names the \code{deployments.json} file. \code{btcRpcConfig}
+carries the URL, user, password, and wallet; \code{btcSwapAmount}/\code{ethSwapAmount}
+are the two legs' amounts.
+
+\file{src/btc/iface.ts}
+\lstinputlisting[language=TypeScript]{../src/btc/iface.ts}
+The \code{IBtcRpc} interface: the minimal set of Bitcoin-node calls the harness
+uses. Both the real JSON-RPC client and any simulator satisfy it structurally, so
+they are interchangeable.
+
+\file{src/btc/rpc.ts}
+\lstinputlisting[language=TypeScript]{../src/btc/rpc.ts}
+A tiny Bitcoin Core JSON-RPC client. \code{call(method, params, useWallet)} POSTs a
+JSON-RPC request (with basic auth) and returns \code{result}, throwing on any error.
+\code{endpoint} routes wallet-scoped calls to \code{/wallet/<name>}. The typed
+helpers (\code{getBlockCount}, \code{getBlockHash}, \code{getBlock},
+\code{getBlockHeader}, \code{sendToAddress}, \code{getRawTransaction},
+\code{sendRawTransaction}, \code{generateToAddress}, \dots) are thin wrappers used
+by the HTLC and Merkle code.
+
+\file{src/btc/merkle.ts}
+\lstinputlisting[language=TypeScript]{../src/btc/merkle.ts}
+Builds the SPV Merkle proof that \code{BTCMirror} verifies on-chain.
+\begin{itemize}\itemsep1pt
+\item \code{hash256} is double SHA-256; \code{reverseHex} flips byte order between
+display (big-endian) and internal (little-endian) forms.
+\item \code{buildMerkleProof(rpc, blockHash, txid)}: fetches the block's txid list,
+finds the target's \code{index}, converts every txid to internal order, and rebuilds
+the tree bottom-up: at each level it records the sibling of the current node into
+\code{proof}, duplicates the last node when the level has odd length (Bitcoin's
+rule), and hashes pairs to form the next level, halving \code{index} each step. It
+also fetches the 80-byte header and its height. It returns everything
+\code{BTCMirror.verifyTx} needs: the internal-order block hash, the header, the
+internal-order txid, the sibling \code{proof}, the \code{index}, and the expected
+root --- all as \code{0x}-hex.
+\end{itemize}
+
+\file{src/btc/htlc.ts}
+\lstinputlisting[language=TypeScript]{../src/btc/htlc.ts}
+Builds the Bitcoin HTLC and its spending transactions with \code{bitcoinjs-lib}.
+\begin{itemize}\itemsep1pt
+\item \code{buildHtlcScript(p)}: compiles the P2WSH redeem script. The \code{OP\_IF}
+branch is the redeem path --- \code{OP\_SHA256 <H> OP\_EQUALVERIFY} then a P2PKH
+check against the redeemer (Alice) --- so spending it requires revealing the
+preimage. The \code{OP\_ELSE} branch is the refund path ---
+\code{<locktime> OP\_CHECKLOCKTIMEVERIFY OP\_DROP} then a P2PKH check against the
+refunder (Bob) --- spendable only after the CLTV height. This one script
+\emph{is} the Bitcoin automaton: its two leaves realize $B_2$ and $B_3$.
+\item \code{htlcFromScript} wraps the script as a P2WSH address to fund.
+\item \code{findHtlcOutput} locates the funding output's index and value.
+\item \code{buildRedeemTx} spends the \code{OP\_IF} leaf: it signs the input and sets
+the witness \code{[sig, pubkey, secret, 0x01, script]} --- the \code{0x01} selects
+the true branch, and \code{secret} satisfies the hashlock. This is the transaction
+that \emph{reveals the secret} on Bitcoin.
+\item \code{buildRefundTx} spends the \code{OP\_ELSE} leaf after the timelock: it sets
+\code{sequence} below \code{0xffffffff} and \code{locktime} to the CLTV height so
+\code{OP\_CHECKLOCKTIMEVERIFY} passes, with witness \code{[sig, pubkey, 0x00 (empty),
+script]} --- the empty selector chooses the false (refund) branch.
+\item \code{extractSecretFromRedeem} pulls the preimage back out of a broadcast
+redeem transaction's witness (position 2).
+\item \code{sendOpReturn} / \code{fundHtlcWithOpReturn} write the 32-byte Ethereum
+\code{stateHash} into a Bitcoin \code{OP\_RETURN} (standalone, or folded into the
+HTLC funding transaction) --- the ETH$\to$BTC commitment. \code{readOpReturn} reads
+it back. \code{getTxVsize} returns a transaction's virtual size for the cost
+measurements.
+\end{itemize}
+
+% ============================================================================
+\section{Part III --- Orchestration and tests}
+
+\file{scripts/common.ts}
+\lstinputlisting[language=TypeScript]{../scripts/common.ts}
+Shared helpers: \code{loadDeployments} reads the deployed addresses;
+\code{ESTATE}/\code{BSTATE} name the nine/six enum values for readable logs;
+\code{newSecret} generates a random 32-byte secret and its SHA-256 hashlock (the
+same hash Bitcoin's \code{OP\_SHA256} uses); \code{printSwap} prints the current
+$\mathcal{M}_E$/$\mathcal{M}_B$ states.
+
+\file{scripts/deploy.ts}
+\lstinputlisting[language=TypeScript]{../scripts/deploy.ts}
+Deploys \code{BTCMirror}, then \code{SwapStateMachineV2} (pointing at the mirror),
+then \code{EthLockVerifier} (pointing at the swap), and writes their addresses to
+\code{deployments.json}.
+
+\file{scripts/runSwap.ts}
+\lstinputlisting[language=TypeScript]{../scripts/runSwap.ts}
+The coupled end-to-end run. It walks both automata in order: \textbf{E0} propose;
+\textbf{E1} \code{lockEth}; \textbf{B0} Bob derives the P2WSH HTLC address;
+\textbf{B1} Bob queries \code{EthLockVerifier.isEthLocked}, funds the HTLC with the
+\code{stateHash} folded into an \code{OP\_RETURN}, and the script reads it back and
+re-verifies it; \textbf{E2} a relayer submits the funding header and calls
+\code{mirrorBtcLock} with the SPV proof and the content parameters; \textbf{B2}
+Alice spends the redeem-leaf, revealing the secret; \textbf{E3} the redeem is
+SPV-mirrored via \code{mirrorBtcRedeem}; \textbf{E4} \code{finalizeRedeem} pays Bob.
+Each step prints the resulting state and the ETH delta to Bob.
+
+\file{test/swapV2.test.ts}
+\lstinputlisting[language=TypeScript]{../test/swapV2.test.ts}
+Unit tests with a \emph{mock} SPV proof: \code{singleTxBlock} registers an 80-byte
+header whose Merkle root equals the txid, so a one-transaction block proof is
+\code{(root=txid, index=0, proof=[])} --- exactly how Bitcoin computes a single-tx
+block's root --- letting the mirror transitions run without a live \code{bitcoind}.
+The twelve tests cover: the happy path via the SPV redeem mirror; the direct route
+(\code{redeemWithSecret}) including from $E_1$; the R1 refund; the \textbf{grab-both
+guard} (no refund once $b=B_2$); the content-checked lock mirror (wrong \code{vB}
+reverts); R5 setup rejection ($T_B\!\ge\!T_E$); R3 reorg hold (resume and escape)
+and its party restriction; R4 dispute verdict (both branches); single-outcome
+atomicity (ETH goes to exactly one party); the \code{EthLockVerifier} lifecycle;
+and wrong-preimage rejection on both redeem routes.
+
+\end{document}

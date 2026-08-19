@@ -1,0 +1,18 @@
+REACHABILITY / DEADLOCK-FREEDOM  --  SwapStateMachineV2 (V4)
+========================================================================
+  reachable states                    : 37
+  transitions                         : 93
+  final states (escrow settled)       : 7
+  states with no enabled transition   : 0   (must be 0)
+  states that cannot reach a final    : 0   (must be 0)
+  recovery diameter                   : 2
+  every state has an incoming edge    : True
+
+  Ethereum states occurring           : ['E0', 'E1', 'E2', 'E3', 'E4', 'E5', 'ED', 'ER', 'ES']
+  Bitcoin  states occurring           : ['B0', 'B1', 'B2', 'B3', 'BR', 'BS']
+
+  ATOMICITY (both must be empty)
+    E5 with B2 (initiator holds both) : none
+    E4 with B3 (responder holds both) : none
+
+  final states: ['E4/B2', 'E4/B2*', 'E5/B0', 'E5/B0*', 'E5/B3', 'E5/B3*', 'ES/BS']

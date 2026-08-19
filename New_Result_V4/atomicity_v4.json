@@ -1,0 +1,2997 @@
+{
+  "summary": {
+    "runs": 300,
+    "grabBothRuns": 0,
+    "withA5": {
+      "runs": 223,
+      "grabBoth": 0
+    },
+    "withoutA5": {
+      "runs": 77,
+      "grabBoth": 0
+    },
+    "totalViolations": 0,
+    "stuckRuns": 146,
+    "terminalHistogram": {
+      "E4/B2": 99,
+      "ED/B1": 42,
+      "E5/B0": 55,
+      "E2/B1": 95,
+      "ER/B1": 9
+    }
+  },
+  "runs": [
+    {
+      "run": 0,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 1,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 2,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 3,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 4,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 5,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 6,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 7,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 8,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 9,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 10,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 11,
+      "intent": "dispute",
+      "a5": false,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 12,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 13,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 14,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 15,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 16,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 17,
+      "intent": "reorgB",
+      "a5": false,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 18,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 19,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 20,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 21,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 22,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 23,
+      "intent": "complete",
+      "a5": false,
+      "noise": [
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 24,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 25,
+      "intent": "refund",
+      "a5": false,
+      "noise": [
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 26,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 27,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 28,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 29,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 30,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 31,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 32,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 33,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 34,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 35,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 36,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 37,
+      "intent": "refund",
+      "a5": false,
+      "noise": [
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 38,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 39,
+      "intent": "reorgE",
+      "a5": false,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 40,
+      "intent": "dispute",
+      "a5": false,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 41,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 42,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 43,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 44,
+      "intent": "reorgE",
+      "a5": false,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 45,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 46,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 47,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 48,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 49,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 50,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 51,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 52,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 53,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 54,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 55,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 56,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 57,
+      "intent": "reorgB",
+      "a5": false,
+      "noise": [
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 58,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 59,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 60,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 61,
+      "intent": "reorgE",
+      "a5": false,
+      "noise": [
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 62,
+      "intent": "complete",
+      "a5": false,
+      "noise": [
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 63,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 64,
+      "intent": "reorgB",
+      "a5": false,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 65,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 66,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 67,
+      "intent": "reorgB",
+      "a5": false,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 68,
+      "intent": "reorgE",
+      "a5": false,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 69,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 70,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 71,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 72,
+      "intent": "refund",
+      "a5": false,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 73,
+      "intent": "refund",
+      "a5": false,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 74,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 75,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 76,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 77,
+      "intent": "complete",
+      "a5": false,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 78,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 79,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 80,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 81,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 82,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 83,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 84,
+      "intent": "reorgB",
+      "a5": false,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 85,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 86,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 87,
+      "intent": "reorgE",
+      "a5": false,
+      "noise": [
+        "flagReorg",
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "ER/B1",
+      "violations": [
+        "LIVENESS:stuck at ER/B1"
+      ]
+    },
+    {
+      "run": 88,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 89,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 90,
+      "intent": "refund",
+      "a5": false,
+      "noise": [
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 91,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 92,
+      "intent": "dispute",
+      "a5": false,
+      "noise": [
+        "A5-violated:redeem never mirrored",
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 93,
+      "intent": "reorgE",
+      "a5": false,
+      "noise": [
+        "flagReorg",
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "ER/B1",
+      "violations": [
+        "LIVENESS:stuck at ER/B1"
+      ]
+    },
+    {
+      "run": 94,
+      "intent": "reorgB",
+      "a5": false,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 95,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 96,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 97,
+      "intent": "complete",
+      "a5": false,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 98,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 99,
+      "intent": "dispute",
+      "a5": false,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 100,
+      "intent": "reorgB",
+      "a5": false,
+      "noise": [
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 101,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 102,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 103,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 104,
+      "intent": "refund",
+      "a5": false,
+      "noise": [
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 105,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 106,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 107,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 108,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 109,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 110,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 111,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 112,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 113,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 114,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 115,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 116,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 117,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 118,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 119,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 120,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 121,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 122,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 123,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 124,
+      "intent": "dispute",
+      "a5": false,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 125,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 126,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 127,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 128,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 129,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 130,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 131,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 132,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 133,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 134,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 135,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 136,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 137,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 138,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 139,
+      "intent": "refund",
+      "a5": false,
+      "noise": [
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 140,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 141,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 142,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 143,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 144,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 145,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 146,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 147,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 148,
+      "intent": "dispute",
+      "a5": false,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 149,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 150,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 151,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 152,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 153,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 154,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 155,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 156,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 157,
+      "intent": "reorgE",
+      "a5": false,
+      "noise": [
+        "flagReorg",
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "ER/B1",
+      "violations": [
+        "LIVENESS:stuck at ER/B1"
+      ]
+    },
+    {
+      "run": 158,
+      "intent": "refund",
+      "a5": false,
+      "noise": [
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 159,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 160,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 161,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 162,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 163,
+      "intent": "reorgE",
+      "a5": false,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 164,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 165,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 166,
+      "intent": "complete",
+      "a5": false,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 167,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 168,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 169,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 170,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 171,
+      "intent": "refund",
+      "a5": false,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 172,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 173,
+      "intent": "complete",
+      "a5": false,
+      "noise": [
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 174,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 175,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 176,
+      "intent": "complete",
+      "a5": false,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 177,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 178,
+      "intent": "dispute",
+      "a5": false,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 179,
+      "intent": "reorgB",
+      "a5": false,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 180,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 181,
+      "intent": "reorgE",
+      "a5": false,
+      "noise": [
+        "flagReorg",
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "ER/B1",
+      "violations": [
+        "LIVENESS:stuck at ER/B1"
+      ]
+    },
+    {
+      "run": 182,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 183,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 184,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 185,
+      "intent": "dispute",
+      "a5": false,
+      "noise": [
+        "A5-violated:redeem never mirrored",
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 186,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 187,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 188,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 189,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 190,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 191,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 192,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 193,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 194,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 195,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 196,
+      "intent": "dispute",
+      "a5": false,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 197,
+      "intent": "complete",
+      "a5": false,
+      "noise": [
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 198,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 199,
+      "intent": "dispute",
+      "a5": false,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 200,
+      "intent": "reorgE",
+      "a5": false,
+      "noise": [
+        "flagReorg",
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "ER/B1",
+      "violations": [
+        "LIVENESS:stuck at ER/B1"
+      ]
+    },
+    {
+      "run": 201,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 202,
+      "intent": "reorgE",
+      "a5": false,
+      "noise": [
+        "flagReorg",
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "ER/B1",
+      "violations": [
+        "LIVENESS:stuck at ER/B1"
+      ]
+    },
+    {
+      "run": 203,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 204,
+      "intent": "complete",
+      "a5": false,
+      "noise": [
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 205,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 206,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 207,
+      "intent": "dispute",
+      "a5": false,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 208,
+      "intent": "dispute",
+      "a5": false,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 209,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 210,
+      "intent": "reorgB",
+      "a5": false,
+      "noise": [
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 211,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 212,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 213,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 214,
+      "intent": "refund",
+      "a5": false,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 215,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 216,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 217,
+      "intent": "refund",
+      "a5": false,
+      "noise": [
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 218,
+      "intent": "reorgB",
+      "a5": false,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 219,
+      "intent": "dispute",
+      "a5": false,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 220,
+      "intent": "reorgB",
+      "a5": false,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 221,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 222,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 223,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 224,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 225,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 226,
+      "intent": "dispute",
+      "a5": false,
+      "noise": [
+        "A5-violated:redeem never mirrored",
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 227,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 228,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 229,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 230,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 231,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 232,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 233,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 234,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 235,
+      "intent": "complete",
+      "a5": false,
+      "noise": [
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 236,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 237,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 238,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 239,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 240,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 241,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 242,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 243,
+      "intent": "refund",
+      "a5": false,
+      "noise": [
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 244,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 245,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 246,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 247,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 248,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 249,
+      "intent": "reorgE",
+      "a5": false,
+      "noise": [
+        "flagReorg",
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "ER/B1",
+      "violations": [
+        "LIVENESS:stuck at ER/B1"
+      ]
+    },
+    {
+      "run": 250,
+      "intent": "dispute",
+      "a5": false,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 251,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 252,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 253,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 254,
+      "intent": "reorgE",
+      "a5": false,
+      "noise": [
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 255,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 256,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 257,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 258,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 259,
+      "intent": "reorgB",
+      "a5": false,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 260,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 261,
+      "intent": "reorgB",
+      "a5": false,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 262,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 263,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 264,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 265,
+      "intent": "dispute",
+      "a5": false,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 266,
+      "intent": "complete",
+      "a5": false,
+      "noise": [
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 267,
+      "intent": "reorgB",
+      "a5": false,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 268,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 269,
+      "intent": "complete",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 270,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 271,
+      "intent": "reorgE",
+      "a5": false,
+      "noise": [
+        "flagReorg",
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "ER/B1",
+      "violations": [
+        "LIVENESS:stuck at ER/B1"
+      ]
+    },
+    {
+      "run": 272,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 273,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 274,
+      "intent": "reorgB",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 275,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 276,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 277,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 278,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 279,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 280,
+      "intent": "refund",
+      "a5": false,
+      "noise": [
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 281,
+      "intent": "reorgE",
+      "a5": false,
+      "noise": [
+        "flagReorg",
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "ER/B1",
+      "violations": [
+        "LIVENESS:stuck at ER/B1"
+      ]
+    },
+    {
+      "run": 282,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 283,
+      "intent": "reorgB",
+      "a5": false,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 284,
+      "intent": "refund",
+      "a5": false,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 285,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 286,
+      "intent": "dispute",
+      "a5": false,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 287,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 288,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 289,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 290,
+      "intent": "refund",
+      "a5": false,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 291,
+      "intent": "reorgB",
+      "a5": false,
+      "noise": [
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 292,
+      "intent": "dispute",
+      "a5": true,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 293,
+      "intent": "dispute",
+      "a5": false,
+      "noise": [
+        "openDispute"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "LIVENESS:stuck at ED/B1"
+      ]
+    },
+    {
+      "run": 294,
+      "intent": "complete",
+      "a5": false,
+      "noise": [
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 295,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 296,
+      "intent": "reorgE",
+      "a5": false,
+      "noise": [
+        "A5-violated:redeem never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 297,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    },
+    {
+      "run": 298,
+      "intent": "reorgE",
+      "a5": true,
+      "noise": [
+        "flagReorg"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 299,
+      "intent": "refund",
+      "a5": true,
+      "noise": [],
+      "terminal": "E2/B1",
+      "violations": [
+        "LIVENESS:stuck at E2/B1"
+      ]
+    }
+  ]
+}

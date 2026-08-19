@@ -1,0 +1,6 @@
+SwapStateMachineV2: 16 reachable states, sinks=0, diameter k=2
+  terminals                       : ['E4/B2', 'E5/B0', 'E5/B3', 'ES/BS']
+  grab-both E5/B2 reachable       : False  (False => structurally excluded)
+  sinks (must be empty)           : none
+  fault-free happy paths to E4/B2 : 1
+  simple paths to terminals       : E4/B2=3, E5/B0=2, E5/B3=10, ES/BS=1

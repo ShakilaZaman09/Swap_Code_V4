@@ -1,0 +1,40 @@
+MODEL CHECK + REAL-RUN CROSS-VERIFICATION  --  SwapStateMachineV2 (V4)
+==============================================================================
+
+MODEL (exhaustive search over the transition relation)
+  reachable states                      : 37
+  transitions                           : 93
+  final states (escrow settled)         : 7
+  states with no enabled transition     : 0   (must be 0)
+  states that cannot reach a final      : 0   (must be 0)
+  grab-both states (E5/B2 or E4/B3)     : 0   (must be 0)
+
+RECOVERY BOUND
+  optimistic diameter (all edges)       : 2
+  guaranteed diameter (no 'restore')    : 3   <- use this one
+  worst-case states at the bound        : E2/BR[B3], E2/BR[B3]*, E3/BR[B2], E3/BR[B2]*, ED/BR[B3], ED/BR[B3]*, ER[E2]/BR[B3]*, ER[E3]/BR[B2]*
+  NOTE. 'R3b restore' returns a Bitcoin hold to its previous state only if the
+  orphaned block re-enters the canonical chain. The protocol cannot force that, so a
+  liveness bound must not assume it. The measured run built strictly longer competing
+  chains, so restore was never available -- which is why it observed the guaranteed
+  number, not the optimistic one.
+
+REAL RUN (live Hardhat + Bitcoin Core regtest)
+  conditions driven                     : 30
+  distinct states occupied              : 19
+  distinct transitions taken            : 19
+  measured max steps to terminal        : 3
+  resolved / conserved                  : 30/30 / 30/30
+
+SOUNDNESS OF THE MODEL vs THE RUN
+  observed transitions absent from model: 0   (must be 0)
+  observed states absent from model     : 0   (must be 0)
+
+COVERAGE (the run exercises a subset; the model covers the rest)
+  model states exercised by the run     : 19/19
+      E0/B0, E1/B0, E2/B1, E2/B3, E2/BR, E3/B2, E3/BR, E4/B2, E5/B0, E5/B3, ED/B1, ED/B3, ED/BR, ER/B0, ER/B1, ER/B2, ER/B3, ER/BR, ES/BS
+  model states not exercised            : 0
+      (none)
+
+==============================================================================
+VERDICT: PASS — no sink, every state reaches a final, and every observed transition is modelled.

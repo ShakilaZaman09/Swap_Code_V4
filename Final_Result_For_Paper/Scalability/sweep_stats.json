@@ -1,0 +1,5593 @@
+{
+  "generatedAt": "2026-08-10T14:57:23.768422Z",
+  "headline": {
+    "completedRuns": 10,
+    "completedLevelsPerRun": 10,
+    "levelObservations": 100,
+    "gasPerSwap_grandMean": 468458.45999999996,
+    "gasPerSwap_rangeAcrossLevels": [
+      465716.2,
+      470539.5
+    ],
+    "gasPerSwap_totalVariationPct": 1.0356736570469287,
+    "gasPerSwap_slopeVsN": 10.186012121212121,
+    "gasPerSwap_slopeVsN_CI95": [
+      8.698284759609724,
+      11.673739482814518
+    ],
+    "gasPerSwap_flatAt95": false,
+    "gasPerSwap_bestModel": "constant + gasPerMerkleSibling*2*ceil(log2(N+1)) + headerGas/N",
+    "gasPerMerkleSibling": 1906.1847098214287,
+    "execMs_slopeMsPerSwap": 2.6617939393939394,
+    "execMs_r2": 0.9323041457691273,
+    "execMs_powerLawExponent": 0.9745906518333396,
+    "execMs_verdict": "INDISTINGUISHABLE FROM LINEAR (exponent CI contains 1)",
+    "btcPrep_powerLawExponent_sleepFiltered": 1.0324776636031192,
+    "btcPrep_verdict_sleepFiltered": "INDISTINGUISHABLE FROM LINEAR (exponent CI contains 1)",
+    "btcPrep_powerLawExponent_run1Only": 1.6274854749353405,
+    "DERIVED_ethSwapsPerSecond": 5.336652475013473,
+    "DERIVED_btcSwapsPerSecond": 4.930966469428008,
+    "DERIVED_bindingLeg": "bitcoin",
+    "gasGap_maxResidualGas": 1821.5884821428917,
+    "gasGap_maxResidualPct": 0.3910218283569234
+  },
+  "producedBy": "scratchpad/analyze_sweep.py (pure-python OLS + Student-t, no numpy on host)",
+  "inputs": {
+    "sweep": "concurrent_runs.json",
+    "sweepPath": "/Volumes/Software/Projects/Swap_Code_Version4/Final_Result_For_Paper/Scalability/concurrent_runs.json",
+    "singleSwapReference": "/Volumes/Software/Projects/Swap_Code_Version4/Final_Result_For_Paper/Scalability/base_vs_full.json",
+    "perStateReference": "/Volumes/Software/Projects/Swap_Code_Version4/Final_Result_For_Paper/Scalability/per_state_cost.json",
+    "crossCheckReference": "/Volumes/Software/Projects/Swap_Code_Version4/Final_Result_For_Paper/Scalability/xcheck_path_totals.json"
+  },
+  "sweepConfig": {
+    "pool": 64,
+    "counts": [
+      50,
+      100,
+      150,
+      200,
+      250,
+      300,
+      350,
+      400,
+      450,
+      500
+    ],
+    "route": "redeem-mirror",
+    "evm": {
+      "mode": "in-process",
+      "network": "hardhat",
+      "chainId": 31337,
+      "autominedOff": true,
+      "gasLimitPinned": null
+    },
+    "btc": {
+      "real": true,
+      "regtest": true,
+      "minConf": 3,
+      "work": {
+        "p2wshFunded": 27500,
+        "redeemLeafSpent": 27500,
+        "blocksMined": 400,
+        "merkleProofs": 55000
+      }
+    },
+    "timedWindow": "EVM only: propose, lockEth, submitHeader x(minConf+1), mirrorBtcLock, mirrorBtcRedeem, finalizeRedeem, plus the evm_mine calls that mine them. ALL Bitcoin funding, spending, mining, burial and Merkle-proof construction is outside the timed window, as is contract deployment and receipt collection. No Bitcoin confirmation latency is included."
+  },
+  "measuredConstants": {
+    "submitHeaderGas": 102764.875,
+    "submitHeaderGasSource": "/Volumes/Software/Projects/Swap_Code_Version4/Final_Result_For_Paper/Scalability/gas_gap_reconciliation.json",
+    "headersPerLevel": 4,
+    "txsPerSwap": 5
+  },
+  "integrity": {
+    "source": "concurrent_runs.json",
+    "runsPresent": 10,
+    "runsExpected": 10,
+    "levelsPerRun": [
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+    ],
+    "levelsExpectedPerRun": 10,
+    "completeRuns": 10,
+    "levelObservationsPresent": 100,
+    "levelObservationsExpected": 100,
+    "evmTxCountCheck": {
+      "rule": "evmTxs == 5*N + 4 (5 protocol txs per swap + minConf+1 shared headers)",
+      "violations": [],
+      "allPass": true
+    },
+    "gasPerSwapRoundTrip": {
+      "rule": "gasPerSwap == round(totalGas / N)",
+      "violations": []
+    },
+    "hostSleepContamination": {
+      "what": "The host is a laptop that entered system sleep during the long, UNTIMED Bitcoin preparation phase. Date.now() keeps counting across sleep, so the affected btcPrepMs values are wall-clock, not work. Gas is a chain quantity and cannot be affected at all; execMs windows are <2 s and were checked separately (see execMsOutliers).",
+      "rule": "btcPrepMs > 5x the MEDIAN observed at the same N across runs",
+      "contaminatedPoints": [
+        {
+          "run": 5,
+          "N": 50,
+          "btcPrepMs": 1601364,
+          "medianAtLevel": 11976.0,
+          "ratio": 133.71442885771543
+        },
+        {
+          "run": 5,
+          "N": 100,
+          "btcPrepMs": 3057760,
+          "medianAtLevel": 24346.0,
+          "ratio": 125.59599112790602
+        },
+        {
+          "run": 5,
+          "N": 150,
+          "btcPrepMs": 5017823,
+          "medianAtLevel": 37050.5,
+          "ratio": 135.43199147110025
+        },
+        {
+          "run": 4,
+          "N": 450,
+          "btcPrepMs": 3100397,
+          "medianAtLevel": 111776.5,
+          "ratio": 27.737467177805712
+        },
+        {
+          "run": 2,
+          "N": 500,
+          "btcPrepMs": 1273863,
+          "medianAtLevel": 135436.0,
+          "ratio": 9.405645470923536
+        },
+        {
+          "run": 4,
+          "N": 500,
+          "btcPrepMs": 15207421,
+          "medianAtLevel": 135436.0,
+          "ratio": 112.28492424466168
+        }
+      ],
+      "contaminatedCount": 6,
+      "execMsOutliers": [],
+      "mitigation": {
+        "action": "`caffeinate -dimsu -t 43200` started 2026-08-10T13:32:08Z (local 08:32:08 CDT)",
+        "when": "part-way through run 5 of 10, while the sweep was already running",
+        "why": "`pmset -g log` showed the host repeatedly entering system sleep. The Bitcoin preparation phase is long and idle from the OS's point of view, so it straddled sleep intervals; Date.now() keeps counting across them.",
+        "effectOnTheMeasurement": "None on gas, which is a consensus quantity read from receipts. None detected on execMs: the timed window is under 2 s and no execMs outlier was found at any level. btcPrepMs before the mitigation contains wall-clock that is not work; the six affected points are listed above and are excluded from the btcPrepMs fit by the median filter.",
+        "disclosure": "Conditions therefore changed part-way through the sweep. Runs 1-5 could sleep; runs 6-10 could not. This is recorded here rather than smoothed over. It changes only the untimed harness metric."
+      }
+    }
+  },
+  "mechanism": {
+    "note": "Statistics say per-swap cost barely moves with load; this says WHY, from the contract source. Read alongside fits.Q1_withinMerkleDepthStrata.",
+    "SwapStateMachineV2_storage": {
+      "file": "/Volumes/Software/Projects/Swap_Code_Version4/contracts/SwapStateMachineV2.sol",
+      "declarations": [
+        "mapping(bytes32 => Swap) public swaps;                 // line 197",
+        "mapping(bytes32 => bool) public hashlockActive;        // line 198, C7 guard",
+        "mapping(address => uint256) public owed;               // line 199, C6 deferred payouts",
+        "uint256 public immutable reorgWindow; uint256 public immutable minMargin;"
+      ],
+      "finding": "There is no array, no length counter and no iteration over swaps. Every state item is a mapping keyed by swapId, hashlock or address, so the storage a swap touches is a fixed set of slots whose cost does not depend on how many other swaps exist. That is the structural reason gas/swap cannot grow with N."
+    },
+    "hashlockActive": {
+      "concern": "brief flags it as a place inter-swap coupling could hide",
+      "usage": [
+        "line 343: if (hashlockActive[s.H]) revert HashlockBusy();",
+        "line 345: hashlockActive[s.H] = true;",
+        "line 672: hashlockActive[s.H] = false;  // terminal, releases H for reuse"
+      ],
+      "finding": "Shared MAPPING, not shared STATE. Distinct swaps carry distinct random hashlocks, so they touch distinct slots: one 0->1 SSTORE at propose and one 1->0 at the terminal transition, constant per swap at every N. Two swaps interact only if they present the SAME H, which is precisely the C7 collision the guard exists to reject. The sweep gives every swap a fresh secret, so no level ever exercises that branch."
+    },
+    "BTCMirror_relay": {
+      "file": "/Volumes/Software/Projects/Swap_Code_Version4/contracts/BTCMirror.sol",
+      "declarations": [
+        "mapping(bytes32 => BlockData) public blocks;   // line 44",
+        "mapping(uint32 => bytes32) public canonicalAt; // line 45",
+        "uint32 public bestHeight;                      // line 47"
+      ],
+      "finding": "bestHeight is the only genuinely shared mutable slot in the system, and it is written once per submitHeader \u2014 4 times per level regardless of N. The relay is shared INFRASTRUCTURE whose cost is divided by N, which is why its per-swap contribution falls from 7,879 gas at N=50 to 788 at N=500 instead of rising. Swaps read it (verifyTx) and reads do not conflict."
+    },
+    "whatDoesDependOnLoad": {
+      "term": "Merkle branch length in mirrorBtcLock / mirrorBtcRedeem",
+      "finding": "O(log N) and driven by how many Bitcoin transactions share the PROVING BLOCK, not by how many swaps the contract holds. Two swaps in different Bitcoin blocks do not affect each other's cost at all. Bounded in practice by Bitcoin's own block size (<= ~4,000 transactions => branch <= 12), so it cannot grow without limit however heavy the load."
+    }
+  },
+  "perLevel": [
+    {
+      "N": 50,
+      "runs": 10,
+      "gasPerSwap": {
+        "n": 10,
+        "mean": 465716.2,
+        "sd": 744.0583609129358,
+        "sem": 235.2919132576478,
+        "ci95": [
+          465183.9327130757,
+          466248.4672869243
+        ],
+        "ci95HalfWidth": 532.2672869242814,
+        "cvPct": 0.15976647600253882,
+        "median": 465586.0,
+        "min": 464783.0,
+        "max": 466996.0
+      },
+      "execMs": {
+        "n": 10,
+        "mean": 142.9,
+        "sd": 9.6775800464556,
+        "sem": 3.0603195185397807,
+        "ci95": [
+          135.9770762806841,
+          149.82292371931592
+        ],
+        "ci95HalfWidth": 6.922923719315912,
+        "cvPct": 6.772274350213856,
+        "median": 141.5,
+        "min": 128.0,
+        "max": 161.0
+      },
+      "throughputSwapsPerSec": {
+        "n": 10,
+        "mean": 351.32,
+        "sd": 23.509515803889563,
+        "sem": 7.434361662801542,
+        "ci95": [
+          334.50230551366116,
+          368.13769448633883
+        ],
+        "ci95HalfWidth": 16.817694486338862,
+        "cvPct": 6.691766994161894,
+        "median": 353.4,
+        "min": 310.6,
+        "max": 390.6
+      },
+      "execPerSwapMs": {
+        "n": 10,
+        "mean": 2.8579999999999997,
+        "sd": 0.19355160092911197,
+        "sem": 0.06120639037079561,
+        "ci95": [
+          2.7195415256136815,
+          2.996458474386318
+        ],
+        "ci95HalfWidth": 0.13845847438631823,
+        "cvPct": 6.772274350213856,
+        "median": 2.83,
+        "min": 2.56,
+        "max": 3.22
+      },
+      "totalGas": {
+        "n": 10,
+        "mean": 23285808.4,
+        "sd": 37202.27458458242,
+        "sem": 11764.392182627485,
+        "ci95": [
+          23259195.4959581,
+          23312421.304041896
+        ],
+        "ci95HalfWidth": 26612.904041897946,
+        "cvPct": 0.15976372366175795,
+        "median": 23279297.0,
+        "min": 23239168.0,
+        "max": 23349819.0
+      },
+      "btcPrepMs_allPoints": {
+        "n": 10,
+        "mean": 169247.6,
+        "sd": 503210.2992578307,
+        "sem": 159129.06877096827,
+        "ci95": [
+          -190727.36272965363,
+          529222.5627296537
+        ],
+        "ci95HalfWidth": 359974.96272965363,
+        "cvPct": 297.32197044911163,
+        "median": 11976.0,
+        "min": 1497.0,
+        "max": 1601364.0
+      },
+      "btcPrepMs_sleepFiltered": {
+        "n": 9,
+        "mean": 10123.555555555555,
+        "sd": 4241.324678420384,
+        "sem": 1413.7748928067947,
+        "ci95": [
+          6863.38480649526,
+          13383.72630461585
+        ],
+        "ci95HalfWidth": 3260.170749060295,
+        "cvPct": 41.895603329729845,
+        "median": 11591.0,
+        "min": 1497.0,
+        "max": 14871.0
+      },
+      "btcPrepMs_min": 1497,
+      "merkleProofDepth": 6,
+      "merkleElementsPerSwap": 12,
+      "DERIVED_headerGasAmortisedPerSwap": 8221.19,
+      "DERIVED_gasPerSwapExcludingHeaders": {
+        "n": 10,
+        "mean": 457495.00999999995,
+        "sd": 744.0583609129358,
+        "sem": 235.2919132576478,
+        "ci95": [
+          456962.74271307566,
+          458027.27728692425
+        ],
+        "ci95HalfWidth": 532.2672869242814,
+        "cvPct": 0.16263748120726734,
+        "median": 457364.81,
+        "min": 456561.81,
+        "max": 458774.81
+      }
+    },
+    {
+      "N": 100,
+      "runs": 10,
+      "gasPerSwap": {
+        "n": 10,
+        "mean": 465853.4,
+        "sd": 615.6413458066853,
+        "sem": 194.68288745204768,
+        "ci95": [
+          465412.9967116761,
+          466293.8032883239
+        ],
+        "ci95HalfWidth": 440.403288323886,
+        "cvPct": 0.1321534512373818,
+        "median": 465761.0,
+        "min": 464902.0,
+        "max": 466957.0
+      },
+      "execMs": {
+        "n": 10,
+        "mean": 269.5,
+        "sd": 31.7918577975906,
+        "sem": 10.053468168857064,
+        "ci95": [
+          246.75747497085626,
+          292.24252502914374
+        ],
+        "ci95HalfWidth": 22.74252502914374,
+        "cvPct": 11.796607717102264,
+        "median": 263.5,
+        "min": 224.0,
+        "max": 320.0
+      },
+      "throughputSwapsPerSec": {
+        "n": 10,
+        "mean": 375.74,
+        "sd": 44.28052493917488,
+        "sem": 14.002731479568151,
+        "ci95": [
+          344.06362068475505,
+          407.41637931524497
+        ],
+        "ci95HalfWidth": 31.67637931524497,
+        "cvPct": 11.784884478409241,
+        "median": 379.8,
+        "min": 312.5,
+        "max": 446.4
+      },
+      "execPerSwapMs": {
+        "n": 10,
+        "mean": 2.695,
+        "sd": 0.31791857797590595,
+        "sem": 0.10053468168857063,
+        "ci95": [
+          2.4675747497085623,
+          2.9224252502914374
+        ],
+        "ci95HalfWidth": 0.22742525029143737,
+        "cvPct": 11.796607717102262,
+        "median": 2.635,
+        "min": 2.24,
+        "max": 3.2
+      },
+      "totalGas": {
+        "n": 10,
+        "mean": 46585353.2,
+        "sd": 61574.25115311323,
+        "sem": 19471.487886308703,
+        "ci95": [
+          46541305.63420765,
+          46629400.765792355
+        ],
+        "ci95HalfWidth": 44047.56579235167,
+        "cvPct": 0.13217513000011605,
+        "median": 46576104.5,
+        "min": 46490181.0,
+        "max": 46695740.0
+      },
+      "btcPrepMs_allPoints": {
+        "n": 10,
+        "mean": 324350.2,
+        "sd": 960455.8894266826,
+        "sem": 303722.82027111494,
+        "ci95": [
+          -362718.5533815738,
+          1011418.9533815738
+        ],
+        "ci95HalfWidth": 687068.7533815738,
+        "cvPct": 296.11694070997413,
+        "median": 24346.0,
+        "min": 3114.0,
+        "max": 3057760.0
+      },
+      "btcPrepMs_sleepFiltered": {
+        "n": 9,
+        "mean": 20638.0,
+        "sd": 8519.105102650161,
+        "sem": 2839.701700883387,
+        "ci95": [
+          14089.636135016608,
+          27186.363864983392
+        ],
+        "ci95HalfWidth": 6548.363864983393,
+        "cvPct": 41.2787339017839,
+        "median": 23469.0,
+        "min": 3114.0,
+        "max": 29692.0
+      },
+      "btcPrepMs_min": 3114,
+      "merkleProofDepth": 7,
+      "merkleElementsPerSwap": 14,
+      "DERIVED_headerGasAmortisedPerSwap": 4110.595,
+      "DERIVED_gasPerSwapExcludingHeaders": {
+        "n": 10,
+        "mean": 461742.80500000005,
+        "sd": 615.6413458066853,
+        "sem": 194.68288745204768,
+        "ci95": [
+          461302.40171167615,
+          462183.20828832395
+        ],
+        "ci95HalfWidth": 440.403288323886,
+        "cvPct": 0.13332992721060055,
+        "median": 461650.405,
+        "min": 460791.405,
+        "max": 462846.405
+      }
+    },
+    {
+      "N": 150,
+      "runs": 10,
+      "gasPerSwap": {
+        "n": 10,
+        "mean": 468229.1,
+        "sd": 443.55043556385885,
+        "sem": 140.2629633541545,
+        "ci95": [
+          467911.8031327731,
+          468546.39686722687
+        ],
+        "ci95HalfWidth": 317.2968672269024,
+        "cvPct": 0.09472936123873096,
+        "median": 468279.5,
+        "min": 467119.0,
+        "max": 468939.0
+      },
+      "execMs": {
+        "n": 10,
+        "mean": 389.0,
+        "sd": 41.27953488110059,
+        "sem": 13.053735097664577,
+        "ci95": [
+          359.47039964754777,
+          418.52960035245223
+        ],
+        "ci95HalfWidth": 29.529600352452217,
+        "cvPct": 10.61170562496159,
+        "median": 393.0,
+        "min": 318.0,
+        "max": 458.0
+      },
+      "throughputSwapsPerSec": {
+        "n": 10,
+        "mean": 389.61,
+        "sd": 42.32066608381509,
+        "sem": 13.382969692029407,
+        "ci95": [
+          359.3356192516644,
+          419.8843807483356
+        ],
+        "ci95HalfWidth": 30.27438074833558,
+        "cvPct": 10.86231515716103,
+        "median": 381.8,
+        "min": 327.5,
+        "max": 471.7
+      },
+      "execPerSwapMs": {
+        "n": 10,
+        "mean": 2.5933333333333333,
+        "sd": 0.27519689920733725,
+        "sem": 0.08702490065109718,
+        "ci95": [
+          2.396469330983652,
+          2.7901973356830148
+        ],
+        "ci95HalfWidth": 0.19686400234968146,
+        "cvPct": 10.61170562496159,
+        "median": 2.62,
+        "min": 2.12,
+        "max": 3.0533333333333332
+      },
+      "totalGas": {
+        "n": 10,
+        "mean": 70234358.1,
+        "sd": 66535.91435282653,
+        "sem": 21040.503555681993,
+        "ci95": [
+          70186761.17417262,
+          70281955.02582736
+        ],
+        "ci95HalfWidth": 47596.92582736707,
+        "cvPct": 0.09473413889266617,
+        "median": 70241894.5,
+        "min": 70067802.0,
+        "max": 70340787.0
+      },
+      "btcPrepMs_allPoints": {
+        "n": 10,
+        "mean": 530053.3,
+        "sd": 1576887.2506792226,
+        "sem": 498655.53254272405,
+        "ci95": [
+          -597983.8847104753,
+          1658090.4847104754
+        ],
+        "ci95HalfWidth": 1128037.1847104754,
+        "cvPct": 297.495978362784,
+        "median": 37050.5,
+        "min": 5490.0,
+        "max": 5017823.0
+      },
+      "btcPrepMs_sleepFiltered": {
+        "n": 9,
+        "mean": 31412.222222222223,
+        "sd": 12734.853393127243,
+        "sem": 4244.951131042414,
+        "ci95": [
+          21623.347360298816,
+          41201.09708414563
+        ],
+        "ci95HalfWidth": 9788.874861923408,
+        "cvPct": 40.541077619520074,
+        "median": 35777.0,
+        "min": 5490.0,
+        "max": 45582.0
+      },
+      "btcPrepMs_min": 5490,
+      "merkleProofDepth": 8,
+      "merkleElementsPerSwap": 16,
+      "DERIVED_headerGasAmortisedPerSwap": 2740.3966666666665,
+      "DERIVED_gasPerSwapExcludingHeaders": {
+        "n": 10,
+        "mean": 465488.7033333333,
+        "sd": 443.55043556385885,
+        "sem": 140.2629633541545,
+        "ci95": [
+          465171.4064661064,
+          465806.0002005602
+        ],
+        "ci95HalfWidth": 317.2968672269024,
+        "cvPct": 0.09528704614905238,
+        "median": 465539.10333333333,
+        "min": 464378.60333333333,
+        "max": 466198.60333333333
+      }
+    },
+    {
+      "N": 200,
+      "runs": 10,
+      "gasPerSwap": {
+        "n": 10,
+        "mean": 467437.4,
+        "sd": 326.27806818383885,
+        "sem": 103.17818460206487,
+        "ci95": [
+          467203.99473065796,
+          467670.8052693421
+        ],
+        "ci95HalfWidth": 233.40526934207628,
+        "cvPct": 0.0698014468212939,
+        "median": 467498.0,
+        "min": 466840.0,
+        "max": 467887.0
+      },
+      "execMs": {
+        "n": 10,
+        "mean": 490.7,
+        "sd": 65.68113207848286,
+        "sem": 20.770197666635504,
+        "ci95": [
+          443.71454857568597,
+          537.685451424314
+        ],
+        "ci95HalfWidth": 46.98545142431402,
+        "cvPct": 13.385190967695712,
+        "median": 501.0,
+        "min": 386.0,
+        "max": 586.0
+      },
+      "throughputSwapsPerSec": {
+        "n": 10,
+        "mean": 414.48999999999995,
+        "sd": 57.95188521523696,
+        "sem": 18.3259951980786,
+        "ci95": [
+          373.03371869726095,
+          455.94628130273895
+        ],
+        "ci95HalfWidth": 41.45628130273897,
+        "cvPct": 13.98149176463533,
+        "median": 399.25,
+        "min": 341.3,
+        "max": 518.1
+      },
+      "execPerSwapMs": {
+        "n": 10,
+        "mean": 2.4535,
+        "sd": 0.3284056603924143,
+        "sem": 0.10385098833317753,
+        "ci95": [
+          2.21857274287843,
+          2.68842725712157
+        ],
+        "ci95HalfWidth": 0.23492725712157014,
+        "cvPct": 13.385190967695712,
+        "median": 2.505,
+        "min": 1.93,
+        "max": 2.93
+      },
+      "totalGas": {
+        "n": 10,
+        "mean": 93487496.8,
+        "sd": 65262.939081159304,
+        "sem": 20637.95342932799,
+        "ci95": [
+          93440810.50582434,
+          93534183.09417565
+        ],
+        "ci95HalfWidth": 46686.294175650044,
+        "cvPct": 0.0698092700254643,
+        "median": 93499633.5,
+        "min": 93368037.0,
+        "max": 93577407.0
+      },
+      "btcPrepMs_allPoints": {
+        "n": 10,
+        "mean": 42954.9,
+        "sd": 16196.656729433736,
+        "sem": 5121.832574490415,
+        "ci95": [
+          31368.50975496335,
+          54541.29024503665
+        ],
+        "ci95HalfWidth": 11586.390245036651,
+        "cvPct": 37.7061912131881,
+        "median": 46282.0,
+        "min": 8790.0,
+        "max": 62148.0
+      },
+      "btcPrepMs_sleepFiltered": {
+        "n": 10,
+        "mean": 42954.9,
+        "sd": 16196.656729433736,
+        "sem": 5121.832574490415,
+        "ci95": [
+          31368.50975496335,
+          54541.29024503665
+        ],
+        "ci95HalfWidth": 11586.390245036651,
+        "cvPct": 37.7061912131881,
+        "median": 46282.0,
+        "min": 8790.0,
+        "max": 62148.0
+      },
+      "btcPrepMs_min": 8790,
+      "merkleProofDepth": 8,
+      "merkleElementsPerSwap": 16,
+      "DERIVED_headerGasAmortisedPerSwap": 2055.2975,
+      "DERIVED_gasPerSwapExcludingHeaders": {
+        "n": 10,
+        "mean": 465382.10250000004,
+        "sd": 326.27806818383885,
+        "sem": 103.17818460206487,
+        "ci95": [
+          465148.69723065797,
+          465615.5077693421
+        ],
+        "ci95HalfWidth": 233.40526934207628,
+        "cvPct": 0.0701097155286153,
+        "median": 465442.7025,
+        "min": 464784.7025,
+        "max": 465831.7025
+      }
+    },
+    {
+      "N": 250,
+      "runs": 10,
+      "gasPerSwap": {
+        "n": 10,
+        "mean": 467023.9,
+        "sd": 416.84434878154593,
+        "sem": 131.8177571919319,
+        "ci95": [
+          466725.7075163843,
+          467322.09248361574
+        ],
+        "ci95HalfWidth": 298.192483615723,
+        "cvPct": 0.08925546396695029,
+        "median": 467189.5,
+        "min": 466165.0,
+        "max": 467452.0
+      },
+      "execMs": {
+        "n": 10,
+        "mean": 629.2,
+        "sd": 67.89338046607423,
+        "sem": 21.469772032117877,
+        "ci95": [
+          580.6320014139001,
+          677.7679985861
+        ],
+        "ci95HalfWidth": 48.56799858609998,
+        "cvPct": 10.790429190412306,
+        "median": 611.5,
+        "min": 542.0,
+        "max": 743.0
+      },
+      "throughputSwapsPerSec": {
+        "n": 10,
+        "mean": 401.35,
+        "sd": 41.59426376049681,
+        "sem": 13.153261108097025,
+        "ci95": [
+          371.59525617016334,
+          431.1047438298367
+        ],
+        "ci95HalfWidth": 29.75474382983671,
+        "cvPct": 10.363588827830274,
+        "median": 408.85,
+        "min": 336.5,
+        "max": 461.3
+      },
+      "execPerSwapMs": {
+        "n": 10,
+        "mean": 2.5168,
+        "sd": 0.27157352186429695,
+        "sem": 0.08587908812847152,
+        "ci95": [
+          2.3225280056556,
+          2.7110719943443997
+        ],
+        "ci95HalfWidth": 0.19427199434439993,
+        "cvPct": 10.790429190412308,
+        "median": 2.4459999999999997,
+        "min": 2.168,
+        "max": 2.972
+      },
+      "totalGas": {
+        "n": 10,
+        "mean": 116755961.6,
+        "sd": 104208.59366588834,
+        "sem": 32953.65077472028,
+        "ci95": [
+          116681415.26285961,
+          116830507.93714038
+        ],
+        "ci95HalfWidth": 74546.33714038401,
+        "cvPct": 0.089253338534354,
+        "median": 116797372.0,
+        "min": 116541293.0,
+        "max": 116863047.0
+      },
+      "btcPrepMs_allPoints": {
+        "n": 10,
+        "mean": 55280.4,
+        "sd": 20474.704383702345,
+        "sem": 6474.67002711335,
+        "ci95": [
+          40633.6788214107,
+          69927.1211785893
+        ],
+        "ci95HalfWidth": 14646.7211785893,
+        "cvPct": 37.03790924758566,
+        "median": 60230.5,
+        "min": 13260.0,
+        "max": 79039.0
+      },
+      "btcPrepMs_sleepFiltered": {
+        "n": 10,
+        "mean": 55280.4,
+        "sd": 20474.704383702345,
+        "sem": 6474.67002711335,
+        "ci95": [
+          40633.6788214107,
+          69927.1211785893
+        ],
+        "ci95HalfWidth": 14646.7211785893,
+        "cvPct": 37.03790924758566,
+        "median": 60230.5,
+        "min": 13260.0,
+        "max": 79039.0
+      },
+      "btcPrepMs_min": 13260,
+      "merkleProofDepth": 8,
+      "merkleElementsPerSwap": 16,
+      "DERIVED_headerGasAmortisedPerSwap": 1644.238,
+      "DERIVED_gasPerSwapExcludingHeaders": {
+        "n": 10,
+        "mean": 465379.662,
+        "sd": 416.84434878154593,
+        "sem": 131.8177571919319,
+        "ci95": [
+          465081.4695163843,
+          465677.8544836157
+        ],
+        "ci95HalfWidth": 298.192483615723,
+        "cvPct": 0.08957081342792886,
+        "median": 465545.262,
+        "min": 464520.762,
+        "max": 465807.762
+      }
+    },
+    {
+      "N": 300,
+      "runs": 10,
+      "gasPerSwap": {
+        "n": 10,
+        "mean": 470539.5,
+        "sd": 257.7247670588831,
+        "sem": 81.49972733424055,
+        "ci95": [
+          470355.13480804476,
+          470723.86519195524
+        ],
+        "ci95HalfWidth": 184.36519195525273,
+        "cvPct": 0.054772185344457394,
+        "median": 470611.0,
+        "min": 470062.0,
+        "max": 470852.0
+      },
+      "execMs": {
+        "n": 10,
+        "mean": 758.1,
+        "sd": 77.03599447300232,
+        "sem": 24.360920435082996,
+        "ci95": [
+          702.9917693454199,
+          813.2082306545801
+        ],
+        "ci95HalfWidth": 55.108230654580105,
+        "cvPct": 10.161719360638743,
+        "median": 770.5,
+        "min": 655.0,
+        "max": 896.0
+      },
+      "throughputSwapsPerSec": {
+        "n": 10,
+        "mean": 399.39,
+        "sd": 40.450530830193614,
+        "sem": 12.791580998627355,
+        "ci95": [
+          370.45343342044174,
+          428.32656657955823
+        ],
+        "ci95HalfWidth": 28.936566579558257,
+        "cvPct": 10.128078026538875,
+        "median": 389.35,
+        "min": 334.8,
+        "max": 458.0
+      },
+      "execPerSwapMs": {
+        "n": 10,
+        "mean": 2.527,
+        "sd": 0.25678664824334113,
+        "sem": 0.08120306811694335,
+        "ci95": [
+          2.3433058978180665,
+          2.7106941021819337
+        ],
+        "ci95HalfWidth": 0.18369410218193374,
+        "cvPct": 10.161719360638747,
+        "median": 2.5683333333333334,
+        "min": 2.183333333333333,
+        "max": 2.986666666666667
+      },
+      "totalGas": {
+        "n": 10,
+        "mean": 141161889.7,
+        "sd": 77285.9986227921,
+        "sem": 24439.97868886596,
+        "ci95": [
+          141106602.62715033,
+          141217176.77284965
+        ],
+        "ci95HalfWidth": 55287.07284965355,
+        "cvPct": 0.054749903665246916,
+        "median": 141183271.0,
+        "min": 141018749.0,
+        "max": 141255718.0
+      },
+      "btcPrepMs_allPoints": {
+        "n": 10,
+        "mean": 67834.6,
+        "sd": 25468.50640038922,
+        "sem": 8053.84888278062,
+        "ci95": [
+          49615.528061723526,
+          86053.67193827649
+        ],
+        "ci95HalfWidth": 18219.071938276484,
+        "cvPct": 37.545008595007886,
+        "median": 74139.0,
+        "min": 18543.0,
+        "max": 98440.0
+      },
+      "btcPrepMs_sleepFiltered": {
+        "n": 10,
+        "mean": 67834.6,
+        "sd": 25468.50640038922,
+        "sem": 8053.84888278062,
+        "ci95": [
+          49615.528061723526,
+          86053.67193827649
+        ],
+        "ci95HalfWidth": 18219.071938276484,
+        "cvPct": 37.545008595007886,
+        "median": 74139.0,
+        "min": 18543.0,
+        "max": 98440.0
+      },
+      "btcPrepMs_min": 18543,
+      "merkleProofDepth": 9,
+      "merkleElementsPerSwap": 18,
+      "DERIVED_headerGasAmortisedPerSwap": 1370.1983333333333,
+      "DERIVED_gasPerSwapExcludingHeaders": {
+        "n": 10,
+        "mean": 469169.30166666664,
+        "sd": 257.7247670588831,
+        "sem": 81.49972733424055,
+        "ci95": [
+          468984.9364747114,
+          469353.6668586219
+        ],
+        "ci95HalfWidth": 184.36519195525273,
+        "cvPct": 0.054932146272858716,
+        "median": 469240.8016666667,
+        "min": 468691.8016666667,
+        "max": 469481.8016666667
+      }
+    },
+    {
+      "N": 350,
+      "runs": 10,
+      "gasPerSwap": {
+        "n": 10,
+        "mean": 470264.8,
+        "sd": 376.37770627094505,
+        "sem": 119.02108123260255,
+        "ci95": [
+          469995.5556085657,
+          470534.0443914343
+        ],
+        "ci95HalfWidth": 269.24439143431863,
+        "cvPct": 0.0800352708242133,
+        "median": 470319.0,
+        "min": 469582.0,
+        "max": 470761.0
+      },
+      "execMs": {
+        "n": 10,
+        "mean": 965.6,
+        "sd": 103.35720154450347,
+        "sem": 32.6844169461704,
+        "ci95": [
+          891.6627120933376,
+          1039.5372879066624
+        ],
+        "ci95HalfWidth": 73.93728790666233,
+        "cvPct": 10.703935536920408,
+        "median": 965.5,
+        "min": 832.0,
+        "max": 1120.0
+      },
+      "throughputSwapsPerSec": {
+        "n": 10,
+        "mean": 366.25,
+        "sd": 39.418023232470134,
+        "sem": 12.465073427603846,
+        "ci95": [
+          338.05204486094044,
+          394.44795513905956
+        ],
+        "ci95HalfWidth": 28.197955139059584,
+        "cvPct": 10.762600199991844,
+        "median": 362.55,
+        "min": 312.5,
+        "max": 420.7
+      },
+      "execPerSwapMs": {
+        "n": 10,
+        "mean": 2.758857142857143,
+        "sd": 0.29530629012715276,
+        "sem": 0.09338404841762972,
+        "ci95": [
+          2.5476077488381077,
+          2.970106536876178
+        ],
+        "ci95HalfWidth": 0.21124939401903522,
+        "cvPct": 10.703935536920408,
+        "median": 2.7585714285714285,
+        "min": 2.3771428571428572,
+        "max": 3.2
+      },
+      "totalGas": {
+        "n": 10,
+        "mean": 164592740.9,
+        "sd": 131704.0461628099,
+        "sem": 41648.47629344386,
+        "ci95": [
+          164498525.50103316,
+          164686956.29896685
+        ],
+        "ci95HalfWidth": 94215.39896684517,
+        "cvPct": 0.08001813776394186,
+        "median": 164611692.0,
+        "min": 164353864.0,
+        "max": 164766251.0
+      },
+      "btcPrepMs_allPoints": {
+        "n": 10,
+        "mean": 84499.2,
+        "sd": 30956.482547817563,
+        "sem": 9789.299319835578,
+        "ci95": [
+          62354.266424858375,
+          106644.13357514162
+        ],
+        "ci95HalfWidth": 22144.933575141626,
+        "cvPct": 36.635237431617774,
+        "median": 95887.0,
+        "min": 25815.0,
+        "max": 117907.0
+      },
+      "btcPrepMs_sleepFiltered": {
+        "n": 10,
+        "mean": 84499.2,
+        "sd": 30956.482547817563,
+        "sem": 9789.299319835578,
+        "ci95": [
+          62354.266424858375,
+          106644.13357514162
+        ],
+        "ci95HalfWidth": 22144.933575141626,
+        "cvPct": 36.635237431617774,
+        "median": 95887.0,
+        "min": 25815.0,
+        "max": 117907.0
+      },
+      "btcPrepMs_min": 25815,
+      "merkleProofDepth": 9,
+      "merkleElementsPerSwap": 18,
+      "DERIVED_headerGasAmortisedPerSwap": 1174.4557142857143,
+      "DERIVED_gasPerSwapExcludingHeaders": {
+        "n": 10,
+        "mean": 469090.34428571427,
+        "sd": 376.37770627094505,
+        "sem": 119.02108123260255,
+        "ci95": [
+          468821.09989427996,
+          469359.58867714857
+        ],
+        "ci95HalfWidth": 269.24439143431863,
+        "cvPct": 0.08023565414548382,
+        "median": 469144.5442857143,
+        "min": 468407.5442857143,
+        "max": 469586.5442857143
+      }
+    },
+    {
+      "N": 400,
+      "runs": 10,
+      "gasPerSwap": {
+        "n": 10,
+        "mean": 470102.5,
+        "sd": 406.4907406352846,
+        "sem": 128.54365881762592,
+        "ci95": [
+          469811.7140414734,
+          470393.2859585266
+        ],
+        "ci95HalfWidth": 290.7859585265808,
+        "cvPct": 0.0864685341250652,
+        "median": 470087.5,
+        "min": 469517.0,
+        "max": 470646.0
+      },
+      "execMs": {
+        "n": 10,
+        "mean": 1043.6,
+        "sd": 154.7048803367237,
+        "sem": 48.92197870078437,
+        "ci95": [
+          932.9307954637594,
+          1154.2692045362403
+        ],
+        "ci95HalfWidth": 110.66920453624047,
+        "cvPct": 14.824154880866589,
+        "median": 1041.0,
+        "min": 839.0,
+        "max": 1405.0
+      },
+      "throughputSwapsPerSec": {
+        "n": 10,
+        "mean": 390.13,
+        "sd": 52.133057330897714,
+        "sem": 16.48592025537752,
+        "ci95": [
+          352.83625740897776,
+          427.42374259102223
+        ],
+        "ci95HalfWidth": 37.29374259102223,
+        "cvPct": 13.362996265577554,
+        "median": 384.25,
+        "min": 284.7,
+        "max": 476.8
+      },
+      "execPerSwapMs": {
+        "n": 10,
+        "mean": 2.609,
+        "sd": 0.38676220084180923,
+        "sem": 0.12230494675196092,
+        "ci95": [
+          2.332326988659399,
+          2.885673011340601
+        ],
+        "ci95HalfWidth": 0.2766730113406012,
+        "cvPct": 14.824154880866585,
+        "median": 2.6025,
+        "min": 2.0975,
+        "max": 3.5125
+      },
+      "totalGas": {
+        "n": 10,
+        "mean": 188041008.9,
+        "sd": 162632.1466530799,
+        "sem": 51428.80041862622,
+        "ci95": [
+          187924668.8707589,
+          188157348.92924112
+        ],
+        "ci95HalfWidth": 116340.0292411145,
+        "cvPct": 0.08648759523491362,
+        "median": 188034935.0,
+        "min": 187806864.0,
+        "max": 188258392.0
+      },
+      "btcPrepMs_allPoints": {
+        "n": 10,
+        "mean": 89518.9,
+        "sd": 32303.931351565658,
+        "sem": 10215.4000448669,
+        "ci95": [
+          66410.05961765526,
+          112627.74038234472
+        ],
+        "ci95HalfWidth": 23108.840382344737,
+        "cvPct": 36.08615761762673,
+        "median": 91648.5,
+        "min": 34739.0,
+        "max": 132792.0
+      },
+      "btcPrepMs_sleepFiltered": {
+        "n": 10,
+        "mean": 89518.9,
+        "sd": 32303.931351565658,
+        "sem": 10215.4000448669,
+        "ci95": [
+          66410.05961765526,
+          112627.74038234472
+        ],
+        "ci95HalfWidth": 23108.840382344737,
+        "cvPct": 36.08615761762673,
+        "median": 91648.5,
+        "min": 34739.0,
+        "max": 132792.0
+      },
+      "btcPrepMs_min": 34739,
+      "merkleProofDepth": 9,
+      "merkleElementsPerSwap": 18,
+      "DERIVED_headerGasAmortisedPerSwap": 1027.64875,
+      "DERIVED_gasPerSwapExcludingHeaders": {
+        "n": 10,
+        "mean": 469074.85125,
+        "sd": 406.4907406352846,
+        "sem": 128.54365881762592,
+        "ci95": [
+          468784.0652914734,
+          469365.6372085266
+        ],
+        "ci95HalfWidth": 290.7859585265808,
+        "cvPct": 0.08665796930960167,
+        "median": 469059.85125,
+        "min": 468489.35125,
+        "max": 469618.35125
+      }
+    },
+    {
+      "N": 450,
+      "runs": 10,
+      "gasPerSwap": {
+        "n": 10,
+        "mean": 469835.4,
+        "sd": 409.2239810503127,
+        "sem": 129.4079853280572,
+        "ci95": [
+          469542.65879906685,
+          470128.1412009332
+        ],
+        "ci95HalfWidth": 292.74120093314934,
+        "cvPct": 0.0870994354725746,
+        "median": 469720.5,
+        "min": 469266.0,
+        "max": 470462.0
+      },
+      "execMs": {
+        "n": 10,
+        "mean": 1221.3,
+        "sd": 168.32775568317106,
+        "sem": 53.22991013831728,
+        "ci95": [
+          1100.8855775055008,
+          1341.714422494499
+        ],
+        "ci95HalfWidth": 120.4144224944991,
+        "cvPct": 13.782670570962996,
+        "median": 1205.5,
+        "min": 1051.0,
+        "max": 1626.0
+      },
+      "throughputSwapsPerSec": {
+        "n": 10,
+        "mean": 374.01,
+        "sd": 45.248706549960566,
+        "sem": 14.30889738744549,
+        "ci95": [
+          341.64102528324565,
+          406.3789747167543
+        ],
+        "ci95HalfWidth": 32.36897471675431,
+        "cvPct": 12.098261156108277,
+        "median": 373.6,
+        "min": 276.8,
+        "max": 428.2
+      },
+      "execPerSwapMs": {
+        "n": 10,
+        "mean": 2.714,
+        "sd": 0.3740616792959357,
+        "sem": 0.11828868919626062,
+        "ci95": [
+          2.4464123944566687,
+          2.9815876055433312
+        ],
+        "ci95HalfWidth": 0.26758760554333133,
+        "cvPct": 13.782670570962996,
+        "median": 2.678888888888889,
+        "min": 2.3355555555555556,
+        "max": 3.6133333333333333
+      },
+      "totalGas": {
+        "n": 10,
+        "mean": 211425869.6,
+        "sd": 184103.3372497329,
+        "sem": 58218.58705472753,
+        "ci95": [
+          211294170.00628614,
+          211557569.19371384
+        ],
+        "ci95HalfWidth": 131699.5937138426,
+        "cvPct": 0.08707701550337286,
+        "median": 211374339.5,
+        "min": 211169484.0,
+        "max": 211707757.0
+      },
+      "btcPrepMs_allPoints": {
+        "n": 10,
+        "mean": 400545.0,
+        "sd": 949178.4398787547,
+        "sem": 300156.5775942061,
+        "ci95": [
+          -278456.35196572787,
+          1079546.3519657278
+        ],
+        "ci95HalfWidth": 679001.3519657279,
+        "cvPct": 236.9717359794167,
+        "median": 111776.5,
+        "min": 46222.0,
+        "max": 3100397.0
+      },
+      "btcPrepMs_sleepFiltered": {
+        "n": 9,
+        "mean": 100561.44444444444,
+        "sd": 34178.52439438803,
+        "sem": 11392.841464796009,
+        "ci95": [
+          74289.50491489936,
+          126833.38397398952
+        ],
+        "ci95HalfWidth": 26271.93952954508,
+        "cvPct": 33.98770232787386,
+        "median": 107035.0,
+        "min": 46222.0,
+        "max": 146978.0
+      },
+      "btcPrepMs_min": 46222,
+      "merkleProofDepth": 9,
+      "merkleElementsPerSwap": 18,
+      "DERIVED_headerGasAmortisedPerSwap": 913.4655555555555,
+      "DERIVED_gasPerSwapExcludingHeaders": {
+        "n": 10,
+        "mean": 468921.9344444444,
+        "sd": 409.22398105031266,
+        "sem": 129.40798532805718,
+        "ci95": [
+          468629.19324351125,
+          469214.6756453776
+        ],
+        "ci95HalfWidth": 292.7412009331493,
+        "cvPct": 0.08726910621810452,
+        "median": 468807.03444444446,
+        "min": 468352.53444444446,
+        "max": 469548.53444444446
+      }
+    },
+    {
+      "N": 500,
+      "runs": 10,
+      "gasPerSwap": {
+        "n": 10,
+        "mean": 469582.4,
+        "sd": 314.4477345725006,
+        "sem": 99.43710463291748,
+        "ci95": [
+          469357.45764150674,
+          469807.3423584933
+        ],
+        "ci95HalfWidth": 224.9423584932686,
+        "cvPct": 0.06696327089186065,
+        "median": 469618.0,
+        "min": 469092.0,
+        "max": 470076.0
+      },
+      "execMs": {
+        "n": 10,
+        "mean": 1306.3,
+        "sd": 173.1223395302999,
+        "sem": 54.74609067727525,
+        "ci95": [
+          1182.4557388392018,
+          1430.1442611607981
+        ],
+        "ci95HalfWidth": 123.84426116079811,
+        "cvPct": 13.252877557245649,
+        "median": 1251.0,
+        "min": 1157.0,
+        "max": 1755.0
+      },
+      "throughputSwapsPerSec": {
+        "n": 10,
+        "mean": 387.78000000000003,
+        "sd": 42.481127836042944,
+        "sem": 13.433712153467567,
+        "ci95": [
+          357.3908318290641,
+          418.16916817093596
+        ],
+        "ci95HalfWidth": 30.389168170935925,
+        "cvPct": 10.954955860550553,
+        "median": 399.7,
+        "min": 284.9,
+        "max": 432.2
+      },
+      "execPerSwapMs": {
+        "n": 10,
+        "mean": 2.6126,
+        "sd": 0.34624467906059975,
+        "sem": 0.10949218135455048,
+        "ci95": [
+          2.3649114776784037,
+          2.8602885223215964
+        ],
+        "ci95HalfWidth": 0.2476885223215962,
+        "cvPct": 13.252877557245647,
+        "median": 2.502,
+        "min": 2.314,
+        "max": 3.51
+      },
+      "totalGas": {
+        "n": 10,
+        "mean": 234791136.6,
+        "sd": 157229.25509741783,
+        "sem": 49720.256091947966,
+        "ci95": [
+          234678661.56654543,
+          234903611.63345456
+        ],
+        "ci95HalfWidth": 112475.03345456107,
+        "cvPct": 0.06696558369887709,
+        "median": 234808818.5,
+        "min": 234545926.0,
+        "max": 235038138.0
+      },
+      "btcPrepMs_allPoints": {
+        "n": 10,
+        "mean": 1772795.1,
+        "sd": 4734452.85057708,
+        "sem": 1497165.44825004,
+        "ci95": [
+          -1614028.4426528094,
+          5159618.64265281
+        ],
+        "ci95HalfWidth": 3386823.5426528095,
+        "cvPct": 267.0614810801925,
+        "median": 135436.0,
+        "min": 59358.0,
+        "max": 15207421.0
+      },
+      "btcPrepMs_sleepFiltered": {
+        "n": 8,
+        "mean": 155833.375,
+        "sd": 107415.13245074324,
+        "sem": 37976.98427898586,
+        "ci95": [
+          66032.07697155215,
+          245634.67302844784
+        ],
+        "ci95HalfWidth": 89801.29802844785,
+        "cvPct": 68.92947832949343,
+        "median": 127113.5,
+        "min": 59358.0,
+        "max": 412508.0
+      },
+      "btcPrepMs_min": 59358,
+      "merkleProofDepth": 9,
+      "merkleElementsPerSwap": 18,
+      "DERIVED_headerGasAmortisedPerSwap": 822.119,
+      "DERIVED_gasPerSwapExcludingHeaders": {
+        "n": 10,
+        "mean": 468760.28099999996,
+        "sd": 314.4477345725006,
+        "sem": 99.43710463291748,
+        "ci95": [
+          468535.3386415067,
+          468985.22335849324
+        ],
+        "ci95HalfWidth": 224.9423584932686,
+        "cvPct": 0.0670807121076243,
+        "median": 468795.881,
+        "min": 468269.881,
+        "max": 469253.881
+      }
+    }
+  ],
+  "fits": {
+    "gasPerSwap_vs_N": {
+      "note": "PRIMARY Q1 TEST. y = gasPerSwap (as reported), x = N.",
+      "allPoints": {
+        "n": 100,
+        "slope": 10.186012121212121,
+        "slopeSE": 0.7496859463340922,
+        "slopeCI95": [
+          8.698284759609724,
+          11.673739482814518
+        ],
+        "slopeT": 13.587038907453117,
+        "slopeP": 0.0,
+        "intercept": 465657.3066666667,
+        "interceptSE": 232.5839482747975,
+        "interceptCI95": [
+          465195.75139087427,
+          466118.86194245913
+        ],
+        "r2": 0.6532294570654837,
+        "df": 98,
+        "residSD": 1076.654470986335,
+        "xMean": 275.0,
+        "yMean": 468458.46
+      },
+      "levelMeans": {
+        "n": 10,
+        "slope": 10.186012121212132,
+        "slopeSE": 2.4014751992699677,
+        "slopeCI95": [
+          4.6482003811053385,
+          15.723823861318925
+        ],
+        "slopeT": 4.241564570106163,
+        "slopeP": 0.002831439835460081,
+        "intercept": 465657.30666666664,
+        "interceptSE": 745.038087297029,
+        "interceptCI95": [
+          463939.2457564751,
+          467375.3675768582
+        ],
+        "r2": 0.6921996070440325,
+        "df": 8,
+        "residSD": 1090.6240856139093,
+        "xMean": 275.0,
+        "yMean": 468458.45999999996
+      },
+      "distinguishableFromFlat95_allPoints": true,
+      "distinguishableFromFlat95_levelMeans": true,
+      "predictedChangeOverSweptRange_gas": 4583.705454545455,
+      "predictedChangeOverSweptRange_pct": 0.9784657223493103,
+      "observedRange_gas": 4823.299999999988,
+      "observedRange_pct": 1.0356736570469287
+    },
+    "DERIVED_gasPerSwapExHeaders_vs_N": {
+      "note": "y = gasPerSwap - 4*98488/N, i.e. the 5 per-swap transactions alone with the shared submitHeader cost removed. DERIVED: uses submitHeader gas measured in per_state_cost.json, not a per-tx figure from this sweep.",
+      "allPoints": {
+        "n": 100,
+        "slope": 22.361993905242894,
+        "slopeSE": 1.3229260289028224,
+        "slopeCI95": [
+          19.736690256163097,
+          24.98729755432269
+        ],
+        "slopeT": 16.903434823025567,
+        "slopeP": 0.0,
+        "intercept": 459900.95122407406,
+        "interceptSE": 410.42700691176736,
+        "interceptCI95": [
+          459086.4721864063,
+          460715.4302617418
+        ],
+        "r2": 0.7446095072803032,
+        "df": 98,
+        "residSD": 1899.9078624420106,
+        "xMean": 275.0,
+        "yMean": 466050.4995480159
+      },
+      "distinguishableFromFlat95": true
+    },
+    "DERIVED_gasPerSwapExHeaders_vs_merkleElements": {
+      "note": "x = 2*ceil(log2(N+1)) = number of 32-byte Merkle siblings a swap carries (one lock proof + one redeem proof in blocks holding N+1 transactions). slope = marginal gas of ONE extra sibling; intercept = gas of a swap whose proofs are empty.",
+      "fit": {
+        "n": 100,
+        "slope": 1884.5254453538362,
+        "slopeSE": 23.827423506613297,
+        "slopeCI95": [
+          1837.2406988801717,
+          1931.8101918275006
+        ],
+        "slopeT": 79.09060939093085,
+        "slopeP": 0.0,
+        "intercept": 435144.282244213,
+        "interceptSE": 393.54941121902965,
+        "interceptCI95": [
+          434363.29624590784,
+          435925.2682425181
+        ],
+        "r2": 0.9845750047718811,
+        "df": 98,
+        "residSD": 466.9202358112004,
+        "xMean": 16.4,
+        "yMean": 466050.4995480159
+      },
+      "interceptAtDepth1_bothProofs": 438913.3331349206
+    },
+    "gasPerSwap_logN": {
+      "exponent": 0.004637449443984083,
+      "exponentSE": 0.0003098993744433579,
+      "exponentCI95": [
+        0.004022464221228702,
+        0.005252434666739464
+      ],
+      "coefA": 456821.88023058145,
+      "r2": 0.695588287012908,
+      "n": 100,
+      "tVsLinear": -3211.88951201947,
+      "pVsLinear": 0.0,
+      "verdict": "SUBLINEAR (exponent CI entirely below 1)"
+    },
+    "structuralModel_gasPerSwap": {
+      "model": "gasPerSwap = constGas + gasPerMerkleSibling*2*ceil(log2(N+1)) + headerGasPerLevel/N",
+      "fit": {
+        "n": 100,
+        "k": 3,
+        "df": 97,
+        "coefficients": {
+          "constGas": {
+            "estimate": 437754.3525229216,
+            "se": 1348.1497462196178,
+            "ci95": [
+              435078.64846338064,
+              440430.0565824625
+            ],
+            "t": 324.7075139467556,
+            "p": 0.0
+          },
+          "gasPerMerkleSibling": {
+            "estimate": 1744.9839097574845,
+            "se": 72.91198230062808,
+            "ci95": [
+              1600.2738079471878,
+              1889.6940115677812
+            ],
+            "t": 23.932745410248607,
+            "p": 0.0
+          },
+          "headerGasPerLevel": {
+            "estimate": 356161.48352393723,
+            "se": 27159.291396769942,
+            "ci95": [
+              302257.80817305815,
+              410065.1588748163
+            ],
+            "t": 13.113798821949219,
+            "p": 0.0
+          }
+        },
+        "r2": 0.937416981941948,
+        "adjR2": 0.9361266104355964,
+        "residSD": 459.7382848606553,
+        "maxAbsResid": 1211.2579052342917
+      },
+      "impliedSubmitHeaderGas": 89040.37088098431,
+      "independentSubmitHeaderGas": 102764.875,
+      "headerGasPerLevel_expected": 411059.5,
+      "headerGasPerLevel_CI95": [
+        302257.80817305815,
+        410065.1588748163
+      ],
+      "expectedInsideCI": false,
+      "expectedInsideCI_note": "The sweep-internal estimate of the level's header gas (~356k, CI [302k, 410k]) lands just BELOW the directly measured 411,060 - the measured value sits about 1,000 gas outside the upper CI bound. This is not a contradiction, it is the known confound: inside a Merkle-depth stratum the per-swap gas drifts slightly DOWN with N (see Q1_withinMerkleDepthStrata) because the wallet's funding transactions get smaller as a level proceeds, and a 1/N regressor absorbs part of that. The MEASURED header cost from the ladder is the authority here; this regression is only a consistency check, and it agrees to within 13%.",
+      "constGasVsSingleSwapMeasurement": {
+        "constGas": 437754.3525229216,
+        "plusTwoSiblings_depth1Equivalent": 441244.32034243655,
+        "base_vs_full_happyTotalInclPropose": 435478,
+        "xcheck_real_completion": 436999
+      }
+    },
+    "Q1_whichRegressorExplainsIt": {
+      "note": "Same y (gasPerSwap), two rival single-regressor models. If concurrency were the driver, N would win. It does not.",
+      "vs_N": {
+        "r2": 0.6532294570654837,
+        "slope": 10.186012121212121
+      },
+      "vs_2xMerkleDepth": {
+        "r2": 0.8264632785439394,
+        "slope": 839.68125
+      },
+      "vs_log2N": {
+        "r2": 0.695588287012908
+      },
+      "structuralModel_r2": 0.937416981941948
+    },
+    "Q1_withinMerkleDepthStrata": {
+      "note": "y = gasPerSwap - 4*98488/N (shared-relay amortisation removed), x = N, fitted SEPARATELY inside each Merkle-depth stratum. This is the test that isolates contract-level inter-swap coupling from the Bitcoin-block-occupancy term, because inside a stratum the proof length does not change.",
+      "strata": {
+        "depth6": {
+          "levels": [
+            50
+          ],
+          "note": "fewer than 3 distinct N in this stratum; not fitted"
+        },
+        "depth7": {
+          "levels": [
+            100
+          ],
+          "note": "fewer than 3 distinct N in this stratum; not fitted"
+        },
+        "depth8": {
+          "levels": [
+            150,
+            200,
+            250
+          ],
+          "fit": {
+            "n": 30,
+            "slope": -1.0904133333334467,
+            "slopeSE": 1.7547210791245234,
+            "slopeCI95": [
+              -4.6847965236707845,
+              2.5039698570038906
+            ],
+            "slopeT": -0.6214168999881637,
+            "slopeP": 0.5393521437014206,
+            "intercept": 465634.9052777778,
+            "interceptSE": 358.18094039674577,
+            "interceptCI95": [
+              464901.2048814142,
+              466368.60567414144
+            ],
+            "r2": 0.013603776547795654,
+            "df": 28,
+            "residSD": 392.36756144742213,
+            "xMean": 200.0,
+            "yMean": 465416.8226111111
+          },
+          "fitOnRawGasPerSwapNoHeaderCorrection": {
+            "n": 30,
+            "slope": -12.052,
+            "slopeSE": 1.7990025543272965,
+            "slopeCI95": [
+              -15.737089680391927,
+              -8.366910319608072
+            ],
+            "slopeT": -6.6992678643008485,
+            "slopeP": 2.8497660764514876e-07,
+            "intercept": 469973.8666666667,
+            "interceptSE": 367.21985867212084,
+            "interceptCI95": [
+              469221.6508855537,
+              470726.0824477797
+            ],
+            "r2": 0.6158078068726701,
+            "df": 28,
+            "residSD": 402.26920031715935,
+            "xMean": 200.0,
+            "yMean": 467563.4666666667
+          },
+          "distinguishableFromFlat95": false,
+          "changeAcrossStratum_gas": -109.04133333334467,
+          "changeAcrossStratum_pct": -0.023428747745213425
+        },
+        "depth9": {
+          "levels": [
+            300,
+            350,
+            400,
+            450,
+            500
+          ],
+          "fit": {
+            "n": 50,
+            "slope": -1.9729023492064326,
+            "slopeSE": 0.6978034401777705,
+            "slopeCI95": [
+              -3.3759302000176197,
+              -0.5698744983952455
+            ],
+            "slopeT": -2.827303844623955,
+            "slopeP": 0.006826120250074341,
+            "intercept": 469792.50346904766,
+            "interceptSE": 283.44909734456496,
+            "interceptCI95": [
+              469222.59086190944,
+              470362.4160761859
+            ],
+            "r2": 0.14275989248507803,
+            "df": 48,
+            "residSD": 348.90172008888527,
+            "xMean": 400.0,
+            "yMean": 469003.3425293651
+          },
+          "fitOnRawGasPerSwapNoHeaderCorrection": {
+            "n": 50,
+            "slope": -4.6872,
+            "slopeSE": 0.6943474586497259,
+            "slopeCI95": [
+              -6.083279134229193,
+              -3.2911208657708064
+            ],
+            "slopeT": -6.750510773259024,
+            "slopeP": 1.7747511016352746e-08,
+            "intercept": 471939.8,
+            "interceptSE": 282.0452710115876,
+            "interceptCI95": [
+              471372.70997488056,
+              472506.8900251194
+            ],
+            "r2": 0.4870117559169149,
+            "df": 48,
+            "residSD": 347.17372932486296,
+            "xMean": 400.0,
+            "yMean": 470064.92
+          },
+          "distinguishableFromFlat95": true,
+          "changeAcrossStratum_gas": -394.5804698412865,
+          "changeAcrossStratum_pct": -0.08413169674085663
+        }
+      }
+    },
+    "execMs_vs_N": {
+      "allPoints": {
+        "n": 100,
+        "slope": 2.6617939393939394,
+        "slopeSE": 0.07245420953627363,
+        "slopeCI95": [
+          2.5180109186270663,
+          2.8055769601608125
+        ],
+        "slopeT": 36.7376023619626,
+        "slopeP": 0.0,
+        "intercept": -10.373333333333335,
+        "interceptSE": 22.47832736558486,
+        "interceptCI95": [
+          -54.980842422123835,
+          34.234175755457166
+        ],
+        "r2": 0.9323041457691273,
+        "df": 98,
+        "residSD": 104.05443642162923,
+        "xMean": 275.0,
+        "yMean": 721.62
+      },
+      "levelMeans": {
+        "n": 10,
+        "slope": 2.6617939393939394,
+        "slopeSE": 0.06314145851409689,
+        "slopeCI95": [
+          2.5161894749576095,
+          2.8073984038302693
+        ],
+        "slopeT": 42.1560414034413,
+        "slopeP": 1.1048850723227588e-10,
+        "intercept": -10.373333333333335,
+        "interceptSE": 19.58912234229533,
+        "interceptCI95": [
+          -55.54593045968668,
+          34.79926379302001
+        ],
+        "r2": 0.9955185382503084,
+        "df": 8,
+        "residSD": 28.67553888426563,
+        "xMean": 275.0,
+        "yMean": 721.62
+      },
+      "powerLaw_allPoints": {
+        "exponent": 0.9745906518333396,
+        "exponentSE": 0.016961549902288358,
+        "exponentCI95": [
+          0.9409310080742268,
+          1.0082502955924524
+        ],
+        "coefA": 3.0017083573041656,
+        "r2": 0.9711723673756809,
+        "n": 100,
+        "tVsLinear": -1.4980557975561135,
+        "pVsLinear": 0.13733297149394996,
+        "verdict": "INDISTINGUISHABLE FROM LINEAR (exponent CI contains 1)"
+      },
+      "powerLaw_levelMeans": {
+        "exponent": 0.9764025850160692,
+        "exponentSE": 0.020809132290659865,
+        "exponentCI95": [
+          0.9284166399037971,
+          1.0243885301283415
+        ],
+        "coefA": 2.990413093747909,
+        "r2": 0.9963795305671316,
+        "n": 10,
+        "tVsLinear": -1.1339932225104072,
+        "pVsLinear": 0.2896327442909732,
+        "verdict": "INDISTINGUISHABLE FROM LINEAR (exponent CI contains 1)"
+      },
+      "marginalMsPerSwap": 2.6617939393939394,
+      "interceptMs": -10.373333333333335,
+      "verdict": "INDISTINGUISHABLE FROM LINEAR (exponent CI contains 1)"
+    },
+    "throughput_vs_N": {
+      "n": 100,
+      "slope": 0.020842424242424232,
+      "slopeSE": 0.031644178302997227,
+      "slopeCI95": [
+        -0.041954417724537146,
+        0.08363926620938561
+      ],
+      "slopeT": 0.6586495640005324,
+      "slopeP": 0.5116653380563783,
+      "intercept": 379.27533333333326,
+      "interceptSE": 9.817348138393509,
+      "interceptCI95": [
+        359.79312546311195,
+        398.7575412035546
+      ],
+      "r2": 0.004407217473340053,
+      "df": 98,
+      "residSD": 45.44549116494675,
+      "xMean": 275.0,
+      "yMean": 385.00699999999995
+    },
+    "phaseSplit": {
+      "note": "Both halves of the timed window, fitted against N. In the V4 header comment the standalone-node mode goes quadratic in SUBMISSION; in-process it should not.",
+      "perLevel": [
+        {
+          "N": 50,
+          "submitMs": {
+            "n": 10,
+            "mean": 53.5,
+            "sd": 4.743416490252569,
+            "sem": 1.5,
+            "ci95": [
+              50.106764255802695,
+              56.893235744197305
+            ],
+            "ci95HalfWidth": 3.393235744197304,
+            "cvPct": 8.866199047201064,
+            "median": 55.0,
+            "min": 45.0,
+            "max": 61.0
+          },
+          "mineMs": {
+            "n": 10,
+            "mean": 84.9,
+            "sd": 11.675710780171896,
+            "sem": 3.6921839366724702,
+            "ci95": [
+              76.54769966128791,
+              93.2523003387121
+            ],
+            "ci95HalfWidth": 8.352300338712094,
+            "cvPct": 13.752309517281383,
+            "median": 84.0,
+            "min": 64.0,
+            "max": 103.0
+          },
+          "headerRelayMs": {
+            "n": 10,
+            "mean": 4.5,
+            "sd": 4.352521619066865,
+            "sem": 1.376388188137505,
+            "ci95": [
+              1.3863936014139027,
+              7.613606398586097
+            ],
+            "ci95HalfWidth": 3.1136063985860973,
+            "cvPct": 96.72270264593033,
+            "median": 2.5,
+            "min": 1.0,
+            "max": 13.0
+          },
+          "submitSharePct": 37.43876836948915,
+          "byPhase": {
+            "finalizeMine": {
+              "n": 10,
+              "mean": 7.5,
+              "sd": 4.034572812303401,
+              "sem": 1.2758439472669756,
+              "ci95": [
+                4.613840476077279,
+                10.386159523922721
+              ],
+              "ci95HalfWidth": 2.8861595239227213,
+              "cvPct": 53.79430416404535,
+              "median": 6.0,
+              "min": 5.0,
+              "max": 18.0
+            },
+            "finalizeSubmit": {
+              "n": 10,
+              "mean": 6.8,
+              "sd": 1.5491933384829668,
+              "sem": 0.4898979485566356,
+              "ci95": [
+                5.691773846632461,
+                7.908226153367538
+              ],
+              "ci95HalfWidth": 1.1082261533675386,
+              "cvPct": 22.782254977690688,
+              "median": 6.0,
+              "min": 6.0,
+              "max": 11.0
+            },
+            "lockEthMine": {
+              "n": 10,
+              "mean": 5.3,
+              "sd": 1.2516655570345725,
+              "sem": 0.3958114029012639,
+              "ci95": [
+                4.4046123998097,
+                6.195387600190299
+              ],
+              "ci95HalfWidth": 0.8953876001902994,
+              "cvPct": 23.616331264803257,
+              "median": 5.0,
+              "min": 4.0,
+              "max": 8.0
+            },
+            "lockEthSubmit": {
+              "n": 10,
+              "mean": 7.5,
+              "sd": 3.0276503540974917,
+              "sem": 0.9574271077563381,
+              "ci95": [
+                5.3341494103318325,
+                9.665850589668167
+              ],
+              "ci95HalfWidth": 2.165850589668167,
+              "cvPct": 40.36867138796655,
+              "median": 7.0,
+              "min": 6.0,
+              "max": 16.0
+            },
+            "lockHeaders": {
+              "n": 10,
+              "mean": 2.5,
+              "sd": 3.3747427885527643,
+              "sem": 1.0671873729054746,
+              "ci95": [
+                0.08585444033408418,
+                4.914145559665916
+              ],
+              "ci95HalfWidth": 2.414145559665916,
+              "cvPct": 134.98971154211057,
+              "median": 1.5,
+              "min": 1.0,
+              "max": 12.0
+            },
+            "mirrorLockMine": {
+              "n": 10,
+              "mean": 38.4,
+              "sd": 8.971560003081342,
+              "sem": 2.8370563774604283,
+              "ci95": [
+                31.98213259446557,
+                44.81786740553443
+              ],
+              "ci95HalfWidth": 6.417867405534429,
+              "cvPct": 23.36343750802433,
+              "median": 41.5,
+              "min": 17.0,
+              "max": 47.0
+            },
+            "mirrorLockSubmit": {
+              "n": 10,
+              "mean": 13.5,
+              "sd": 2.4608038433722332,
+              "sem": 0.7781745019952501,
+              "ci95": [
+                11.73964697640452,
+                15.26035302359548
+              ],
+              "ci95HalfWidth": 1.7603530235954792,
+              "cvPct": 18.228176617572096,
+              "median": 13.0,
+              "min": 11.0,
+              "max": 20.0
+            },
+            "mirrorRedeemMine": {
+              "n": 10,
+              "mean": 25.5,
+              "sd": 6.114645442614713,
+              "sem": 1.9336206683030899,
+              "ci95": [
+                21.125846155063517,
+                29.874153844936483
+              ],
+              "ci95HalfWidth": 4.374153844936482,
+              "cvPct": 23.979001735743974,
+              "median": 26.0,
+              "min": 16.0,
+              "max": 36.0
+            },
+            "mirrorRedeemSubmit": {
+              "n": 10,
+              "mean": 11.0,
+              "sd": 2.0,
+              "sem": 0.6324555320336759,
+              "ci95": [
+                9.569286188058673,
+                12.430713811941327
+              ],
+              "ci95HalfWidth": 1.430713811941328,
+              "cvPct": 18.181818181818183,
+              "median": 10.0,
+              "min": 9.0,
+              "max": 16.0
+            },
+            "proposeMine": {
+              "n": 10,
+              "mean": 8.2,
+              "sd": 2.485513584307633,
+              "sem": 0.7859884081701063,
+              "ci95": [
+                6.421970692581636,
+                9.978029307418362
+              ],
+              "ci95HalfWidth": 1.7780293074183633,
+              "cvPct": 30.311141272044306,
+              "median": 8.0,
+              "min": 5.0,
+              "max": 12.0
+            },
+            "proposeSubmit": {
+              "n": 10,
+              "mean": 14.7,
+              "sd": 4.191260749066641,
+              "sem": 1.3253930234714026,
+              "ci95": [
+                11.701752678431399,
+                17.698247321568598
+              ],
+              "ci95HalfWidth": 2.9982473215686,
+              "cvPct": 28.511977884807088,
+              "median": 14.0,
+              "min": 9.0,
+              "max": 22.0
+            },
+            "redeemHeaders": {
+              "n": 10,
+              "mean": 2.0,
+              "sd": 3.366501646120693,
+              "sem": 1.0645812948447542,
+              "ci95": [
+                -0.4082502015140461,
+                4.408250201514046
+              ],
+              "ci95HalfWidth": 2.408250201514046,
+              "cvPct": 168.32508230603466,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 11.0
+            }
+          }
+        },
+        {
+          "N": 100,
+          "submitMs": {
+            "n": 10,
+            "mean": 109.9,
+            "sd": 13.714955340794953,
+            "sem": 4.337049688440288,
+            "ci95": [
+              100.08891198188309,
+              119.71108801811693
+            ],
+            "ci95HalfWidth": 9.811088018116912,
+            "cvPct": 12.479486206364834,
+            "median": 106.5,
+            "min": 96.0,
+            "max": 132.0
+          },
+          "mineMs": {
+            "n": 10,
+            "mean": 157.5,
+            "sd": 28.03668232076605,
+            "sem": 8.865977416819623,
+            "ci95": [
+              137.44376568133438,
+              177.55623431866562
+            ],
+            "ci95HalfWidth": 20.056234318665616,
+            "cvPct": 17.801068140168923,
+            "median": 162.5,
+            "min": 117.0,
+            "max": 199.0
+          },
+          "headerRelayMs": {
+            "n": 10,
+            "mean": 2.1,
+            "sd": 0.8755950357709131,
+            "sem": 0.27688746209726917,
+            "ci95": [
+              1.4736370443276468,
+              2.7263629556723536
+            ],
+            "ci95HalfWidth": 0.6263629556723533,
+            "cvPct": 41.69500170337682,
+            "median": 2.0,
+            "min": 1.0,
+            "max": 3.0
+          },
+          "submitSharePct": 40.77922077922078,
+          "byPhase": {
+            "finalizeMine": {
+              "n": 10,
+              "mean": 12.1,
+              "sd": 2.282785822435191,
+              "sem": 0.7218802609235905,
+              "ci95": [
+                10.466993397069064,
+                13.733006602930935
+              ],
+              "ci95HalfWidth": 1.6330066029309356,
+              "cvPct": 18.86599853252224,
+              "median": 11.0,
+              "min": 10.0,
+              "max": 18.0
+            },
+            "finalizeSubmit": {
+              "n": 10,
+              "mean": 11.3,
+              "sd": 0.6749485577105528,
+              "sem": 0.21343747458109494,
+              "ci95": [
+                10.817170888066817,
+                11.782829111933184
+              ],
+              "ci95HalfWidth": 0.48282911193318323,
+              "cvPct": 5.972996085934096,
+              "median": 11.0,
+              "min": 10.0,
+              "max": 12.0
+            },
+            "lockEthMine": {
+              "n": 10,
+              "mean": 11.2,
+              "sd": 3.489667287547307,
+              "sem": 1.1035296904831233,
+              "ci95": [
+                8.703642406313119,
+                13.69635759368688
+              ],
+              "ci95HalfWidth": 2.496357593686881,
+              "cvPct": 31.157743638815244,
+              "median": 10.0,
+              "min": 9.0,
+              "max": 21.0
+            },
+            "lockEthSubmit": {
+              "n": 10,
+              "mean": 14.1,
+              "sd": 7.030884249746494,
+              "sem": 2.2233608194203054,
+              "ci95": [
+                9.070408396863474,
+                19.129591603136525
+              ],
+              "ci95HalfWidth": 5.029591603136525,
+              "cvPct": 49.86442730316662,
+              "median": 12.0,
+              "min": 11.0,
+              "max": 34.0
+            },
+            "lockHeaders": {
+              "n": 10,
+              "mean": 1.5,
+              "sd": 0.7071067811865476,
+              "sem": 0.22360679774997896,
+              "ci95": [
+                0.9941662808195161,
+                2.005833719180484
+              ],
+              "ci95HalfWidth": 0.5058337191804839,
+              "cvPct": 47.14045207910317,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 3.0
+            },
+            "mirrorLockMine": {
+              "n": 10,
+              "mean": 70.8,
+              "sd": 15.389751279486113,
+              "sem": 4.866666666666666,
+              "ci95": [
+                59.790835141048746,
+                81.80916485895125
+              ],
+              "ci95HalfWidth": 11.009164858951252,
+              "cvPct": 21.736936835432363,
+              "median": 73.0,
+              "min": 52.0,
+              "max": 90.0
+            },
+            "mirrorLockSubmit": {
+              "n": 10,
+              "mean": 29.0,
+              "sd": 2.8284271247461903,
+              "sem": 0.8944271909999159,
+              "ci95": [
+                26.976665123278064,
+                31.023334876721936
+              ],
+              "ci95HalfWidth": 2.0233348767219357,
+              "cvPct": 9.753196981883415,
+              "median": 28.5,
+              "min": 25.0,
+              "max": 34.0
+            },
+            "mirrorRedeemMine": {
+              "n": 10,
+              "mean": 52.2,
+              "sd": 13.231276078544603,
+              "sem": 4.184096875870187,
+              "ci95": [
+                42.73491528240868,
+                61.66508471759133
+              ],
+              "ci95HalfWidth": 9.465084717591326,
+              "cvPct": 25.34727218111993,
+              "median": 53.0,
+              "min": 34.0,
+              "max": 71.0
+            },
+            "mirrorRedeemSubmit": {
+              "n": 10,
+              "mean": 23.6,
+              "sd": 4.926120853842978,
+              "sem": 1.557776192739723,
+              "ci95": [
+                20.076065427557324,
+                27.12393457244268
+              ],
+              "ci95HalfWidth": 3.523934572442678,
+              "cvPct": 20.873393448487192,
+              "median": 21.5,
+              "min": 20.0,
+              "max": 33.0
+            },
+            "proposeMine": {
+              "n": 10,
+              "mean": 11.2,
+              "sd": 1.4757295747452437,
+              "sem": 0.4666666666666666,
+              "ci95": [
+                10.144326657360839,
+                12.25567334263916
+              ],
+              "ci95HalfWidth": 1.0556733426391611,
+              "cvPct": 13.176156917368248,
+              "median": 11.0,
+              "min": 10.0,
+              "max": 15.0
+            },
+            "proposeSubmit": {
+              "n": 10,
+              "mean": 31.9,
+              "sd": 9.421606374003675,
+              "sem": 2.979373535941183,
+              "ci95": [
+                25.160188815019243,
+                38.63981118498075
+              ],
+              "ci95HalfWidth": 6.739811184980755,
+              "cvPct": 29.534816219447258,
+              "median": 28.0,
+              "min": 23.0,
+              "max": 47.0
+            },
+            "redeemHeaders": {
+              "n": 10,
+              "mean": 0.6,
+              "sd": 0.5163977794943223,
+              "sem": 0.16329931618554522,
+              "ci95": [
+                0.23059128221082037,
+                0.9694087177891796
+              ],
+              "ci95HalfWidth": 0.3694087177891796,
+              "cvPct": 86.06629658238705,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0
+            }
+          }
+        },
+        {
+          "N": 150,
+          "submitMs": {
+            "n": 10,
+            "mean": 156.0,
+            "sd": 12.445436468396313,
+            "sem": 3.9355925715054507,
+            "ci95": [
+              147.09707107451354,
+              164.90292892548646
+            ],
+            "ci95HalfWidth": 8.902928925486453,
+            "cvPct": 7.9778438899976365,
+            "median": 157.5,
+            "min": 137.0,
+            "max": 182.0
+          },
+          "mineMs": {
+            "n": 10,
+            "mean": 231.2,
+            "sd": 44.58898718044376,
+            "sem": 14.100275805025154,
+            "ci95": [
+              199.30296009023215,
+              263.09703990976783
+            ],
+            "ci95HalfWidth": 31.897039909767845,
+            "cvPct": 19.28589410918848,
+            "median": 241.0,
+            "min": 163.0,
+            "max": 297.0
+          },
+          "headerRelayMs": {
+            "n": 10,
+            "mean": 1.8,
+            "sd": 0.6324555320336759,
+            "sem": 0.19999999999999998,
+            "ci95": [
+              1.3475685674403595,
+              2.2524314325596406
+            ],
+            "ci95HalfWidth": 0.4524314325596405,
+            "cvPct": 35.136418446315325,
+            "median": 2.0,
+            "min": 1.0,
+            "max": 3.0
+          },
+          "submitSharePct": 40.102827763496144,
+          "byPhase": {
+            "finalizeMine": {
+              "n": 10,
+              "mean": 20.5,
+              "sd": 4.222953153106642,
+              "sem": 1.3354150416006751,
+              "ci95": [
+                17.479081298334574,
+                23.520918701665426
+              ],
+              "ci95HalfWidth": 3.020918701665427,
+              "cvPct": 20.599771478568986,
+              "median": 20.5,
+              "min": 15.0,
+              "max": 29.0
+            },
+            "finalizeSubmit": {
+              "n": 10,
+              "mean": 18.7,
+              "sd": 4.3728963196286985,
+              "sem": 1.3828312341794358,
+              "ci95": [
+                15.571818418659909,
+                21.82818158134009
+              ],
+              "ci95HalfWidth": 3.1281815813400895,
+              "cvPct": 23.38447229747967,
+              "median": 18.0,
+              "min": 14.0,
+              "max": 29.0
+            },
+            "lockEthMine": {
+              "n": 10,
+              "mean": 16.3,
+              "sd": 1.766981104093143,
+              "sem": 0.5587684871413403,
+              "ci95": [
+                15.035977864467302,
+                17.5640221355327
+              ],
+              "ci95HalfWidth": 1.2640221355326984,
+              "cvPct": 10.840374871737072,
+              "median": 16.0,
+              "min": 14.0,
+              "max": 19.0
+            },
+            "lockEthSubmit": {
+              "n": 10,
+              "mean": 17.8,
+              "sd": 2.250925735484551,
+              "sem": 0.7118052168020874,
+              "ci95": [
+                16.189784730294033,
+                19.41021526970597
+              ],
+              "ci95HalfWidth": 1.6102152697059695,
+              "cvPct": 12.64565019935141,
+              "median": 17.0,
+              "min": 15.0,
+              "max": 22.0
+            },
+            "lockHeaders": {
+              "n": 10,
+              "mean": 1.2,
+              "sd": 0.4216370213557839,
+              "sem": 0.13333333333333333,
+              "ci95": [
+                0.8983790449602396,
+                1.5016209550397603
+              ],
+              "ci95HalfWidth": 0.30162095503976033,
+              "cvPct": 35.136418446315325,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 2.0
+            },
+            "mirrorLockMine": {
+              "n": 10,
+              "mean": 99.4,
+              "sd": 26.154243335345114,
+              "sem": 8.270697941796957,
+              "ci95": [
+                80.69038140962367,
+                118.10961859037634
+              ],
+              "ci95HalfWidth": 18.709618590376337,
+              "cvPct": 26.312116031534323,
+              "median": 100.0,
+              "min": 57.0,
+              "max": 136.0
+            },
+            "mirrorLockSubmit": {
+              "n": 10,
+              "mean": 40.4,
+              "sd": 2.5473297566057065,
+              "sem": 0.8055363982396381,
+              "ci95": [
+                38.577750066827534,
+                42.22224993317246
+              ],
+              "ci95HalfWidth": 1.8222499331724629,
+              "cvPct": 6.305271674766601,
+              "median": 39.5,
+              "min": 38.0,
+              "max": 46.0
+            },
+            "mirrorRedeemMine": {
+              "n": 10,
+              "mean": 78.1,
+              "sd": 20.349447166937978,
+              "sem": 6.435060217278468,
+              "ci95": [
+                63.54288243644575,
+                92.65711756355424
+              ],
+              "ci95HalfWidth": 14.557117563554245,
+              "cvPct": 26.05563017533672,
+              "median": 78.5,
+              "min": 50.0,
+              "max": 108.0
+            },
+            "mirrorRedeemSubmit": {
+              "n": 10,
+              "mean": 37.8,
+              "sd": 5.094659513211413,
+              "sem": 1.6110727964792761,
+              "ci95": [
+                34.155500133655075,
+                41.44449986634492
+              ],
+              "ci95HalfWidth": 3.6444998663449257,
+              "cvPct": 13.477935220136015,
+              "median": 36.0,
+              "min": 33.0,
+              "max": 50.0
+            },
+            "proposeMine": {
+              "n": 10,
+              "mean": 16.9,
+              "sd": 2.5144029554194813,
+              "sem": 0.7951240294584375,
+              "ci95": [
+                15.101304481447626,
+                18.698695518552373
+              ],
+              "ci95HalfWidth": 1.7986955185523736,
+              "cvPct": 14.878123996564979,
+              "median": 16.5,
+              "min": 14.0,
+              "max": 23.0
+            },
+            "proposeSubmit": {
+              "n": 10,
+              "mean": 41.3,
+              "sd": 7.631076813486635,
+              "sem": 2.4131583730317687,
+              "ci95": [
+                35.84105650147973,
+                46.75894349852027
+              ],
+              "ci95HalfWidth": 5.458943498520273,
+              "cvPct": 18.47718356776425,
+              "median": 44.0,
+              "min": 27.0,
+              "max": 51.0
+            },
+            "redeemHeaders": {
+              "n": 10,
+              "mean": 0.6,
+              "sd": 0.5163977794943223,
+              "sem": 0.16329931618554522,
+              "ci95": [
+                0.23059128221082037,
+                0.9694087177891796
+              ],
+              "ci95HalfWidth": 0.3694087177891796,
+              "cvPct": 86.06629658238705,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0
+            }
+          }
+        },
+        {
+          "N": 200,
+          "submitMs": {
+            "n": 10,
+            "mean": 212.3,
+            "sd": 24.52685602898722,
+            "sem": 7.7560728894632405,
+            "ci95": [
+              194.7545441579158,
+              229.84545584208422
+            ],
+            "ci95HalfWidth": 17.545455842084223,
+            "cvPct": 11.552923235509759,
+            "median": 212.0,
+            "min": 181.0,
+            "max": 249.0
+          },
+          "mineMs": {
+            "n": 10,
+            "mean": 276.5,
+            "sd": 52.96172622228664,
+            "sem": 16.74796836766909,
+            "ci95": [
+              238.61346339475966,
+              314.38653660524034
+            ],
+            "ci95HalfWidth": 37.88653660524035,
+            "cvPct": 19.154331364298965,
+            "median": 277.0,
+            "min": 193.0,
+            "max": 355.0
+          },
+          "headerRelayMs": {
+            "n": 10,
+            "mean": 1.9,
+            "sd": 0.7378647873726218,
+            "sem": 0.2333333333333333,
+            "ci95": [
+              1.3721633286804193,
+              2.4278366713195805
+            ],
+            "ci95HalfWidth": 0.5278366713195806,
+            "cvPct": 38.83498880908537,
+            "median": 2.0,
+            "min": 1.0,
+            "max": 3.0
+          },
+          "submitSharePct": 43.26472386386794,
+          "byPhase": {
+            "finalizeMine": {
+              "n": 10,
+              "mean": 25.6,
+              "sd": 4.926120853842978,
+              "sem": 1.557776192739723,
+              "ci95": [
+                22.076065427557324,
+                29.12393457244268
+              ],
+              "ci95HalfWidth": 3.523934572442678,
+              "cvPct": 19.24265958532413,
+              "median": 24.0,
+              "min": 20.0,
+              "max": 34.0
+            },
+            "finalizeSubmit": {
+              "n": 10,
+              "mean": 22.2,
+              "sd": 5.533734925185902,
+              "sem": 1.7499206331208914,
+              "ci95": [
+                18.241404505457208,
+                26.15859549454279
+              ],
+              "ci95HalfWidth": 3.95859549454279,
+              "cvPct": 24.926733897233795,
+              "median": 21.0,
+              "min": 18.0,
+              "max": 37.0
+            },
+            "lockEthMine": {
+              "n": 10,
+              "mean": 22.4,
+              "sd": 3.062315754094894,
+              "sem": 0.9683892697555967,
+              "ci95": [
+                20.209351277045453,
+                24.590648722954544
+              ],
+              "ci95HalfWidth": 2.190648722954544,
+              "cvPct": 13.671052473637921,
+              "median": 22.0,
+              "min": 18.0,
+              "max": 28.0
+            },
+            "lockEthSubmit": {
+              "n": 10,
+              "mean": 23.3,
+              "sd": 1.7029386365926402,
+              "sem": 0.5385164807134504,
+              "ci95": [
+                22.081791085869188,
+                24.518208914130813
+              ],
+              "ci95HalfWidth": 1.218208914130812,
+              "cvPct": 7.308749513273134,
+              "median": 23.0,
+              "min": 21.0,
+              "max": 26.0
+            },
+            "lockHeaders": {
+              "n": 10,
+              "mean": 1.3,
+              "sd": 0.48304589153964794,
+              "sem": 0.15275252316519466,
+              "ci95": [
+                0.9544497855863565,
+                1.6455502144136436
+              ],
+              "ci95HalfWidth": 0.3455502144136435,
+              "cvPct": 37.157376272280615,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 2.0
+            },
+            "mirrorLockMine": {
+              "n": 10,
+              "mean": 132.4,
+              "sd": 32.80989010784536,
+              "sem": 10.375398252061888,
+              "ci95": [
+                108.92921852721426,
+                155.87078147278575
+              ],
+              "ci95HalfWidth": 23.470781472785752,
+              "cvPct": 24.780883767254807,
+              "median": 139.0,
+              "min": 79.0,
+              "max": 182.0
+            },
+            "mirrorLockSubmit": {
+              "n": 10,
+              "mean": 52.6,
+              "sd": 6.56928881657334,
+              "sem": 2.077391526784384,
+              "ci95": [
+                47.90061387774841,
+                57.29938612225159
+              ],
+              "ci95HalfWidth": 4.699386122251589,
+              "cvPct": 12.489142236831444,
+              "median": 50.0,
+              "min": 49.0,
+              "max": 71.0
+            },
+            "mirrorRedeemMine": {
+              "n": 10,
+              "mean": 72.6,
+              "sd": 21.235190918221885,
+              "sem": 6.715156985010352,
+              "ci95": [
+                57.40925952704444,
+                87.79074047295555
+              ],
+              "ci95HalfWidth": 15.19074047295555,
+              "cvPct": 29.249574267523258,
+              "median": 69.5,
+              "min": 47.0,
+              "max": 112.0
+            },
+            "mirrorRedeemSubmit": {
+              "n": 10,
+              "mean": 49.5,
+              "sd": 6.059886320899281,
+              "sem": 1.9163043135739746,
+              "ci95": [
+                45.165018470947544,
+                53.834981529052456
+              ],
+              "ci95HalfWidth": 4.33498152905246,
+              "cvPct": 12.242194587675314,
+              "median": 47.0,
+              "min": 46.0,
+              "max": 66.0
+            },
+            "proposeMine": {
+              "n": 10,
+              "mean": 23.5,
+              "sd": 3.7785946829182113,
+              "sem": 1.194896555262328,
+              "ci95": [
+                20.796956198710426,
+                26.203043801289574
+              ],
+              "ci95HalfWidth": 2.703043801289574,
+              "cvPct": 16.079126310290263,
+              "median": 22.5,
+              "min": 20.0,
+              "max": 32.0
+            },
+            "proposeSubmit": {
+              "n": 10,
+              "mean": 64.7,
+              "sd": 25.201631340495048,
+              "sem": 7.969455578784677,
+              "ci95": [
+                46.67183897885015,
+                82.72816102114986
+              ],
+              "ci95HalfWidth": 18.028161021149852,
+              "cvPct": 38.95151675501553,
+              "median": 61.5,
+              "min": 32.0,
+              "max": 111.0
+            },
+            "redeemHeaders": {
+              "n": 10,
+              "mean": 0.6,
+              "sd": 0.5163977794943223,
+              "sem": 0.16329931618554522,
+              "ci95": [
+                0.23059128221082037,
+                0.9694087177891796
+              ],
+              "ci95HalfWidth": 0.3694087177891796,
+              "cvPct": 86.06629658238705,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0
+            }
+          }
+        },
+        {
+          "N": 250,
+          "submitMs": {
+            "n": 10,
+            "mean": 269.6,
+            "sd": 21.19853244396361,
+            "sem": 6.703564557590072,
+            "ci95": [
+              254.43548341976748,
+              284.76451658023257
+            ],
+            "ci95HalfWidth": 15.164516580232545,
+            "cvPct": 7.8629571379686976,
+            "median": 263.5,
+            "min": 243.0,
+            "max": 299.0
+          },
+          "mineMs": {
+            "n": 10,
+            "mean": 357.1,
+            "sd": 66.98499002678801,
+            "sem": 21.18251375283134,
+            "ci95": [
+              309.18182478796115,
+              405.0181752120389
+            ],
+            "ci95HalfWidth": 47.918175212038854,
+            "cvPct": 18.758048173281434,
+            "median": 315.5,
+            "min": 285.0,
+            "max": 461.0
+          },
+          "headerRelayMs": {
+            "n": 10,
+            "mean": 2.5,
+            "sd": 0.7071067811865476,
+            "sem": 0.22360679774997896,
+            "ci95": [
+              1.994166280819516,
+              3.005833719180484
+            ],
+            "ci95HalfWidth": 0.5058337191804839,
+            "cvPct": 28.284271247461902,
+            "median": 2.0,
+            "min": 2.0,
+            "max": 4.0
+          },
+          "submitSharePct": 42.84806102987921,
+          "byPhase": {
+            "finalizeMine": {
+              "n": 10,
+              "mean": 29.6,
+              "sd": 2.4129281427805145,
+              "sem": 0.7630348761506398,
+              "ci95": [
+                27.87389518945099,
+                31.326104810549012
+              ],
+              "ci95HalfWidth": 1.7261048105490093,
+              "cvPct": 8.151784266150386,
+              "median": 29.0,
+              "min": 25.0,
+              "max": 33.0
+            },
+            "finalizeSubmit": {
+              "n": 10,
+              "mean": 30.4,
+              "sd": 7.805980613179444,
+              "sem": 2.4684678108764824,
+              "ci95": [
+                24.815937860488965,
+                35.98406213951103
+              ],
+              "ci95HalfWidth": 5.584062139511033,
+              "cvPct": 25.67756780651133,
+              "median": 28.0,
+              "min": 23.0,
+              "max": 49.0
+            },
+            "lockEthMine": {
+              "n": 10,
+              "mean": 27.1,
+              "sd": 2.960855732160327,
+              "sem": 0.9363047936792092,
+              "ci95": [
+                24.981931404416287,
+                29.218068595583716
+              ],
+              "ci95HalfWidth": 2.118068595583716,
+              "cvPct": 10.92566690834069,
+              "median": 26.5,
+              "min": 23.0,
+              "max": 31.0
+            },
+            "lockEthSubmit": {
+              "n": 10,
+              "mean": 26.0,
+              "sd": 2.943920288775949,
+              "sem": 0.9309493362512626,
+              "ci95": [
+                23.894046290796975,
+                28.105953709203025
+              ],
+              "ci95HalfWidth": 2.105953709203026,
+              "cvPct": 11.322770341445956,
+              "median": 26.0,
+              "min": 22.0,
+              "max": 30.0
+            },
+            "lockHeaders": {
+              "n": 10,
+              "mean": 1.4,
+              "sd": 0.5163977794943222,
+              "sem": 0.1632993161855452,
+              "ci95": [
+                1.0305912822108203,
+                1.7694087177891795
+              ],
+              "ci95HalfWidth": 0.3694087177891795,
+              "cvPct": 36.88555567816587,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 2.0
+            },
+            "mirrorLockMine": {
+              "n": 10,
+              "mean": 158.0,
+              "sd": 48.4538726809094,
+              "sem": 15.322459912748272,
+              "ci95": [
+                123.33818755668818,
+                192.66181244331182
+              ],
+              "ci95HalfWidth": 34.661812443311824,
+              "cvPct": 30.667008025892024,
+              "median": 145.5,
+              "min": 95.0,
+              "max": 242.0
+            },
+            "mirrorLockSubmit": {
+              "n": 10,
+              "mean": 64.1,
+              "sd": 2.330951164939612,
+              "sem": 0.7371114795831993,
+              "ci95": [
+                62.43253798668008,
+                65.76746201331991
+              ],
+              "ci95HalfWidth": 1.6674620133199156,
+              "cvPct": 3.636429274476774,
+              "median": 64.0,
+              "min": 61.0,
+              "max": 68.0
+            },
+            "mirrorRedeemMine": {
+              "n": 10,
+              "mean": 111.6,
+              "sd": 28.230007675049137,
+              "sem": 8.927112261718976,
+              "ci95": [
+                91.40546905404875,
+                131.79453094595124
+              ],
+              "ci95HalfWidth": 20.194530945951247,
+              "cvPct": 25.295705802015355,
+              "median": 112.0,
+              "min": 56.0,
+              "max": 143.0
+            },
+            "mirrorRedeemSubmit": {
+              "n": 10,
+              "mean": 61.7,
+              "sd": 9.298147963737486,
+              "sem": 2.9403325586667157,
+              "ci95": [
+                55.048505641403324,
+                68.35149435859668
+              ],
+              "ci95HalfWidth": 6.651494358596677,
+              "cvPct": 15.069931869914887,
+              "median": 58.0,
+              "min": 55.0,
+              "max": 83.0
+            },
+            "proposeMine": {
+              "n": 10,
+              "mean": 30.8,
+              "sd": 6.178816859057871,
+              "sem": 1.953913451967046,
+              "ci95": [
+                26.379940689144988,
+                35.220059310855014
+              ],
+              "ci95HalfWidth": 4.420059310855015,
+              "cvPct": 20.061093698239844,
+              "median": 27.5,
+              "min": 24.0,
+              "max": 41.0
+            },
+            "proposeSubmit": {
+              "n": 10,
+              "mean": 87.4,
+              "sd": 11.777568132306055,
+              "sem": 3.724394059590246,
+              "ci95": [
+                78.97483530101485,
+                95.82516469898516
+              ],
+              "ci95HalfWidth": 8.425164698985151,
+              "cvPct": 13.475478412249489,
+              "median": 85.0,
+              "min": 69.0,
+              "max": 109.0
+            },
+            "redeemHeaders": {
+              "n": 10,
+              "mean": 1.1,
+              "sd": 0.7378647873726218,
+              "sem": 0.2333333333333333,
+              "ci95": [
+                0.5721633286804195,
+                1.6278366713195807
+              ],
+              "ci95HalfWidth": 0.5278366713195806,
+              "cvPct": 67.0786170338747,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 3.0
+            }
+          }
+        },
+        {
+          "N": 300,
+          "submitMs": {
+            "n": 10,
+            "mean": 285.8,
+            "sd": 16.088643337598246,
+            "sem": 5.0876757408903766,
+            "ci95": [
+              274.2908778807502,
+              297.3091221192498
+            ],
+            "ci95HalfWidth": 11.509122119249819,
+            "cvPct": 5.629336367249211,
+            "median": 283.0,
+            "min": 265.0,
+            "max": 316.0
+          },
+          "mineMs": {
+            "n": 10,
+            "mean": 470.0,
+            "sd": 77.84885641064,
+            "sem": 24.617969949702278,
+            "ci95": [
+              414.3102829447301,
+              525.68971705527
+            ],
+            "ci95HalfWidth": 55.68971705526992,
+            "cvPct": 16.563586470348934,
+            "median": 492.0,
+            "min": 371.0,
+            "max": 607.0
+          },
+          "headerRelayMs": {
+            "n": 10,
+            "mean": 2.3,
+            "sd": 0.48304589153964794,
+            "sem": 0.15275252316519466,
+            "ci95": [
+              1.9544497855863563,
+              2.6455502144136434
+            ],
+            "ci95HalfWidth": 0.3455502144136435,
+            "cvPct": 21.00199528433252,
+            "median": 2.0,
+            "min": 2.0,
+            "max": 3.0
+          },
+          "submitSharePct": 37.69951193773908,
+          "byPhase": {
+            "finalizeMine": {
+              "n": 10,
+              "mean": 41.6,
+              "sd": 8.315981935740094,
+              "sem": 2.6297443897754693,
+              "ci95": [
+                35.65110489234104,
+                47.548895107658964
+              ],
+              "ci95HalfWidth": 5.9488951076589665,
+              "cvPct": 19.990341191682916,
+              "median": 39.5,
+              "min": 31.0,
+              "max": 59.0
+            },
+            "finalizeSubmit": {
+              "n": 10,
+              "mean": 33.7,
+              "sd": 4.24394994210713,
+              "sem": 1.3420548092798263,
+              "ci95": [
+                30.664061100319866,
+                36.735938899680136
+              ],
+              "ci95HalfWidth": 3.035938899680135,
+              "cvPct": 12.593323270347565,
+              "median": 34.0,
+              "min": 27.0,
+              "max": 39.0
+            },
+            "lockEthMine": {
+              "n": 10,
+              "mean": 34.5,
+              "sd": 7.5314156851300025,
+              "sem": 2.3816427570528336,
+              "ci95": [
+                29.112349777906473,
+                39.88765022209353
+              ],
+              "ci95HalfWidth": 5.387650222093527,
+              "cvPct": 21.830190391681167,
+              "median": 33.5,
+              "min": 27.0,
+              "max": 52.0
+            },
+            "lockEthSubmit": {
+              "n": 10,
+              "mean": 31.2,
+              "sd": 1.8737959096740262,
+              "sem": 0.5925462944877059,
+              "ci95": [
+                29.8595671556351,
+                32.540432844364894
+              ],
+              "ci95HalfWidth": 1.340432844364897,
+              "cvPct": 6.005756120750084,
+              "median": 31.5,
+              "min": 29.0,
+              "max": 35.0
+            },
+            "lockHeaders": {
+              "n": 10,
+              "mean": 1.5,
+              "sd": 0.5270462766947299,
+              "sem": 0.16666666666666666,
+              "ci95": [
+                1.1229738062002996,
+                1.8770261937997004
+              ],
+              "ci95HalfWidth": 0.3770261937997004,
+              "cvPct": 35.136418446315325,
+              "median": 1.5,
+              "min": 1.0,
+              "max": 2.0
+            },
+            "mirrorLockMine": {
+              "n": 10,
+              "mean": 189.0,
+              "sd": 53.738047766715326,
+              "sem": 16.993462795374512,
+              "ci95": [
+                150.5581164166988,
+                227.4418835833012
+              ],
+              "ci95HalfWidth": 38.44188358330122,
+              "cvPct": 28.432829506198587,
+              "median": 184.0,
+              "min": 109.0,
+              "max": 297.0
+            },
+            "mirrorLockSubmit": {
+              "n": 10,
+              "mean": 81.5,
+              "sd": 5.060742150229659,
+              "sem": 1.600347184554374,
+              "ci95": [
+                77.87976315349638,
+                85.12023684650362
+              ],
+              "ci95HalfWidth": 3.620236846503614,
+              "cvPct": 6.209499570833938,
+              "median": 80.5,
+              "min": 76.0,
+              "max": 91.0
+            },
+            "mirrorRedeemMine": {
+              "n": 10,
+              "mean": 169.5,
+              "sd": 37.455899995120184,
+              "sem": 11.844595579606946,
+              "ci95": [
+                142.70566326914422,
+                196.29433673085578
+              ],
+              "ci95HalfWidth": 26.794336730855782,
+              "cvPct": 22.09787610331574,
+              "median": 174.5,
+              "min": 85.0,
+              "max": 227.0
+            },
+            "mirrorRedeemSubmit": {
+              "n": 10,
+              "mean": 71.9,
+              "sd": 3.6953424138441564,
+              "sem": 1.168569876197207,
+              "ci95": [
+                69.25651128433029,
+                74.54348871566972
+              ],
+              "ci95HalfWidth": 2.643488715669721,
+              "cvPct": 5.1395582946372125,
+              "median": 71.0,
+              "min": 68.0,
+              "max": 80.0
+            },
+            "proposeMine": {
+              "n": 10,
+              "mean": 35.4,
+              "sd": 3.9496835316263,
+              "sem": 1.2489995996796797,
+              "ci95": [
+                32.57456660925252,
+                38.225433390747476
+              ],
+              "ci95HalfWidth": 2.825433390747475,
+              "cvPct": 11.157298111938701,
+              "median": 35.0,
+              "min": 28.0,
+              "max": 42.0
+            },
+            "proposeSubmit": {
+              "n": 10,
+              "mean": 67.5,
+              "sd": 13.533908033774527,
+              "sem": 4.279797502997853,
+              "ci95": [
+                57.81842542326754,
+                77.18157457673246
+              ],
+              "ci95HalfWidth": 9.681574576732457,
+              "cvPct": 20.05023412411041,
+              "median": 61.5,
+              "min": 56.0,
+              "max": 93.0
+            },
+            "redeemHeaders": {
+              "n": 10,
+              "mean": 0.8,
+              "sd": 0.4216370213557839,
+              "sem": 0.13333333333333333,
+              "ci95": [
+                0.4983790449602397,
+                1.1016209550397604
+              ],
+              "ci95HalfWidth": 0.30162095503976033,
+              "cvPct": 52.704627669472984,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0
+            }
+          }
+        },
+        {
+          "N": 350,
+          "submitMs": {
+            "n": 10,
+            "mean": 325.8,
+            "sd": 23.117093242879825,
+            "sem": 7.310266752998826,
+            "ci95": [
+              309.26302770273816,
+              342.33697229726187
+            ],
+            "ci95HalfWidth": 16.536972297261855,
+            "cvPct": 7.095485955457281,
+            "median": 327.0,
+            "min": 292.0,
+            "max": 361.0
+          },
+          "mineMs": {
+            "n": 10,
+            "mean": 637.3,
+            "sd": 102.37409611593918,
+            "sem": 32.373531712736494,
+            "ci95": [
+              564.0659833509583,
+              710.5340166490416
+            ],
+            "ci95HalfWidth": 73.23401664904162,
+            "cvPct": 16.063721342529295,
+            "median": 650.5,
+            "min": 476.0,
+            "max": 752.0
+          },
+          "headerRelayMs": {
+            "n": 10,
+            "mean": 2.5,
+            "sd": 1.6499158227686108,
+            "sem": 0.5217491947499509,
+            "ci95": [
+              1.3197213219122044,
+              3.6802786780877956
+            ],
+            "ci95HalfWidth": 1.1802786780877956,
+            "cvPct": 65.99663291074444,
+            "median": 2.0,
+            "min": 1.0,
+            "max": 7.0
+          },
+          "submitSharePct": 33.74067937033969,
+          "byPhase": {
+            "finalizeMine": {
+              "n": 10,
+              "mean": 52.7,
+              "sd": 9.661492868312042,
+              "sem": 3.0552323061339286,
+              "ci95": [
+                45.78858435466667,
+                59.61141564533334
+              ],
+              "ci95HalfWidth": 6.911415645333338,
+              "cvPct": 18.33300354518414,
+              "median": 50.5,
+              "min": 39.0,
+              "max": 70.0
+            },
+            "finalizeSubmit": {
+              "n": 10,
+              "mean": 39.2,
+              "sd": 7.554248252914824,
+              "sem": 2.3888630489558556,
+              "ci95": [
+                33.79601634286056,
+                44.603983657139445
+              ],
+              "ci95HalfWidth": 5.403983657139442,
+              "cvPct": 19.271041461517406,
+              "median": 36.0,
+              "min": 31.0,
+              "max": 52.0
+            },
+            "lockEthMine": {
+              "n": 10,
+              "mean": 40.2,
+              "sd": 3.155242550986462,
+              "sem": 0.9977753031397177,
+              "ci95": [
+                37.942875451139344,
+                42.45712454886066
+              ],
+              "ci95HalfWidth": 2.2571245488606606,
+              "cvPct": 7.8488620671305025,
+              "median": 41.0,
+              "min": 34.0,
+              "max": 44.0
+            },
+            "lockEthSubmit": {
+              "n": 10,
+              "mean": 35.0,
+              "sd": 1.5634719199411433,
+              "sem": 0.4944132324730442,
+              "ci95": [
+                33.88155956477889,
+                36.11844043522111
+              ],
+              "ci95HalfWidth": 1.11844043522111,
+              "cvPct": 4.467062628403267,
+              "median": 34.5,
+              "min": 33.0,
+              "max": 38.0
+            },
+            "lockHeaders": {
+              "n": 10,
+              "mean": 1.7,
+              "sd": 1.567021236472421,
+              "sem": 0.49553562491061676,
+              "ci95": [
+                0.5790205366867649,
+                2.8209794633132352
+              ],
+              "ci95HalfWidth": 1.120979463313235,
+              "cvPct": 92.17771979249535,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 6.0
+            },
+            "mirrorLockMine": {
+              "n": 10,
+              "mean": 296.1,
+              "sd": 58.369417410908675,
+              "sem": 18.458030471555972,
+              "ci95": [
+                254.3450341576222,
+                337.85496584237785
+              ],
+              "ci95HalfWidth": 41.75496584237783,
+              "cvPct": 19.712738065149836,
+              "median": 318.0,
+              "min": 191.0,
+              "max": 372.0
+            },
+            "mirrorLockSubmit": {
+              "n": 10,
+              "mean": 92.2,
+              "sd": 4.157990967870047,
+              "sem": 1.3148721948877347,
+              "ci95": [
+                89.22555244617052,
+                95.17444755382948
+              ],
+              "ci95HalfWidth": 2.9744475538294832,
+              "cvPct": 4.509751592049942,
+              "median": 91.0,
+              "min": 88.0,
+              "max": 101.0
+            },
+            "mirrorRedeemMine": {
+              "n": 10,
+              "mean": 204.7,
+              "sd": 59.99638878021466,
+              "sem": 18.97252399304496,
+              "ci95": [
+                161.7811689527726,
+                247.6188310472274
+              ],
+              "ci95HalfWidth": 42.918831047227414,
+              "cvPct": 29.309422950764368,
+              "median": 228.0,
+              "min": 93.0,
+              "max": 272.0
+            },
+            "mirrorRedeemSubmit": {
+              "n": 10,
+              "mean": 87.8,
+              "sd": 9.566144004305555,
+              "sem": 3.025080347876914,
+              "ci95": [
+                80.95679282301016,
+                94.64320717698983
+              ],
+              "ci95HalfWidth": 6.843207176989839,
+              "cvPct": 10.895380414926601,
+              "median": 84.0,
+              "min": 80.0,
+              "max": 107.0
+            },
+            "proposeMine": {
+              "n": 10,
+              "mean": 43.6,
+              "sd": 6.149977416399366,
+              "sem": 1.9447936194419762,
+              "ci95": [
+                39.2005711836151,
+                47.999428816384906
+              ],
+              "ci95HalfWidth": 4.3994288163849085,
+              "cvPct": 14.105452789906803,
+              "median": 42.0,
+              "min": 36.0,
+              "max": 56.0
+            },
+            "proposeSubmit": {
+              "n": 10,
+              "mean": 71.6,
+              "sd": 14.469892113550044,
+              "sem": 4.575781657572591,
+              "ci95": [
+                61.24886274792152,
+                81.95113725207847
+              ],
+              "ci95HalfWidth": 10.35113725207847,
+              "cvPct": 20.209346527304533,
+              "median": 74.5,
+              "min": 55.0,
+              "max": 96.0
+            },
+            "redeemHeaders": {
+              "n": 10,
+              "mean": 0.8,
+              "sd": 0.4216370213557839,
+              "sem": 0.13333333333333333,
+              "ci95": [
+                0.4983790449602397,
+                1.1016209550397604
+              ],
+              "ci95HalfWidth": 0.30162095503976033,
+              "cvPct": 52.704627669472984,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0
+            }
+          }
+        },
+        {
+          "N": 400,
+          "submitMs": {
+            "n": 10,
+            "mean": 392.7,
+            "sd": 17.423164657049725,
+            "sem": 5.50968843644236,
+            "ci95": [
+              380.23621883871544,
+              405.16378116128453
+            ],
+            "ci95HalfWidth": 12.463781161284516,
+            "cvPct": 4.436762072077852,
+            "median": 391.5,
+            "min": 370.0,
+            "max": 422.0
+          },
+          "mineMs": {
+            "n": 10,
+            "mean": 648.2,
+            "sd": 154.1707567025025,
+            "sem": 48.753073977157804,
+            "ci95": [
+              537.9128844941418,
+              758.4871155058582
+            ],
+            "ci95HalfWidth": 110.28711550585818,
+            "cvPct": 23.784442564409517,
+            "median": 642.0,
+            "min": 460.0,
+            "max": 1007.0
+          },
+          "headerRelayMs": {
+            "n": 10,
+            "mean": 2.7,
+            "sd": 1.7029386365926402,
+            "sem": 0.5385164807134504,
+            "ci95": [
+              1.4817910858691883,
+              3.918208914130812
+            ],
+            "ci95HalfWidth": 1.218208914130812,
+            "cvPct": 63.071801355282965,
+            "median": 2.0,
+            "min": 1.0,
+            "max": 7.0
+          },
+          "submitSharePct": 37.629359908010734,
+          "byPhase": {
+            "finalizeMine": {
+              "n": 10,
+              "mean": 50.6,
+              "sd": 3.5652645218989165,
+              "sem": 1.127435635019184,
+              "ci95": [
+                48.049563402647415,
+                53.15043659735259
+              ],
+              "ci95HalfWidth": 2.5504365973525873,
+              "cvPct": 7.0459773160057635,
+              "median": 50.0,
+              "min": 46.0,
+              "max": 57.0
+            },
+            "finalizeSubmit": {
+              "n": 10,
+              "mean": 44.9,
+              "sd": 4.886489310105751,
+              "sem": 1.545243598199901,
+              "ci95": [
+                41.40441612606402,
+                48.395583873935976
+              ],
+              "ci95HalfWidth": 3.495583873935974,
+              "cvPct": 10.883049688431518,
+              "median": 45.5,
+              "min": 36.0,
+              "max": 50.0
+            },
+            "lockEthMine": {
+              "n": 10,
+              "mean": 45.3,
+              "sd": 4.667856991049414,
+              "sem": 1.4761059883656351,
+              "ci95": [
+                41.96081626536935,
+                48.63918373463064
+              ],
+              "ci95HalfWidth": 3.339183734630642,
+              "cvPct": 10.304320068541752,
+              "median": 45.0,
+              "min": 39.0,
+              "max": 52.0
+            },
+            "lockEthSubmit": {
+              "n": 10,
+              "mean": 43.1,
+              "sd": 4.508017549014447,
+              "sem": 1.4255603186895396,
+              "ci95": [
+                39.87515851407557,
+                46.32484148592443
+              ],
+              "ci95HalfWidth": 3.2248414859244305,
+              "cvPct": 10.459437468711014,
+              "median": 43.0,
+              "min": 37.0,
+              "max": 49.0
+            },
+            "lockHeaders": {
+              "n": 10,
+              "mean": 1.2,
+              "sd": 0.4216370213557839,
+              "sem": 0.13333333333333333,
+              "ci95": [
+                0.8983790449602396,
+                1.5016209550397603
+              ],
+              "ci95HalfWidth": 0.30162095503976033,
+              "cvPct": 35.136418446315325,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 2.0
+            },
+            "mirrorLockMine": {
+              "n": 10,
+              "mean": 323.3,
+              "sd": 94.22083987455571,
+              "sem": 29.795245705760955,
+              "ci95": [
+                255.89847150938047,
+                390.7015284906196
+              ],
+              "ci95HalfWidth": 67.40152849061954,
+              "cvPct": 29.14347042207105,
+              "median": 307.5,
+              "min": 218.0,
+              "max": 523.0
+            },
+            "mirrorLockSubmit": {
+              "n": 10,
+              "mean": 104.2,
+              "sd": 5.072803301265814,
+              "sem": 1.6041612554021287,
+              "ci95": [
+                100.57113512580872,
+                107.82886487419128
+              ],
+              "ci95HalfWidth": 3.6288648741912826,
+              "cvPct": 4.868333302558362,
+              "median": 103.5,
+              "min": 99.0,
+              "max": 114.0
+            },
+            "mirrorRedeemMine": {
+              "n": 10,
+              "mean": 178.8,
+              "sd": 73.77563584574818,
+              "sem": 23.329904509972696,
+              "ci95": [
+                126.02408940536719,
+                231.57591059463283
+              ],
+              "ci95HalfWidth": 52.775910594632826,
+              "cvPct": 41.26154130075402,
+              "median": 160.0,
+              "min": 108.0,
+              "max": 324.0
+            },
+            "mirrorRedeemSubmit": {
+              "n": 10,
+              "mean": 101.1,
+              "sd": 10.681760154581267,
+              "sem": 3.3778691508109073,
+              "ci95": [
+                93.45872910549802,
+                108.74127089450197
+              ],
+              "ci95HalfWidth": 7.641270894501976,
+              "cvPct": 10.565539223126873,
+              "median": 96.0,
+              "min": 92.0,
+              "max": 123.0
+            },
+            "proposeMine": {
+              "n": 10,
+              "mean": 50.2,
+              "sd": 6.44291169511977,
+              "sem": 2.037427571991483,
+              "ci95": [
+                45.59101862433692,
+                54.80898137566309
+              ],
+              "ci95HalfWidth": 4.608981375663085,
+              "cvPct": 12.834485448445756,
+              "median": 53.0,
+              "min": 40.0,
+              "max": 59.0
+            },
+            "proposeSubmit": {
+              "n": 10,
+              "mean": 99.4,
+              "sd": 14.477568856683087,
+              "sem": 4.578209256903839,
+              "ci95": [
+                89.04337113670596,
+                109.75662886329405
+              ],
+              "ci95HalfWidth": 10.356628863294056,
+              "cvPct": 14.564958608333084,
+              "median": 94.0,
+              "min": 85.0,
+              "max": 128.0
+            },
+            "redeemHeaders": {
+              "n": 10,
+              "mean": 1.5,
+              "sd": 1.7795130420052185,
+              "sem": 0.5627314338711377,
+              "ci95": [
+                0.22701305613670275,
+                2.7729869438632972
+              ],
+              "ci95HalfWidth": 1.2729869438632972,
+              "cvPct": 118.63420280034791,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 6.0
+            }
+          }
+        },
+        {
+          "N": 450,
+          "submitMs": {
+            "n": 10,
+            "mean": 442.5,
+            "sd": 67.30073468312875,
+            "sem": 21.282360980137728,
+            "ci95": [
+              394.3559546675245,
+              490.6440453324755
+            ],
+            "ci95HalfWidth": 48.144045332475535,
+            "cvPct": 15.209205578108193,
+            "median": 414.5,
+            "min": 386.0,
+            "max": 601.0
+          },
+          "mineMs": {
+            "n": 10,
+            "mean": 776.2,
+            "sd": 131.7242911876503,
+            "sem": 41.6548783324221,
+            "ci95": [
+              681.9701186148237,
+              870.4298813851764
+            ],
+            "ci95HalfWidth": 94.22988138517631,
+            "cvPct": 16.970405976249715,
+            "median": 760.5,
+            "min": 599.0,
+            "max": 1022.0
+          },
+          "headerRelayMs": {
+            "n": 10,
+            "mean": 2.6,
+            "sd": 0.5163977794943222,
+            "sem": 0.1632993161855452,
+            "ci95": [
+              2.2305912822108205,
+              2.9694087177891797
+            ],
+            "ci95HalfWidth": 0.3694087177891795,
+            "cvPct": 19.86145305747393,
+            "median": 3.0,
+            "min": 2.0,
+            "max": 3.0
+          },
+          "submitSharePct": 36.231884057971016,
+          "byPhase": {
+            "finalizeMine": {
+              "n": 10,
+              "mean": 61.5,
+              "sd": 9.766723549322407,
+              "sem": 3.088509169306267,
+              "ci95": [
+                54.5133068602859,
+                68.4866931397141
+              ],
+              "ci95HalfWidth": 6.986693139714099,
+              "cvPct": 15.88085129971123,
+              "median": 57.5,
+              "min": 50.0,
+              "max": 79.0
+            },
+            "finalizeSubmit": {
+              "n": 10,
+              "mean": 52.7,
+              "sd": 9.20205291105076,
+              "sem": 2.909944634830322,
+              "ci95": [
+                46.11724790097239,
+                59.28275209902762
+              ],
+              "ci95HalfWidth": 6.582752099027613,
+              "cvPct": 17.46120096973579,
+              "median": 51.5,
+              "min": 41.0,
+              "max": 71.0
+            },
+            "lockEthMine": {
+              "n": 10,
+              "mean": 58.1,
+              "sd": 12.224292753911504,
+              "sem": 3.865660788705254,
+              "ci95": [
+                49.35526775788226,
+                66.84473224211774
+              ],
+              "ci95HalfWidth": 8.74473224211774,
+              "cvPct": 21.040090798470747,
+              "median": 55.0,
+              "min": 46.0,
+              "max": 88.0
+            },
+            "lockEthSubmit": {
+              "n": 10,
+              "mean": 45.1,
+              "sd": 7.1250730990402245,
+              "sem": 2.2531459488161585,
+              "ci95": [
+                40.00302975305578,
+                50.196970246944225
+              ],
+              "ci95HalfWidth": 5.096970246944226,
+              "cvPct": 15.798388246208923,
+              "median": 44.5,
+              "min": 38.0,
+              "max": 59.0
+            },
+            "lockHeaders": {
+              "n": 10,
+              "mean": 1.5,
+              "sd": 0.5270462766947299,
+              "sem": 0.16666666666666666,
+              "ci95": [
+                1.1229738062002996,
+                1.8770261937997004
+              ],
+              "ci95HalfWidth": 0.3770261937997004,
+              "cvPct": 35.136418446315325,
+              "median": 1.5,
+              "min": 1.0,
+              "max": 2.0
+            },
+            "mirrorLockMine": {
+              "n": 10,
+              "mean": 367.0,
+              "sd": 56.768535886234254,
+              "sem": 17.95178728335055,
+              "ci95": [
+                326.39023581193885,
+                407.60976418806115
+              ],
+              "ci95HalfWidth": 40.609764188061135,
+              "cvPct": 15.468265909055656,
+              "median": 377.0,
+              "min": 288.0,
+              "max": 445.0
+            },
+            "mirrorLockSubmit": {
+              "n": 10,
+              "mean": 121.5,
+              "sd": 14.001983986405481,
+              "sem": 4.427816115824544,
+              "ci95": [
+                111.4835840580342,
+                131.51641594196582
+              ],
+              "ci95HalfWidth": 10.016415941965807,
+              "cvPct": 11.524266655477762,
+              "median": 117.5,
+              "min": 112.0,
+              "max": 160.0
+            },
+            "mirrorRedeemMine": {
+              "n": 10,
+              "mean": 230.3,
+              "sd": 67.56733267226437,
+              "sem": 21.366666666666664,
+              "ci95": [
+                181.96524195487842,
+                278.6347580451216
+              ],
+              "ci95HalfWidth": 48.33475804512159,
+              "cvPct": 29.338833118655828,
+              "median": 219.5,
+              "min": 146.0,
+              "max": 337.0
+            },
+            "mirrorRedeemSubmit": {
+              "n": 10,
+              "mean": 115.1,
+              "sd": 18.24189317660496,
+              "sem": 5.768593127155586,
+              "ci95": [
+                102.0505357381365,
+                128.1494642618635
+              ],
+              "ci95HalfWidth": 13.049464261863491,
+              "cvPct": 15.848734297658526,
+              "median": 110.5,
+              "min": 103.0,
+              "max": 166.0
+            },
+            "proposeMine": {
+              "n": 10,
+              "mean": 59.3,
+              "sd": 8.300602387778854,
+              "sem": 2.6248809496813377,
+              "ci95": [
+                53.36210675818581,
+                65.23789324181418
+              ],
+              "ci95HalfWidth": 5.937893241814186,
+              "cvPct": 13.997643149711388,
+              "median": 58.5,
+              "min": 51.0,
+              "max": 73.0
+            },
+            "proposeSubmit": {
+              "n": 10,
+              "mean": 108.1,
+              "sd": 40.74705169975151,
+              "sem": 12.885349130785018,
+              "ci95": [
+                78.95131516863907,
+                137.24868483136092
+              ],
+              "ci95HalfWidth": 29.148684831360924,
+              "cvPct": 37.693849861009724,
+              "median": 87.0,
+              "min": 70.0,
+              "max": 178.0
+            },
+            "redeemHeaders": {
+              "n": 10,
+              "mean": 1.1,
+              "sd": 0.31622776601683794,
+              "sem": 0.09999999999999999,
+              "ci95": [
+                0.8737842837201798,
+                1.3262157162798203
+              ],
+              "ci95HalfWidth": 0.22621571627982026,
+              "cvPct": 28.747978728803446,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 2.0
+            }
+          }
+        },
+        {
+          "N": 500,
+          "submitMs": {
+            "n": 10,
+            "mean": 475.2,
+            "sd": 61.02786248919423,
+            "sem": 19.298704619740672,
+            "ci95": [
+              431.5432971117269,
+              518.8567028882732
+            ],
+            "ci95HalfWidth": 43.656702888273124,
+            "cvPct": 12.842563655133466,
+            "median": 463.5,
+            "min": 419.0,
+            "max": 639.0
+          },
+          "mineMs": {
+            "n": 10,
+            "mean": 828.7,
+            "sd": 123.97047139451305,
+            "sem": 39.20290522114117,
+            "ci95": [
+              740.0168671514965,
+              917.3831328485036
+            ],
+            "ci95HalfWidth": 88.68313284850356,
+            "cvPct": 14.959632121939551,
+            "median": 818.5,
+            "min": 701.0,
+            "max": 1113.0
+          },
+          "headerRelayMs": {
+            "n": 10,
+            "mean": 2.4,
+            "sd": 0.6992058987801011,
+            "sem": 0.22110831935702666,
+            "ci95": [
+              1.8998182316122296,
+              2.90018176838777
+            ],
+            "ci95HalfWidth": 0.5001817683877703,
+            "cvPct": 29.13357911583755,
+            "median": 2.5,
+            "min": 1.0,
+            "max": 3.0
+          },
+          "submitSharePct": 36.37755492612723,
+          "byPhase": {
+            "finalizeMine": {
+              "n": 10,
+              "mean": 67.1,
+              "sd": 7.030884249746495,
+              "sem": 2.2233608194203054,
+              "ci95": [
+                62.07040839686347,
+                72.12959160313652
+              ],
+              "ci95HalfWidth": 5.029591603136525,
+              "cvPct": 10.478217957893436,
+              "median": 65.0,
+              "min": 59.0,
+              "max": 79.0
+            },
+            "finalizeSubmit": {
+              "n": 10,
+              "mean": 55.9,
+              "sd": 3.7549966711037177,
+              "sem": 1.1874342087037917,
+              "ci95": [
+                53.2138371994291,
+                58.5861628005709
+              ],
+              "ci95HalfWidth": 2.6861628005708984,
+              "cvPct": 6.7173464599350945,
+              "median": 54.5,
+              "min": 52.0,
+              "max": 64.0
+            },
+            "lockEthMine": {
+              "n": 10,
+              "mean": 62.9,
+              "sd": 7.823753006780768,
+              "sem": 2.474087935201801,
+              "ci95": [
+                57.30322425599063,
+                68.49677574400937
+              ],
+              "ci95HalfWidth": 5.596775744009369,
+              "cvPct": 12.438399056885164,
+              "median": 61.5,
+              "min": 56.0,
+              "max": 82.0
+            },
+            "lockEthSubmit": {
+              "n": 10,
+              "mean": 50.5,
+              "sd": 7.199537022151725,
+              "sem": 2.2766935088705575,
+              "ci95": [
+                45.34976147141229,
+                55.65023852858771
+              ],
+              "ci95HalfWidth": 5.150238528587705,
+              "cvPct": 14.256508954755892,
+              "median": 48.0,
+              "min": 40.0,
+              "max": 63.0
+            },
+            "lockHeaders": {
+              "n": 10,
+              "mean": 1.6,
+              "sd": 0.5163977794943222,
+              "sem": 0.1632993161855452,
+              "ci95": [
+                1.2305912822108205,
+                1.9694087177891797
+              ],
+              "ci95HalfWidth": 0.3694087177891795,
+              "cvPct": 32.27486121839513,
+              "median": 2.0,
+              "min": 1.0,
+              "max": 2.0
+            },
+            "mirrorLockMine": {
+              "n": 10,
+              "mean": 415.3,
+              "sd": 85.15091178477056,
+              "sem": 26.92708260799483,
+              "ci95": [
+                354.3867072050656,
+                476.21329279493443
+              ],
+              "ci95HalfWidth": 60.913292794934414,
+              "cvPct": 20.503470210635818,
+              "median": 407.5,
+              "min": 324.0,
+              "max": 642.0
+            },
+            "mirrorLockSubmit": {
+              "n": 10,
+              "mean": 135.3,
+              "sd": 21.48927381018002,
+              "sem": 6.79550505031737,
+              "ci95": [
+                119.92749957559322,
+                150.67250042440682
+              ],
+              "ci95HalfWidth": 15.3725004244068,
+              "cvPct": 15.882685742926842,
+              "median": 129.0,
+              "min": 125.0,
+              "max": 196.0
+            },
+            "mirrorRedeemMine": {
+              "n": 10,
+              "mean": 217.1,
+              "sd": 50.33543041988968,
+              "sem": 15.9174607131777,
+              "ci95": [
+                181.09220223412606,
+                253.10779776587393
+              ],
+              "ci95HalfWidth": 36.007797765873924,
+              "cvPct": 23.185366384103954,
+              "median": 222.0,
+              "min": 151.0,
+              "max": 308.0
+            },
+            "mirrorRedeemSubmit": {
+              "n": 10,
+              "mean": 131.5,
+              "sd": 12.95505049520585,
+              "sem": 4.096746676734275,
+              "ci95": [
+                122.23251516105583,
+                140.76748483894417
+              ],
+              "ci95HalfWidth": 9.267484838944174,
+              "cvPct": 9.851749426012054,
+              "median": 127.0,
+              "min": 117.0,
+              "max": 155.0
+            },
+            "proposeMine": {
+              "n": 10,
+              "mean": 66.3,
+              "sd": 11.499275339486976,
+              "sem": 3.6363901514184818,
+              "ci95": [
+                58.073913972239836,
+                74.52608602776016
+              ],
+              "ci95HalfWidth": 8.226086027760159,
+              "cvPct": 17.34430669605879,
+              "median": 64.0,
+              "min": 52.0,
+              "max": 88.0
+            },
+            "proposeSubmit": {
+              "n": 10,
+              "mean": 102.0,
+              "sd": 28.759539480163987,
+              "sem": 9.09456492148531,
+              "ci95": [
+                81.42666482032874,
+                122.57333517967126
+              ],
+              "ci95HalfWidth": 20.57333517967127,
+              "cvPct": 28.195626941337242,
+              "median": 87.0,
+              "min": 78.0,
+              "max": 170.0
+            },
+            "redeemHeaders": {
+              "n": 10,
+              "mean": 0.8,
+              "sd": 0.4216370213557839,
+              "sem": 0.13333333333333333,
+              "ci95": [
+                0.4983790449602397,
+                1.1016209550397604
+              ],
+              "ci95HalfWidth": 0.30162095503976033,
+              "cvPct": 52.704627669472984,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0
+            }
+          }
+        }
+      ],
+      "submitMs_vs_N": {
+        "n": 10,
+        "slope": 0.9289333333333334,
+        "slopeSE": 0.025591444277375575,
+        "slopeCI95": [
+          0.8699193570038584,
+          0.9879473096628084
+        ],
+        "slopeT": 36.2985896092847,
+        "slopeP": 3.6360958688419487e-10,
+        "intercept": 16.873333333333363,
+        "interceptSE": 7.93953679029478,
+        "interceptCI95": [
+          -1.4352713366920113,
+          35.18193800335874
+        ],
+        "r2": 0.993964940563722,
+        "df": 8,
+        "residSD": 11.622291799239358,
+        "xMean": 275.0,
+        "yMean": 272.33000000000004
+      },
+      "mineMs_vs_N": {
+        "n": 10,
+        "slope": 1.7339878787878789,
+        "slopeSE": 0.07708825705367792,
+        "slopeCI95": [
+          1.556222039246416,
+          1.9117537183293418
+        ],
+        "slopeT": 22.493541105495126,
+        "slopeP": 1.6151945558817715e-08,
+        "intercept": -30.086666666666645,
+        "interceptSE": 23.91600279935989,
+        "interceptCI95": [
+          -85.23706801954495,
+          25.063734686211667
+        ],
+        "r2": 0.9844345679194558,
+        "df": 8,
+        "residSD": 35.009443314798965,
+        "xMean": 275.0,
+        "yMean": 446.76000000000005
+      },
+      "submitMs_powerLaw": {
+        "exponent": 0.937426410020658,
+        "exponentSE": 0.019260057129225714,
+        "exponentCI95": [
+          0.893012638636395,
+          0.9818401814049209
+        ],
+        "coefA": 1.4223684935433316,
+        "r2": 0.9966343680719412,
+        "n": 10,
+        "tVsLinear": -3.248878731745361,
+        "pVsLinear": 0.011720737770522183,
+        "verdict": "SUBLINEAR (exponent CI entirely below 1)"
+      },
+      "mineMs_powerLaw": {
+        "exponent": 1.017067853711958,
+        "exponentSE": 0.0400826592768449,
+        "exponentCI95": [
+          0.924637075669574,
+          1.1094986317543418
+        ],
+        "coefA": 1.4553856809506376,
+        "r2": 0.9877272965239035,
+        "n": 10,
+        "tVsLinear": 0.4258164009047618,
+        "pVsLinear": 0.6814661604310175,
+        "verdict": "INDISTINGUISHABLE FROM LINEAR (exponent CI contains 1)"
+      },
+      "headerRelayMs_vs_N": {
+        "n": 10,
+        "slope": -0.0011272727272727272,
+        "slopeSE": 0.0017125046500107786,
+        "slopeCI95": [
+          -0.005076315531753946,
+          0.0028217700772084913
+        ],
+        "slopeT": -0.6582596591872799,
+        "slopeP": 0.5288553959917159,
+        "intercept": 2.8400000000000003,
+        "interceptSE": 0.531290595596889,
+        "interceptCI95": [
+          1.6148416895584903,
+          4.06515831044151
+        ],
+        "r2": 0.05138029976296998,
+        "df": 8,
+        "residSD": 0.7777297964998102,
+        "xMean": 275.0,
+        "yMean": 2.5300000000000002
+      }
+    },
+    "btcPrepMs_vs_N": {
+      "HEADLINE": "TWO CORRECTIONS TO THE PRELIMINARY READING. (1) btcPrepMs is NOT superlinear once the host-sleep points are removed and the wallet is in steady state: the median-filtered power-law exponent is 1.00 with 95% CI [0.93, 1.07] and R2 = 0.99, i.e. LINEAR in N. The superlinear exponent of 1.63 comes from run 1 alone, whose N=50 point (1,497 ms) was measured against a still-unfragmented wallet and is 10x faster than the same measurement in run 10 (14,871 ms). Run 1 is therefore a warm-up transient, not the scaling law. (2) At FIXED N=50 the prep time rises monotonically run over run \u2014 1,497 / 7,144 / 7,666 / 8,929 / ... / 14,871 ms \u2014 for identical work. Ten times the cost for the same N is not a function of N at all; it is the wallet. Both observations point at the same cause and neither is a property of the protocol.",
+      "WARNING": "HARNESS ARTEFACT, NOT A PROTOCOL PROPERTY. The harness funds N HTLCs SEQUENTIALLY from ONE regtest wallet with `fundrawtransaction ... minconf:1`; each funding spends a confirmed UTXO and creates change that cannot be respent until the next block, so coin selection walks an ever-larger, ever-more-fragmented UTXO set. Additionally contaminated by host sleep (see hostSleepContamination).",
+      "powerLaw_medianSleepFiltered": {
+        "exponent": 1.0324776636031192,
+        "exponentSE": 0.023544042603921834,
+        "exponentCI95": [
+          0.9781850039990524,
+          1.086770323207186
+        ],
+        "coefA": 202.61904724508796,
+        "r2": 0.9958572586408433,
+        "n": 10,
+        "tVsLinear": 1.3794429507916905,
+        "pVsLinear": 0.20508757148430456,
+        "verdict": "INDISTINGUISHABLE FROM LINEAR (exponent CI contains 1)"
+      },
+      "powerLaw_minAcrossRuns": {
+        "exponent": 1.6274854749353405,
+        "exponentSE": 0.08508359687644783,
+        "exponentCI95": [
+          1.4312823487002075,
+          1.8236886011704734
+        ],
+        "coefA": 1.9087249419342576,
+        "r2": 0.9786029477778606,
+        "n": 10,
+        "tVsLinear": 7.374928869621355,
+        "pVsLinear": 7.80475524879698e-05,
+        "verdict": "SUPERLINEAR (exponent CI entirely above 1)"
+      },
+      "acrossRunDriftAtFixedN": {
+        "what": "btcPrepMs at a FIXED N, run by run. It rises as the session proceeds even though N is unchanged, because the single wallet's UTXO set keeps fragmenting. This is direct evidence that the curve is about the wallet, not about the protocol.",
+        "values": {
+          "N=50": [
+            {
+              "run": 1,
+              "btcPrepMs": 1497
+            },
+            {
+              "run": 2,
+              "btcPrepMs": 7144
+            },
+            {
+              "run": 3,
+              "btcPrepMs": 7666
+            },
+            {
+              "run": 4,
+              "btcPrepMs": 8929
+            },
+            {
+              "run": 5,
+              "btcPrepMs": 1601364
+            },
+            {
+              "run": 6,
+              "btcPrepMs": 11591
+            },
+            {
+              "run": 7,
+              "btcPrepMs": 12361
+            },
+            {
+              "run": 8,
+              "btcPrepMs": 13145
+            },
+            {
+              "run": 9,
+              "btcPrepMs": 13908
+            },
+            {
+              "run": 10,
+              "btcPrepMs": 14871
+            }
+          ],
+          "N=300": [
+            {
+              "run": 1,
+              "btcPrepMs": 18543
+            },
+            {
+              "run": 2,
+              "btcPrepMs": 47919
+            },
+            {
+              "run": 3,
+              "btcPrepMs": 45327
+            },
+            {
+              "run": 4,
+              "btcPrepMs": 55171
+            },
+            {
+              "run": 5,
+              "btcPrepMs": 69115
+            },
+            {
+              "run": 6,
+              "btcPrepMs": 79163
+            },
+            {
+              "run": 7,
+              "btcPrepMs": 84023
+            },
+            {
+              "run": 8,
+              "btcPrepMs": 88837
+            },
+            {
+              "run": 9,
+              "btcPrepMs": 91808
+            },
+            {
+              "run": 10,
+              "btcPrepMs": 98440
+            }
+          ]
+        }
+      },
+      "powerLaw_run1_only": {
+        "exponent": 1.6274854749353405,
+        "exponentSE": 0.08508359687644783,
+        "exponentCI95": [
+          1.4312823487002075,
+          1.8236886011704734
+        ],
+        "coefA": 1.9087249419342576,
+        "r2": 0.9786029477778606,
+        "n": 10,
+        "tVsLinear": 7.374928869621355,
+        "pVsLinear": 7.80475524879698e-05,
+        "verdict": "SUPERLINEAR (exponent CI entirely above 1)"
+      },
+      "run1_values": [
+        {
+          "N": 50,
+          "btcPrepMs": 1497
+        },
+        {
+          "N": 100,
+          "btcPrepMs": 3114
+        },
+        {
+          "N": 150,
+          "btcPrepMs": 5490
+        },
+        {
+          "N": 200,
+          "btcPrepMs": 8790
+        },
+        {
+          "N": 250,
+          "btcPrepMs": 13260
+        },
+        {
+          "N": 300,
+          "btcPrepMs": 18543
+        },
+        {
+          "N": 350,
+          "btcPrepMs": 25815
+        },
+        {
+          "N": 400,
+          "btcPrepMs": 34739
+        },
+        {
+          "N": 450,
+          "btcPrepMs": 46222
+        },
+        {
+          "N": 500,
+          "btcPrepMs": 59358
+        }
+      ],
+      "minAcrossRuns": [
+        {
+          "N": 50,
+          "btcPrepMs": 1497
+        },
+        {
+          "N": 100,
+          "btcPrepMs": 3114
+        },
+        {
+          "N": 150,
+          "btcPrepMs": 5490
+        },
+        {
+          "N": 200,
+          "btcPrepMs": 8790
+        },
+        {
+          "N": 250,
+          "btcPrepMs": 13260
+        },
+        {
+          "N": 300,
+          "btcPrepMs": 18543
+        },
+        {
+          "N": 350,
+          "btcPrepMs": 25815
+        },
+        {
+          "N": 400,
+          "btcPrepMs": 34739
+        },
+        {
+          "N": 450,
+          "btcPrepMs": 46222
+        },
+        {
+          "N": 500,
+          "btcPrepMs": 59358
+        }
+      ],
+      "harnessEvidence": {
+        "file": "/Volumes/Software/Projects/Swap_Code_Version4/scripts/benchmarkConcurrent.ts",
+        "whatTheHarnessDoes": [
+          "runConcurrent() line ~261: `for (const b of base) { await fundHtlcBatched(...) }` \u2014 a SEQUENTIAL await loop, one RPC round trip per HTLC, no concurrency at all.",
+          "fundHtlcBatched() line ~187: createrawtransaction -> fundrawtransaction {lockUnspents:false, fee_rate:5, minconf:1} -> signrawtransactionwithwallet -> sendrawtransaction, i.e. FOUR wallet RPCs per HTLC.",
+          "`minconf: 1` restricts coin selection to CONFIRMED outputs. Every funding creates change that stays unconfirmed for the rest of the level, so the i-th funding must find a NEW confirmed UTXO among a set the previous i-1 fundings have already picked over.",
+          "The redeem leg is a second sequential loop (line ~271), one sendrawtransaction per HTLC.",
+          "buildMerkleProof is called twice per swap (line ~294) against blocks holding N+1 transactions; the harness memoises the block reads with cachingRpc() (line ~151) precisely because the naive version was quadratic."
+        ],
+        "walletState": "The single regtest wallet swapwallet3 had txcount = 100,981 at the time of analysis, so coin selection is walking a very large, very fragmented UTXO set.",
+        "conclusion": "The superlinearity is O(N) sequential wallet RPCs against a UTXO set that grows and fragments as the level proceeds. It is a property of how ONE regtest wallet was asked to fund N HTLCs one at a time, not of the swap protocol. A deployment funds each HTLC from its own counterparty's wallet, concurrently. This curve must be labelled a HARNESS ARTEFACT wherever it appears, and it must never be presented as a protocol scaling result."
+      }
+    }
+  },
+  "gasGap": {
+    "question": "The sweep reports ~467k gas/swap; base_vs_full.json's single-swap completion path totals 435,478. Account for the difference.",
+    "singleSwapCompletionPath": {
+      "value": 435478,
+      "source": "base_vs_full.json happyTotalInclPropose.full",
+      "composition": {
+        "propose": 138239,
+        "lockEth": 58618,
+        "mirrorBtcLock": 110521,
+        "mirrorBtcRedeem": 81100,
+        "finalizeRedeem": 47000
+      },
+      "regime": "ONE swap. Its funding tx and its redeem tx are each alone with the coinbase in their block => 2 leaves => Merkle proof length 1 (confirmed by xcheck_path_totals.json rawTxBytes.real.lockProofLen=1, redeemProofLen=1)."
+    },
+    "term1_amortisedSubmitHeader": {
+      "what": "The relay is SHARED: a level submits exactly minConf+1 = 4 headers no matter how many swaps ride on them. base_vs_full's per-swap total excludes submitHeader entirely; the sweep's totalGas includes all 4.",
+      "gasPerHeader": 102764.875,
+      "gasPerHeaderSource": "/Volumes/Software/Projects/Swap_Code_Version4/Final_Result_For_Paper/Scalability/gas_gap_reconciliation.json",
+      "headersAreNotAllEqual": "MEASURED on the ladder: the four headers in a level cost 115,588 / 98,488 / 98,488 / 98,488 gas. The FIRST header on a freshly deployed BTCMirror is ~17,100 gas dearer because it takes `bestHeight` from 0 to non-zero (a cold 0->non-zero SSTORE at 22,100 instead of a warm non-zero->non-zero one at 5,000). per_state_cost.json's 98,488 is the steady-state header, so using 4 x 98,488 = 393,952 understates a level by 17,100 gas. The correct level total is 411,052 and that is what is used here.",
+      "levelTotalMeasured": 411059.5,
+      "headersPerLevel": 4,
+      "perSwapContribution": {
+        "50": 8221.19,
+        "100": 4110.595,
+        "150": 2740.3966666666665,
+        "200": 2055.2975,
+        "250": 1644.238,
+        "300": 1370.1983333333333,
+        "350": 1174.4557142857143,
+        "400": 1027.64875,
+        "450": 913.4655555555555,
+        "500": 822.119
+      },
+      "whyFourHeadersAndNotSix": "README.md says a completion path needs 3 headers per mirrored fact and therefore 6 headers (590,928 gas) for its two facts. The sweep needs only 4. The reason is real, not a shortcut: the lock block and the redeem block are ADJACENT (redeemHeight = lockHeight + 1 in every level), so burying the redeem block to minConf=3 also buries the lock block; the two 3-header windows overlap in 2 headers. Confirmed by evmTxs == 5N + 4 at every level.",
+      "answersAnOpenQuestionInREADME": "README.md states 'We do not measure that amortisation, and no utilisation model is given.' The sweep measures it: the relay's per-swap share is 7,879 gas (1.69%) at N=50 and 788 gas (0.17%) at N=500, from 4 real header transactions shared by every swap in the level.",
+      "verdict": "NOT the explanation of the gap. This term FALLS from 7,879 gas/swap at N=50 to 788 at N=500, while the measured gas/swap RISES. It accounts for at most ~8k at the smallest level and under 1k at the largest."
+    },
+    "term2_merkleProofDepth": {
+      "what": "The dominant term. mirrorBtcLock and mirrorBtcRedeem each carry a bytes32[] Merkle branch. In the single-swap measurement the proving block holds 2 transactions, so each branch has 1 element. In the sweep all N fundings share ONE block and all N redeems share ONE block, so each branch has ceil(log2(N+1)) elements. Every extra element costs ~32 bytes of calldata plus one BtcMerkle._parent iteration (two sha256 precompile calls) in contracts/libraries/BtcMerkle.sol.",
+      "marginalGasPerSibling": 1906.1847098214287,
+      "marginalGasPerSibling_source": "scripts/reconcileGasGap.ts ladder N=1,2,4,...,64: mirrorBtcRedeem gas vs Merkle proof length, MEASURED at depths 1..7, R2 = 1.00000",
+      "marginalGasPerSibling_sweepRegressionCI95": [
+        1837.2406988801717,
+        1931.8101918275006
+      ],
+      "r2": 0.9845750047718811,
+      "siblingsPerSwap": {
+        "50": 12,
+        "100": 14,
+        "150": 16,
+        "200": 16,
+        "250": 16,
+        "300": 18,
+        "350": 18,
+        "400": 18,
+        "450": 18,
+        "500": 18
+      },
+      "extraVsSingleSwap": {
+        "50": 19061.847098214286,
+        "100": 22874.216517857145,
+        "150": 26686.5859375,
+        "200": 26686.5859375,
+        "250": 26686.5859375,
+        "300": 30498.95535714286,
+        "350": 30498.95535714286,
+        "400": 30498.95535714286,
+        "450": 30498.95535714286,
+        "500": 30498.95535714286
+      },
+      "isThisInterSwapCoupling": "NO in the contract sense: no swap reads or writes another swap's state, and the term is a property of how many Bitcoin transactions happen to share a BLOCK, not of how many swaps the contract holds. It is O(log N) and it is bounded in practice by the Bitcoin block itself: a real block holds <= ~4000 transactions, so the branch can never exceed 12 elements whatever the load."
+    },
+    "reconciliation": [
+      {
+        "N": 50,
+        "merkleProofDepth": 6,
+        "measuredGasPerSwap": 465716.2,
+        "termA_depth1BaselineUsed": 437047,
+        "termA_singleSwapCompletionPath_base_vs_full": 435478,
+        "termB_DERIVED_extraMerkleSiblings": 19061.847098214286,
+        "termC_DERIVED_amortisedSubmitHeader": 8221.19,
+        "predicted": 464330.03709821426,
+        "residual": 1386.1629017857485,
+        "residualPct": 0.29764111744142646
+      },
+      {
+        "N": 100,
+        "merkleProofDepth": 7,
+        "measuredGasPerSwap": 465853.4,
+        "termA_depth1BaselineUsed": 437047,
+        "termA_singleSwapCompletionPath_base_vs_full": 435478,
+        "termB_DERIVED_extraMerkleSiblings": 22874.216517857145,
+        "termC_DERIVED_amortisedSubmitHeader": 4110.595,
+        "predicted": 464031.81151785713,
+        "residual": 1821.5884821428917,
+        "residualPct": 0.3910218283569234
+      },
+      {
+        "N": 150,
+        "merkleProofDepth": 8,
+        "measuredGasPerSwap": 468229.1,
+        "termA_depth1BaselineUsed": 437047,
+        "termA_singleSwapCompletionPath_base_vs_full": 435478,
+        "termB_DERIVED_extraMerkleSiblings": 26686.5859375,
+        "termC_DERIVED_amortisedSubmitHeader": 2740.3966666666665,
+        "predicted": 466473.98260416667,
+        "residual": 1755.1173958333093,
+        "residualPct": 0.3748415884090308
+      },
+      {
+        "N": 200,
+        "merkleProofDepth": 8,
+        "measuredGasPerSwap": 467437.4,
+        "termA_depth1BaselineUsed": 437047,
+        "termA_singleSwapCompletionPath_base_vs_full": 435478,
+        "termB_DERIVED_extraMerkleSiblings": 26686.5859375,
+        "termC_DERIVED_amortisedSubmitHeader": 2055.2975,
+        "predicted": 465788.8834375,
+        "residual": 1648.5165625000373,
+        "residualPct": 0.3526710876151624
+      },
+      {
+        "N": 250,
+        "merkleProofDepth": 8,
+        "measuredGasPerSwap": 467023.9,
+        "termA_depth1BaselineUsed": 437047,
+        "termA_singleSwapCompletionPath_base_vs_full": 435478,
+        "termB_DERIVED_extraMerkleSiblings": 26686.5859375,
+        "termC_DERIVED_amortisedSubmitHeader": 1644.238,
+        "predicted": 465377.8239375,
+        "residual": 1646.0760625000112,
+        "residualPct": 0.35246077609732845
+      },
+      {
+        "N": 300,
+        "merkleProofDepth": 9,
+        "measuredGasPerSwap": 470539.5,
+        "termA_depth1BaselineUsed": 437047,
+        "termA_singleSwapCompletionPath_base_vs_full": 435478,
+        "termB_DERIVED_extraMerkleSiblings": 30498.95535714286,
+        "termC_DERIVED_amortisedSubmitHeader": 1370.1983333333333,
+        "predicted": 468916.15369047615,
+        "residual": 1623.3463095238549,
+        "residualPct": 0.3449968195069394
+      },
+      {
+        "N": 350,
+        "merkleProofDepth": 9,
+        "measuredGasPerSwap": 470264.8,
+        "termA_depth1BaselineUsed": 437047,
+        "termA_singleSwapCompletionPath_base_vs_full": 435478,
+        "termB_DERIVED_extraMerkleSiblings": 30498.95535714286,
+        "termC_DERIVED_amortisedSubmitHeader": 1174.4557142857143,
+        "predicted": 468720.41107142856,
+        "residual": 1544.388928571425,
+        "residualPct": 0.3284083623888977
+      },
+      {
+        "N": 400,
+        "merkleProofDepth": 9,
+        "measuredGasPerSwap": 470102.5,
+        "termA_depth1BaselineUsed": 437047,
+        "termA_singleSwapCompletionPath_base_vs_full": 435478,
+        "termB_DERIVED_extraMerkleSiblings": 30498.95535714286,
+        "termC_DERIVED_amortisedSubmitHeader": 1027.64875,
+        "predicted": 468573.60410714283,
+        "residual": 1528.8958928571665,
+        "residualPct": 0.3252260715178427
+      },
+      {
+        "N": 450,
+        "merkleProofDepth": 9,
+        "measuredGasPerSwap": 469835.4,
+        "termA_depth1BaselineUsed": 437047,
+        "termA_singleSwapCompletionPath_base_vs_full": 435478,
+        "termB_DERIVED_extraMerkleSiblings": 30498.95535714286,
+        "termC_DERIVED_amortisedSubmitHeader": 913.4655555555555,
+        "predicted": 468459.4209126984,
+        "residual": 1375.9790873016464,
+        "residualPct": 0.29286407267346104
+      },
+      {
+        "N": 500,
+        "merkleProofDepth": 9,
+        "measuredGasPerSwap": 469582.4,
+        "termA_depth1BaselineUsed": 437047,
+        "termA_singleSwapCompletionPath_base_vs_full": 435478,
+        "termB_DERIVED_extraMerkleSiblings": 30498.95535714286,
+        "termC_DERIVED_amortisedSubmitHeader": 822.119,
+        "predicted": 468368.07435714285,
+        "residual": 1214.3256428571767,
+        "residualPct": 0.25859692417287716
+      }
+    ],
+    "backExtrapolation": {
+      "what": "Sweep per-swap gas with headers removed, regressed on the number of Merkle siblings and evaluated at 2 siblings = the single-swap regime.",
+      "predictedAtDepth1_fromSweepRegression": 438913.3331349206,
+      "depth1BaselineUsed": 437047,
+      "depth1BaselineSource": "MEASURED (reconcileGasGap ladder, N=1)",
+      "measuredSingleSwap_base_vs_full": 435478,
+      "measuredSingleSwap_xcheck": 436999,
+      "residualVsBaseVsFull": 1569,
+      "residualVsXcheck": 48
+    },
+    "term0_perTransitionMatchAgainstBaseVsFull": {
+      "what": "The sharpest check available. The ladder's N=1 level runs the SWEEP's own code path with one swap, so its Merkle proofs are length 1 exactly as in base_vs_full.json. Comparing transition by transition shows the gap is not spread across the protocol \u2014 it sits in one call.",
+      "perTransition": {
+        "propose": {
+          "ladder_N1": 138239,
+          "base_vs_full": 138239,
+          "delta": 0
+        },
+        "lockEth": {
+          "ladder_N1": 58618,
+          "base_vs_full": 58618,
+          "delta": 0
+        },
+        "mirrorBtcLock": {
+          "ladder_N1": 112090,
+          "base_vs_full": 110521,
+          "delta": 1569
+        },
+        "mirrorBtcRedeem": {
+          "ladder_N1": 81100,
+          "base_vs_full": 81100,
+          "delta": 0
+        },
+        "finalizeRedeem": {
+          "ladder_N1": 47000,
+          "base_vs_full": 47000,
+          "delta": 0
+        }
+      },
+      "finding": "FOUR of the five transitions reproduce base_vs_full.json TO THE GAS (propose 138,239; lockEth 58,618; mirrorBtcRedeem 81,100; finalizeRedeem 47,000 - deltas of 0). The entire depth-1 difference, +1,569 gas, is in mirrorBtcLock alone.",
+      "whyMirrorBtcLock": "mirrorBtcLock is the only transition that takes the Bitcoin FUNDING transaction as calldata and walks its inputs and outputs on-chain (BtcTx.outputAt). base_vs_full funded with sendToAddress months of regtest activity ago, when the wallet could pay from a small number of inputs; the same wallet now needs a 3-input, 219-byte funding transaction. Two extra inputs is ~82 stripped bytes = ~1,312 gas of calldata at 16 gas/byte plus ~250 gas of extra parsing, which is the +1,569 observed. It is a property of the funding wallet's UTXO set, not of the protocol."
+    },
+    "measuredLadder": {
+      "source": "/Volumes/Software/Projects/Swap_Code_Version4/Final_Result_For_Paper/Scalability/gas_gap_reconciliation.json",
+      "generatedAt": "2026-08-10T14:46:38.557Z",
+      "measuredSubmitHeaderGas": 102764.875,
+      "submitHeaderGasSpread": [
+        102754.0,
+        102769.0
+      ],
+      "mirrorBtcLock_vs_proofLen": {
+        "n": 7,
+        "slope": 1860.963169642857,
+        "slopeSE": 371.9676912405697,
+        "slopeCI95": [
+          904.7897790962722,
+          2817.136560189442
+        ],
+        "slopeT": 5.0030236858374915,
+        "slopeP": 0.004094104146334043,
+        "intercept": 113121.4375,
+        "interceptSE": 1663.4900860951338,
+        "interceptCI95": [
+          108845.30010092276,
+          117397.57489907724
+        ],
+        "r2": 0.8335011974319152,
+        "df": 5,
+        "residSD": 1968.2680135468124,
+        "xMean": 4.0,
+        "yMean": 120565.29017857143
+      },
+      "mirrorBtcRedeem_vs_proofLen": {
+        "n": 7,
+        "slope": 1906.1847098214287,
+        "slopeSE": 0.7229558466125399,
+        "slopeCI95": [
+          1904.3262926541595,
+          1908.0431269886978
+        ],
+        "slopeT": 2636.654394252416,
+        "slopeP": 2.220446049250313e-16,
+        "intercept": 79195.02678571429,
+        "interceptSE": 3.2331568355131,
+        "interceptCI95": [
+          79186.71569148115,
+          79203.33787994743
+        ],
+        "r2": 0.9999992807774801,
+        "df": 5,
+        "residSD": 3.8255227580338764,
+        "xMean": 4.0,
+        "yMean": 86819.765625
+      },
+      "perSwapGas_vs_siblings": {
+        "n": 7,
+        "slope": 1883.5203683035713,
+        "slopeSE": 185.68549167868136,
+        "slopeCI95": [
+          1406.2006162531552,
+          2360.8401203539875
+        ],
+        "slopeT": 10.143605465756586,
+        "slopeP": 0.0001596429869759053,
+        "intercept": 436167.3035714286,
+        "interceptSE": 1660.8215273160122,
+        "interceptCI95": [
+          431898.0259210763,
+          440436.58122178086
+        ],
+        "r2": 0.9536576754105508,
+        "df": 5,
+        "residSD": 1965.1105322181775,
+        "xMean": 8.0,
+        "yMean": 451235.46651785716
+      },
+      "gasPerMerkleSibling_CLEAN": {
+        "estimate": 1906.1847098214287,
+        "ci95": [
+          1904.3262926541595,
+          1908.0431269886978
+        ],
+        "r2": 0.9999992807774801,
+        "source": "mirrorBtcRedeem gas vs Merkle proof length over the ladder",
+        "why": "mirrorBtcRedeem's only load-dependent input is the proof; its raw transaction is a constant 1-in/1-out 82-byte spend at every N. R2 = 1 to five decimal places and the 95% CI is a couple of gas wide.",
+        "calldataComponent": 512,
+        "calldataComponentNote": "32 bytes per sibling at the Cancun nonzero rate of 16 gas/byte = 512; the measured calldata slope is 510.8, the shortfall being the ~1-in-8 bytes of a hash that happen to be zero and cost 4."
+      },
+      "ladder": [
+        {
+          "N": 1,
+          "fundRoute": "sendtoaddress",
+          "lockBlockTxCount": 2,
+          "redeemBlockTxCount": 2,
+          "lockProofLen": 1,
+          "redeemProofLen": 1,
+          "merkleSiblingsPerSwap": 2,
+          "fundTxInputsMean": 3,
+          "fundTxStrippedBytesMean": 219,
+          "perSwapGas_fiveTxOnly": 442666,
+          "perSwapGas_withAmortisedHeaders": 853742,
+          "gasByPhase": {
+            "propose": {
+              "n": 1,
+              "mean": 138239,
+              "min": 138239,
+              "max": 138239,
+              "calldataBytes": 260,
+              "intrinsicGas": 23528,
+              "executionGas": 114711
+            },
+            "lockEth": {
+              "n": 1,
+              "mean": 58618,
+              "min": 58618,
+              "max": 58618,
+              "calldataBytes": 36,
+              "intrinsicGas": 21576,
+              "executionGas": 37042
+            },
+            "submitHeader": {
+              "n": 4,
+              "mean": 102769,
+              "min": 98488,
+              "max": 115588,
+              "calldataBytes": 196,
+              "intrinsicGas": 22762,
+              "executionGas": 80007
+            },
+            "mirrorBtcLock": {
+              "n": 1,
+              "mean": 117697,
+              "min": 117697,
+              "max": 117697,
+              "calldataBytes": 676,
+              "intrinsicGas": 28372,
+              "executionGas": 89325
+            },
+            "mirrorBtcRedeem": {
+              "n": 1,
+              "mean": 81112,
+              "min": 81112,
+              "max": 81112,
+              "calldataBytes": 388,
+              "intrinsicGas": 24988,
+              "executionGas": 56124
+            },
+            "finalizeRedeem": {
+              "n": 1,
+              "mean": 47000,
+              "min": 47000,
+              "max": 47000,
+              "calldataBytes": 36,
+              "intrinsicGas": 21576,
+              "executionGas": 25424
+            }
+          }
+        },
+        {
+          "N": 1,
+          "fundRoute": "fundraw",
+          "lockBlockTxCount": 2,
+          "redeemBlockTxCount": 2,
+          "lockProofLen": 1,
+          "redeemProofLen": 1,
+          "merkleSiblingsPerSwap": 2,
+          "fundTxInputsMean": 3,
+          "fundTxStrippedBytesMean": 219,
+          "perSwapGas_fiveTxOnly": 437047,
+          "perSwapGas_withAmortisedHeaders": 848111,
+          "gasByPhase": {
+            "propose": {
+              "n": 1,
+              "mean": 138239,
+              "min": 138239,
+              "max": 138239,
+              "calldataBytes": 260,
+              "intrinsicGas": 23528,
+              "executionGas": 114711
+            },
+            "lockEth": {
+              "n": 1,
+              "mean": 58618,
+              "min": 58618,
+              "max": 58618,
+              "calldataBytes": 36,
+              "intrinsicGas": 21576,
+              "executionGas": 37042
+            },
+            "submitHeader": {
+              "n": 4,
+              "mean": 102766,
+              "min": 98476,
+              "max": 115600,
+              "calldataBytes": 196,
+              "intrinsicGas": 22759,
+              "executionGas": 80007
+            },
+            "mirrorBtcLock": {
+              "n": 1,
+              "mean": 112090,
+              "min": 112090,
+              "max": 112090,
+              "calldataBytes": 676,
+              "intrinsicGas": 28324,
+              "executionGas": 83766
+            },
+            "mirrorBtcRedeem": {
+              "n": 1,
+              "mean": 81100,
+              "min": 81100,
+              "max": 81100,
+              "calldataBytes": 388,
+              "intrinsicGas": 24976,
+              "executionGas": 56124
+            },
+            "finalizeRedeem": {
+              "n": 1,
+              "mean": 47000,
+              "min": 47000,
+              "max": 47000,
+              "calldataBytes": 36,
+              "intrinsicGas": 21576,
+              "executionGas": 25424
+            }
+          }
+        },
+        {
+          "N": 2,
+          "fundRoute": "fundraw",
+          "lockBlockTxCount": 3,
+          "redeemBlockTxCount": 3,
+          "lockProofLen": 2,
+          "redeemProofLen": 2,
+          "merkleSiblingsPerSwap": 4,
+          "fundTxInputsMean": 3,
+          "fundTxStrippedBytesMean": 219,
+          "perSwapGas_fiveTxOnly": 446430,
+          "perSwapGas_withAmortisedHeaders": 651938,
+          "gasByPhase": {
+            "propose": {
+              "n": 2,
+              "mean": 138233,
+              "min": 138227,
+              "max": 138239,
+              "calldataBytes": 260,
+              "intrinsicGas": 23522,
+              "executionGas": 114711
+            },
+            "lockEth": {
+              "n": 2,
+              "mean": 58612,
+              "min": 58606,
+              "max": 58618,
+              "calldataBytes": 36,
+              "intrinsicGas": 21570,
+              "executionGas": 37042
+            },
+            "submitHeader": {
+              "n": 4,
+              "mean": 102754,
+              "min": 98464,
+              "max": 115576,
+              "calldataBytes": 196,
+              "intrinsicGas": 22747,
+              "executionGas": 80007
+            },
+            "mirrorBtcLock": {
+              "n": 2,
+              "mean": 119579,
+              "min": 119573,
+              "max": 119585,
+              "calldataBytes": 708,
+              "intrinsicGas": 28854,
+              "executionGas": 90725
+            },
+            "mirrorBtcRedeem": {
+              "n": 2,
+              "mean": 83012,
+              "min": 83000,
+              "max": 83024,
+              "calldataBytes": 420,
+              "intrinsicGas": 25488,
+              "executionGas": 57524
+            },
+            "finalizeRedeem": {
+              "n": 2,
+              "mean": 46994,
+              "min": 46988,
+              "max": 47000,
+              "calldataBytes": 36,
+              "intrinsicGas": 21570,
+              "executionGas": 25424
+            }
+          }
+        },
+        {
+          "N": 4,
+          "fundRoute": "fundraw",
+          "lockBlockTxCount": 5,
+          "redeemBlockTxCount": 5,
+          "lockProofLen": 3,
+          "redeemProofLen": 3,
+          "merkleSiblingsPerSwap": 6,
+          "fundTxInputsMean": 3.25,
+          "fundTxStrippedBytesMean": 229.25,
+          "perSwapGas_fiveTxOnly": 449134,
+          "perSwapGas_withAmortisedHeaders": 551897,
+          "gasByPhase": {
+            "propose": {
+              "n": 4,
+              "mean": 138239,
+              "min": 138239,
+              "max": 138239,
+              "calldataBytes": 260,
+              "intrinsicGas": 23528,
+              "executionGas": 114711
+            },
+            "lockEth": {
+              "n": 4,
+              "mean": 58618,
+              "min": 58618,
+              "max": 58618,
+              "calldataBytes": 36,
+              "intrinsicGas": 21576,
+              "executionGas": 37042
+            },
+            "submitHeader": {
+              "n": 4,
+              "mean": 102763,
+              "min": 98476,
+              "max": 115600,
+              "calldataBytes": 196,
+              "intrinsicGas": 22756,
+              "executionGas": 80007
+            },
+            "mirrorBtcLock": {
+              "n": 4,
+              "mean": 120367.75,
+              "min": 115891,
+              "max": 122623,
+              "calldataBytes": 756,
+              "intrinsicGas": 29523,
+              "executionGas": 90844.75
+            },
+            "mirrorBtcRedeem": {
+              "n": 4,
+              "mean": 84909.25,
+              "min": 84886,
+              "max": 84925,
+              "calldataBytes": 452,
+              "intrinsicGas": 25988,
+              "executionGas": 58921.25
+            },
+            "finalizeRedeem": {
+              "n": 4,
+              "mean": 47000,
+              "min": 47000,
+              "max": 47000,
+              "calldataBytes": 36,
+              "intrinsicGas": 21576,
+              "executionGas": 25424
+            }
+          }
+        },
+        {
+          "N": 8,
+          "fundRoute": "fundraw",
+          "lockBlockTxCount": 9,
+          "redeemBlockTxCount": 9,
+          "lockProofLen": 4,
+          "redeemProofLen": 4,
+          "merkleSiblingsPerSwap": 8,
+          "fundTxInputsMean": 2.25,
+          "fundTxStrippedBytesMean": 188.25,
+          "perSwapGas_fiveTxOnly": 450515.25,
+          "perSwapGas_withAmortisedHeaders": 501896.75,
+          "gasByPhase": {
+            "propose": {
+              "n": 8,
+              "mean": 138234.5,
+              "min": 138227,
+              "max": 138239,
+              "calldataBytes": 260,
+              "intrinsicGas": 23523.5,
+              "executionGas": 114711
+            },
+            "lockEth": {
+              "n": 8,
+              "mean": 58616.5,
+              "min": 58606,
+              "max": 58618,
+              "calldataBytes": 36,
+              "intrinsicGas": 21574.5,
+              "executionGas": 37042
+            },
+            "submitHeader": {
+              "n": 4,
+              "mean": 102763,
+              "min": 98476,
+              "max": 115588,
+              "calldataBytes": 196,
+              "intrinsicGas": 22756,
+              "executionGas": 80007
+            },
+            "mirrorBtcLock": {
+              "n": 8,
+              "mean": 119842.625,
+              "min": 116794,
+              "max": 123398,
+              "calldataBytes": 748,
+              "intrinsicGas": 29431,
+              "executionGas": 90411.625
+            },
+            "mirrorBtcRedeem": {
+              "n": 8,
+              "mean": 86823.125,
+              "min": 86795,
+              "max": 86849,
+              "calldataBytes": 484,
+              "intrinsicGas": 26507.5,
+              "executionGas": 60315.625
+            },
+            "finalizeRedeem": {
+              "n": 8,
+              "mean": 46998.5,
+              "min": 46988,
+              "max": 47000,
+              "calldataBytes": 36,
+              "intrinsicGas": 21574.5,
+              "executionGas": 25424
+            }
+          }
+        },
+        {
+          "N": 16,
+          "fundRoute": "fundraw",
+          "lockBlockTxCount": 17,
+          "redeemBlockTxCount": 17,
+          "lockProofLen": 5,
+          "redeemProofLen": 5,
+          "merkleSiblingsPerSwap": 10,
+          "fundTxInputsMean": 2.25,
+          "fundTxStrippedBytesMean": 188.25,
+          "perSwapGas_fiveTxOnly": 454656.8125,
+          "perSwapGas_withAmortisedHeaders": 480348.3125,
+          "gasByPhase": {
+            "propose": {
+              "n": 16,
+              "mean": 138233.75,
+              "min": 138215,
+              "max": 138239,
+              "calldataBytes": 260,
+              "intrinsicGas": 23522.75,
+              "executionGas": 114711
+            },
+            "lockEth": {
+              "n": 16,
+              "mean": 58616.5,
+              "min": 58606,
+              "max": 58618,
+              "calldataBytes": 36,
+              "intrinsicGas": 21574.5,
+              "executionGas": 37042
+            },
+            "submitHeader": {
+              "n": 4,
+              "mean": 102766,
+              "min": 98476,
+              "max": 115600,
+              "calldataBytes": 196,
+              "intrinsicGas": 22759,
+              "executionGas": 80007
+            },
+            "mirrorBtcLock": {
+              "n": 16,
+              "mean": 122086,
+              "min": 118695,
+              "max": 125275,
+              "calldataBytes": 780,
+              "intrinsicGas": 29932.5,
+              "executionGas": 92153.5
+            },
+            "mirrorBtcRedeem": {
+              "n": 16,
+              "mean": 88722.0625,
+              "min": 88693,
+              "max": 88750,
+              "calldataBytes": 516,
+              "intrinsicGas": 27012,
+              "executionGas": 61710.0625
+            },
+            "finalizeRedeem": {
+              "n": 16,
+              "mean": 46998.5,
+              "min": 46988,
+              "max": 47000,
+              "calldataBytes": 36,
+              "intrinsicGas": 21574.5,
+              "executionGas": 25424
+            }
+          }
+        },
+        {
+          "N": 32,
+          "fundRoute": "fundraw",
+          "lockBlockTxCount": 33,
+          "redeemBlockTxCount": 33,
+          "lockProofLen": 6,
+          "redeemProofLen": 6,
+          "merkleSiblingsPerSwap": 12,
+          "fundTxInputsMean": 2.21875,
+          "fundTxStrippedBytesMean": 186.96875,
+          "perSwapGas_fiveTxOnly": 458640.28125,
+          "perSwapGas_withAmortisedHeaders": 471486.40625,
+          "gasByPhase": {
+            "propose": {
+              "n": 32,
+              "mean": 138236.375,
+              "min": 138215,
+              "max": 138239,
+              "calldataBytes": 260,
+              "intrinsicGas": 23525.375,
+              "executionGas": 114711
+            },
+            "lockEth": {
+              "n": 32,
+              "mean": 58616.125,
+              "min": 58594,
+              "max": 58618,
+              "calldataBytes": 36,
+              "intrinsicGas": 21574.125,
+              "executionGas": 37042
+            },
+            "submitHeader": {
+              "n": 4,
+              "mean": 102769,
+              "min": 98488,
+              "max": 115600,
+              "calldataBytes": 196,
+              "intrinsicGas": 22762,
+              "executionGas": 80007
+            },
+            "mirrorBtcLock": {
+              "n": 32,
+              "mean": 124158.25,
+              "min": 120587,
+              "max": 127224,
+              "calldataBytes": 811,
+              "intrinsicGas": 30450.625,
+              "executionGas": 93707.625
+            },
+            "mirrorBtcRedeem": {
+              "n": 32,
+              "mean": 90631.40625,
+              "min": 90585,
+              "max": 90675,
+              "calldataBytes": 548,
+              "intrinsicGas": 27527.375,
+              "executionGas": 63104.03125
+            },
+            "finalizeRedeem": {
+              "n": 32,
+              "mean": 46998.125,
+              "min": 46976,
+              "max": 47000,
+              "calldataBytes": 36,
+              "intrinsicGas": 21574.125,
+              "executionGas": 25424
+            }
+          }
+        },
+        {
+          "N": 64,
+          "fundRoute": "fundraw",
+          "lockBlockTxCount": 65,
+          "redeemBlockTxCount": 65,
+          "lockProofLen": 7,
+          "redeemProofLen": 7,
+          "merkleSiblingsPerSwap": 14,
+          "fundTxInputsMean": 2.078125,
+          "fundTxStrippedBytesMean": 181.203125,
+          "perSwapGas_fiveTxOnly": 462224.921875,
+          "perSwapGas_withAmortisedHeaders": 468647.984375,
+          "gasByPhase": {
+            "propose": {
+              "n": 64,
+              "mean": 138235.625,
+              "min": 138203,
+              "max": 138239,
+              "calldataBytes": 260,
+              "intrinsicGas": 23524.625,
+              "executionGas": 114711
+            },
+            "lockEth": {
+              "n": 64,
+              "mean": 58616.6875,
+              "min": 58606,
+              "max": 58618,
+              "calldataBytes": 36,
+              "intrinsicGas": 21574.6875,
+              "executionGas": 37042
+            },
+            "submitHeader": {
+              "n": 4,
+              "mean": 102769,
+              "min": 98488,
+              "max": 115600,
+              "calldataBytes": 196,
+              "intrinsicGas": 22762,
+              "executionGas": 80007
+            },
+            "mirrorBtcLock": {
+              "n": 64,
+              "mean": 125833.40625,
+              "min": 122491,
+              "max": 128167,
+              "calldataBytes": 838.5,
+              "intrinsicGas": 30879.9375,
+              "executionGas": 94953.46875
+            },
+            "mirrorBtcRedeem": {
+              "n": 64,
+              "mean": 92540.515625,
+              "min": 92489,
+              "max": 92576,
+              "calldataBytes": 580,
+              "intrinsicGas": 28042.75,
+              "executionGas": 64497.765625
+            },
+            "finalizeRedeem": {
+              "n": 64,
+              "mean": 46998.6875,
+              "min": 46988,
+              "max": 47000,
+              "calldataBytes": 36,
+              "intrinsicGas": 21574.6875,
+              "executionGas": 25424
+            }
+          }
+        }
+      ],
+      "fundingRouteTerm": {
+        "what": "N=1 both ways, so Merkle depth and header count are identical and the only difference is the funding transaction the wallet built.",
+        "sendToAddress": {
+          "perSwapGas": 442666,
+          "fundTxStrippedBytes": 219,
+          "fundTxInputs": 3,
+          "mirrorBtcLock": 117697
+        },
+        "fundRawTransaction": {
+          "perSwapGas": 437047,
+          "fundTxStrippedBytes": 219,
+          "fundTxInputs": 3,
+          "mirrorBtcLock": 112090
+        },
+        "deltaGas": -5619
+      }
+    },
+    "term3_fundingTransactionShape": {
+      "what": "N=1 both ways, so Merkle depth and header count are identical and the only difference is the funding transaction the wallet built.",
+      "sendToAddress": {
+        "perSwapGas": 442666,
+        "fundTxStrippedBytes": 219,
+        "fundTxInputs": 3,
+        "mirrorBtcLock": 117697
+      },
+      "fundRawTransaction": {
+        "perSwapGas": 437047,
+        "fundTxStrippedBytes": 219,
+        "fundTxInputs": 3,
+        "mirrorBtcLock": 112090
+      },
+      "deltaGas": -5619
+    },
+    "residualAfterAllTerms": {
+      "maxAbsGas": 1821.5884821428917,
+      "maxAbsPct": 0.3910218283569234,
+      "meanGas": 1554.4397265873267,
+      "rangeGas": [
+        1214.3256428571767,
+        1821.5884821428917
+      ],
+      "interpretation": "The residual is POSITIVE and roughly CONSTANT at every level (+1,214 to +1,822 gas, mean ~+1,554), not growing with N. A constant offset is not a scaling term. It is the same funding-transaction-size effect as term0 and term3: the ladder's depth-1 anchor used one particular 3-input, 219-byte funding transaction, while the sweep's levels each built N of them from a wallet whose coin selection produced slightly different shapes (the ladder itself shows fundTxInputsMean drifting 3.2 -> 2.1 and fundTxStrippedBytesMean 229 -> 181 as N grows). Over 99.6% of the sweep's per-swap gas is accounted for by measured terms at every level.",
+      "percentAccountedFor": [
+        {
+          "N": 50,
+          "pct": 99.70235888255857
+        },
+        {
+          "N": 100,
+          "pct": 99.60897817164307
+        },
+        {
+          "N": 150,
+          "pct": 99.62515841159097
+        },
+        {
+          "N": 200,
+          "pct": 99.64732891238484
+        },
+        {
+          "N": 250,
+          "pct": 99.64753922390267
+        },
+        {
+          "N": 300,
+          "pct": 99.65500318049305
+        },
+        {
+          "N": 350,
+          "pct": 99.6715916376111
+        },
+        {
+          "N": 400,
+          "pct": 99.67477392848215
+        },
+        {
+          "N": 450,
+          "pct": 99.70713592732653
+        },
+        {
+          "N": 500,
+          "pct": 99.74140307582712
+        }
+      ]
+    }
+  },
+  "DERIVED_ceilings": {
+    "DERIVED_LABEL": "DERIVED \u2014 computed from measured per-swap cost plus stated block limits. NOT measured throughput.",
+    "assumptions": {
+      "ethereum": "30,000,000 gas per block (post-London target 15M / cap 30M; the cap is used, so this is an UPPER bound), 12 s slot, whole block given to swaps, no other demand, no gas market.",
+      "bitcoin": "4,000,000 weight units per block, 600 s expected interblock time, whole block given to swaps. vsize is what Bitcoin Core reported for the real signed transactions; since vsize = ceil(weight/4), using weight = 4*vsize is an UPPER bound on weight and therefore a CONSERVATIVE (low) swaps-per-block figure. The identical answer follows from the 1,000,000 vB serialised limit: 1e6/338 = 2958.6.",
+      "sharedRelay": "The 4 submitHeader transactions are shared infrastructure, not per-swap cost; at the ceiling they are a vanishing fraction and are excluded from the per-swap divisor below."
+    },
+    "ethereum": {
+      "atSweepMeanGasPerSwap": {
+        "gasPerSwap": 468458.45999999996,
+        "swapsPerBlock": 64.03982970016168,
+        "swapsPerSecond": 5.336652475013473
+      },
+      "atSingleSwapCompletionPath": {
+        "gasPerSwap": 435478,
+        "swapsPerBlock": 68.88981762568947,
+        "swapsPerSecond": 5.740818135474123
+      },
+      "atLargestLevelMean": {
+        "gasPerSwap": 469582.4,
+        "swapsPerBlock": 63.88655111435181,
+        "swapsPerSecond": 5.323879259529318
+      },
+      "atMainnetBitcoinBlockOccupancy": {
+        "what": "The Merkle term is set by how many transactions share the PROVING BITCOIN BLOCK, not by protocol load. A full mainnet block holds at most ~4,000 transactions, so the branch length is capped at 12 and the per-swap gas is capped with it. This is the figure a mainnet deployment would actually pay, and it is a WORST CASE.",
+        "maxTxPerBitcoinBlock": 4000,
+        "merkleBranchLength": 12,
+        "siblingsPerSwap": 24,
+        "marginalGasPerSibling": 1906.1847098214287,
+        "gasPerSwap": 478983.0636160714,
+        "swapsPerBlock": 62.63269472101101,
+        "swapsPerSecond": 5.2193912267509175
+      }
+    },
+    "bitcoin": {
+      "PRIMARY_withOpReturn_designFootprint": {
+        "label": "Lock(+OP_RETURN) 196 vB + Redeem 142 vB",
+        "fundVbytes": 196,
+        "spendVbytes": 142,
+        "totalVbytes": 338,
+        "totalWeightUnits": 1352,
+        "swapsPerBlock": 2958.579881656805,
+        "swapsPerSecond": 4.930966469428008,
+        "use": "QUOTE THIS ONE. V4's design folds the ETH-lock commitment into an OP_RETURN output on the funding transaction, so 196 vB is what a deployed swap costs on Bitcoin."
+      },
+      "withoutOpReturn_whatTheSweepActuallyBroadcast": {
+        "label": "Lock(no OP_RETURN) 153 vB + Redeem 142 vB",
+        "fundVbytes": 153,
+        "spendVbytes": 142,
+        "totalVbytes": 295,
+        "totalWeightUnits": 1180,
+        "swapsPerBlock": 3389.830508474576,
+        "swapsPerSecond": 5.649717514124293,
+        "use": "benchmarkConcurrent.ts funds with createrawtransaction + fundrawtransaction and does NOT fold in the OP_RETURN (a batching simplification, noted in the script's own comment on fundHtlcBatched). This is the footprint of the Bitcoin transactions the sweep really made, and it is a LOWER cost / HIGHER ceiling than the design."
+      },
+      "vsizeSource": "per_state_cost.json btcVbytesByState (real vsize from Bitcoin Core)"
+    },
+    "bindingLeg": {
+      "ethereumSwapsPerSecond": 5.336652475013473,
+      "bitcoinSwapsPerSecond": 4.930966469428008,
+      "binding": "bitcoin",
+      "ratio": 1.0822731219327322,
+      "balancedWithinPct": 8.227312193273217
+    }
+  },
+  "whatThisSweepDoesAndDoesNotAnswer": {
+    "Q1_doesPerSwapCostDependOnLoad": {
+      "answered": true,
+      "answer": "Essentially no. Over a 10x load increase (N=50..500) gas/swap moves 4823 gas (1.04%). The naive linear-in-N slope is small but statistically non-zero; it is a MISSPECIFICATION. The variation is a staircase in Bitcoin Merkle branch length, not a function of concurrency: holding branch length fixed, per-swap gas is flat to ~0.1% and what trend remains is NEGATIVE. See fits.Q1_withinMerkleDepthStrata and mechanism."
+    },
+    "Q2_capacityCeilingAndBindingChain": {
+      "answered": "DERIVED ONLY",
+      "answer": "Computed, not measured: see DERIVED_ceilings. Bitcoin binds at 4.93 swaps/s vs Ethereum at 5.34; the two legs are balanced within 8.2%. These are arithmetic from measured per-swap cost and stated block limits. They are NOT observed throughput and must be labelled DERIVED on any panel that shows them."
+    },
+    "Q3_whereDoesItBreak": {
+      "answered": false,
+      "answer": "NOT ANSWERED BY THIS SWEEP. The timed window is EVM-only against an in-process Hardhat node with instant on-demand blocks: no gas market, no 12 s slot, no propagation, no Bitcoin confirmation latency, and no block gas limit binding (blocks are drained until empty). throughputSwapsPerSec stays ~385 swaps/s across the whole range and execMs is linear in N with R2=0.932: the curve NEVER SATURATES, so it demonstrates the absence of a bottleneck in the range tested and nothing about where one appears. Reaching saturation needs a run with a real block gas limit (or a much larger N), which was not performed."
+    },
+    "Q4_adversarialAndStalledLoad": {
+      "answered": false,
+      "answer": "NOT RUN as part of this task. scripts/benchmarkConcurrentAttack.ts exists in the repository but was not executed here, and no result for it is reported."
+    }
+  }
+}

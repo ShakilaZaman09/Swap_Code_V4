@@ -1,0 +1,1295 @@
+{
+  "summary": {
+    "generatedAt": "2026-08-12T06:19:13.971Z",
+    "network": {
+      "evm": "hardhat localhost",
+      "btc": "bitcoin core regtest"
+    },
+    "contract": "SwapStateMachineV2 (V4)",
+    "catalogue": "merged v2 cause classes x V4 states",
+    "minConf": 3,
+    "conditions": 30,
+    "resolved": 30,
+    "faultsVerified": 30,
+    "conserved": 30,
+    "maxSteps": 3,
+    "stepBound": 8,
+    "causes": {
+      "vf": 9,
+      "ab": 5,
+      "ev": 2,
+      "st": 3,
+      "rg": 9,
+      "bd": 1,
+      "rc": 1
+    }
+  },
+  "rows": [
+    {
+      "id": "D-E0.1",
+      "side": "ETH",
+      "cause": "vf",
+      "state": "E0/B0",
+      "trigger": "malformed terms (zero value / zero hashlock)",
+      "stateReached": "ES/BS",
+      "fullReached": "ES|BS|-|-|0",
+      "faultVerified": true,
+      "steps": 0,
+      "rollbackGas": 0,
+      "ops": [],
+      "opGas": [],
+      "trace": [],
+      "primitives": [],
+      "terminal": "ES/BS",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-E0.2",
+      "side": "ETH",
+      "cause": "vf",
+      "state": "E0/B0",
+      "trigger": "timelock invariant violated: $T_B\\ge T_E$",
+      "stateReached": "ES/BS",
+      "fullReached": "ES|BS|-|-|0",
+      "faultVerified": true,
+      "steps": 0,
+      "rollbackGas": 0,
+      "ops": [],
+      "opGas": [],
+      "trace": [],
+      "primitives": [],
+      "terminal": "ES/BS",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-E0.3",
+      "side": "ETH",
+      "cause": "vf",
+      "state": "E0/B0",
+      "trigger": "margin $T_E-T_B<\\Delta$ (A4 as invariant)",
+      "stateReached": "ES/BS",
+      "fullReached": "ES|BS|-|-|0",
+      "faultVerified": true,
+      "steps": 0,
+      "rollbackGas": 0,
+      "ops": [],
+      "opGas": [],
+      "trace": [],
+      "primitives": [],
+      "terminal": "ES/BS",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-E0.4",
+      "side": "ETH",
+      "cause": "ab",
+      "state": "E0/B0",
+      "trigger": "initiator never escrows by the proposal deadline",
+      "stateReached": "E0/B0",
+      "fullReached": "E0|B0|-|-|0",
+      "faultVerified": true,
+      "steps": 1,
+      "rollbackGas": 31990,
+      "ops": [
+        "R5:cancelAtE0"
+      ],
+      "opGas": [
+        {
+          "op": "R5:cancelAtE0",
+          "gas": 31990
+        }
+      ],
+      "trace": [
+        {
+          "from": "E0/B0",
+          "op": "R5:cancelAtE0",
+          "to": "ES/BS",
+          "fromFull": "E0|B0|-|-|0",
+          "toFull": "ES|BS|-|-|0"
+        }
+      ],
+      "primitives": [
+        "R5"
+      ],
+      "terminal": "ES/BS",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-E1.1",
+      "side": "ETH",
+      "cause": "ab",
+      "state": "E1/B0",
+      "trigger": "responder never funds the HTLC",
+      "stateReached": "E1/B0",
+      "fullReached": "E1|B0|-|-|0",
+      "faultVerified": true,
+      "steps": 1,
+      "rollbackGas": 47230,
+      "ops": [
+        "R1:refund"
+      ],
+      "opGas": [
+        {
+          "op": "R1:refund",
+          "gas": 47230
+        }
+      ],
+      "trace": [
+        {
+          "from": "E1/B0",
+          "op": "R1:refund",
+          "to": "E5/B0",
+          "fromFull": "E1|B0|-|-|0",
+          "toFull": "E5|B0|-|-|0"
+        }
+      ],
+      "primitives": [
+        "R1"
+      ],
+      "terminal": "E5/B0",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-E1.2",
+      "side": "ETH",
+      "cause": "ev",
+      "state": "E1/B0",
+      "trigger": "funding tx never confirms (evicted before burial)",
+      "stateReached": "E1/B0",
+      "fullReached": "E1|B0|-|-|0",
+      "faultVerified": true,
+      "steps": 1,
+      "rollbackGas": 47218,
+      "ops": [
+        "R1:refund"
+      ],
+      "opGas": [
+        {
+          "op": "R1:refund",
+          "gas": 47218
+        }
+      ],
+      "trace": [
+        {
+          "from": "E1/B0",
+          "op": "R1:refund",
+          "to": "E5/B0",
+          "fromFull": "E1|B0|-|-|0",
+          "toFull": "E5|B0|-|-|0"
+        }
+      ],
+      "primitives": [
+        "R1"
+      ],
+      "terminal": "E5/B0",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-E1.3",
+      "side": "ETH",
+      "cause": "vf",
+      "state": "E1/B0",
+      "trigger": "observed lock $\\ne$ agreed $v_B$; content check reverts",
+      "stateReached": "E1/B0",
+      "fullReached": "E1|B0|-|-|0",
+      "faultVerified": true,
+      "steps": 1,
+      "rollbackGas": 47230,
+      "ops": [
+        "R1:refund"
+      ],
+      "opGas": [
+        {
+          "op": "R1:refund",
+          "gas": 47230
+        }
+      ],
+      "trace": [
+        {
+          "from": "E1/B0",
+          "op": "R1:refund",
+          "to": "E5/B0",
+          "fromFull": "E1|B0|-|-|0",
+          "toFull": "E5|B0|-|-|0"
+        }
+      ],
+      "primitives": [
+        "R1"
+      ],
+      "terminal": "E5/B0",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-E1.4",
+      "side": "ETH",
+      "cause": "vf",
+      "state": "E1/B0",
+      "trigger": "lock carries a different hashlock $H'$; mirror reverts",
+      "stateReached": "E1/B0",
+      "fullReached": "E1|B0|-|-|0",
+      "faultVerified": true,
+      "steps": 1,
+      "rollbackGas": 47230,
+      "ops": [
+        "R1:refund"
+      ],
+      "opGas": [
+        {
+          "op": "R1:refund",
+          "gas": 47230
+        }
+      ],
+      "trace": [
+        {
+          "from": "E1/B0",
+          "op": "R1:refund",
+          "to": "E5/B0",
+          "fromFull": "E1|B0|-|-|0",
+          "toFull": "E5|B0|-|-|0"
+        }
+      ],
+      "primitives": [
+        "R1"
+      ],
+      "terminal": "E5/B0",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-E1.5",
+      "side": "ETH",
+      "cause": "st",
+      "state": "E1/B0",
+      "trigger": "SPV headers never anchored; proof unusable",
+      "stateReached": "E1/B0",
+      "fullReached": "E1|B0|-|-|0",
+      "faultVerified": true,
+      "steps": 1,
+      "rollbackGas": 47230,
+      "ops": [
+        "R1:refund"
+      ],
+      "opGas": [
+        {
+          "op": "R1:refund",
+          "gas": 47230
+        }
+      ],
+      "trace": [
+        {
+          "from": "E1/B0",
+          "op": "R1:refund",
+          "to": "E5/B0",
+          "fromFull": "E1|B0|-|-|0",
+          "toFull": "E5|B0|-|-|0"
+        }
+      ],
+      "primitives": [
+        "R1"
+      ],
+      "terminal": "E5/B0",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-E1.6",
+      "side": "ETH",
+      "cause": "vf",
+      "state": "E1/B0",
+      "trigger": "block anchored but not buried to $k$ confirmations",
+      "stateReached": "E1/B0",
+      "fullReached": "E1|B0|-|-|0",
+      "faultVerified": true,
+      "steps": 1,
+      "rollbackGas": 47230,
+      "ops": [
+        "R1:refund"
+      ],
+      "opGas": [
+        {
+          "op": "R1:refund",
+          "gas": 47230
+        }
+      ],
+      "trace": [
+        {
+          "from": "E1/B0",
+          "op": "R1:refund",
+          "to": "E5/B0",
+          "fromFull": "E1|B0|-|-|0",
+          "toFull": "E5|B0|-|-|0"
+        }
+      ],
+      "primitives": [
+        "R1"
+      ],
+      "terminal": "E5/B0",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-E1.7",
+      "side": "ETH",
+      "cause": "rg",
+      "state": "ER[E1]/B0",
+      "trigger": "Ethereum reorg hold opened at $E_1$",
+      "stateReached": "ER/B0",
+      "fullReached": "ER|B0|E1|-|1",
+      "faultVerified": true,
+      "steps": 1,
+      "rollbackGas": 49448,
+      "ops": [
+        "R3e:reorgEscape"
+      ],
+      "opGas": [
+        {
+          "op": "R3e:reorgEscape",
+          "gas": 49448
+        }
+      ],
+      "trace": [
+        {
+          "from": "ER/B0",
+          "op": "R3e:reorgEscape",
+          "to": "E5/B0",
+          "fromFull": "ER|B0|E1|-|1",
+          "toFull": "E5|B0|-|-|1"
+        }
+      ],
+      "primitives": [
+        "R3e"
+      ],
+      "terminal": "E5/B0",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-E2.1",
+      "side": "ETH",
+      "cause": "ab",
+      "state": "E2/B1",
+      "trigger": "initiator never spends the redeem leaf",
+      "stateReached": "E2/B1",
+      "fullReached": "E2|B1|-|-|0",
+      "faultVerified": true,
+      "steps": 2,
+      "rollbackGas": 123199,
+      "ops": [
+        "R1:mirrorBtcRefund",
+        "R1:refund"
+      ],
+      "opGas": [
+        {
+          "op": "R1:mirrorBtcRefund",
+          "gas": 77782
+        },
+        {
+          "op": "R1:refund",
+          "gas": 45417
+        }
+      ],
+      "trace": [
+        {
+          "from": "E2/B1",
+          "op": "R1:mirrorBtcRefund",
+          "to": "E2/B3",
+          "fromFull": "E2|B1|-|-|0",
+          "toFull": "E2|B3|-|-|0"
+        },
+        {
+          "from": "E2/B3",
+          "op": "R1:refund",
+          "to": "E5/B3",
+          "fromFull": "E2|B3|-|-|0",
+          "toFull": "E5|B3|-|-|0"
+        }
+      ],
+      "primitives": [
+        "R1"
+      ],
+      "terminal": "E5/B3",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-E2.2",
+      "side": "ETH",
+      "cause": "vf",
+      "state": "E2/B1",
+      "trigger": "redeem mirror carries a wrong preimage; reverts",
+      "stateReached": "E2/B1",
+      "fullReached": "E2|B1|-|-|0",
+      "faultVerified": true,
+      "steps": 2,
+      "rollbackGas": 128100,
+      "ops": [
+        "R2:re-mirrorRedeem",
+        "R2:finalizeRedeem"
+      ],
+      "opGas": [
+        {
+          "op": "R2:re-mirrorRedeem",
+          "gas": 81100
+        },
+        {
+          "op": "R2:finalizeRedeem",
+          "gas": 47000
+        }
+      ],
+      "trace": [
+        {
+          "from": "E2/B1",
+          "op": "R2:re-mirrorRedeem",
+          "to": "E3/B2",
+          "fromFull": "E2|B1|-|-|0",
+          "toFull": "E3|B2|-|-|0"
+        },
+        {
+          "from": "E3/B2",
+          "op": "R2:finalizeRedeem",
+          "to": "E4/B2",
+          "fromFull": "E3|B2|-|-|0",
+          "toFull": "E4|B2|-|-|0"
+        }
+      ],
+      "primitives": [
+        "R2"
+      ],
+      "terminal": "E4/B2",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-E2.3",
+      "side": "ETH",
+      "cause": "ev",
+      "state": "E2/B1",
+      "trigger": "redeem tx evicted; CLTV path taken instead",
+      "stateReached": "E2/B1",
+      "fullReached": "E2|B1|-|-|0",
+      "faultVerified": true,
+      "steps": 2,
+      "rollbackGas": 123175,
+      "ops": [
+        "R1:mirrorBtcRefund",
+        "R1:refund"
+      ],
+      "opGas": [
+        {
+          "op": "R1:mirrorBtcRefund",
+          "gas": 77770
+        },
+        {
+          "op": "R1:refund",
+          "gas": 45405
+        }
+      ],
+      "trace": [
+        {
+          "from": "E2/B1",
+          "op": "R1:mirrorBtcRefund",
+          "to": "E2/B3",
+          "fromFull": "E2|B1|-|-|0",
+          "toFull": "E2|B3|-|-|0"
+        },
+        {
+          "from": "E2/B3",
+          "op": "R1:refund",
+          "to": "E5/B3",
+          "fromFull": "E2|B3|-|-|0",
+          "toFull": "E5|B3|-|-|0"
+        }
+      ],
+      "primitives": [
+        "R1"
+      ],
+      "terminal": "E5/B3",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-E2.4",
+      "side": "ETH",
+      "cause": "st",
+      "state": "E2/B1",
+      "trigger": "redeem confirmed on BTC but never mirrored",
+      "stateReached": "E2/B1",
+      "fullReached": "E2|B1|-|-|0",
+      "faultVerified": true,
+      "steps": 2,
+      "rollbackGas": 128076,
+      "ops": [
+        "R2:re-mirrorRedeem",
+        "R2:finalizeRedeem"
+      ],
+      "opGas": [
+        {
+          "op": "R2:re-mirrorRedeem",
+          "gas": 81076
+        },
+        {
+          "op": "R2:finalizeRedeem",
+          "gas": 47000
+        }
+      ],
+      "trace": [
+        {
+          "from": "E2/B1",
+          "op": "R2:re-mirrorRedeem",
+          "to": "E3/B2",
+          "fromFull": "E2|B1|-|-|0",
+          "toFull": "E3|B2|-|-|0"
+        },
+        {
+          "from": "E3/B2",
+          "op": "R2:finalizeRedeem",
+          "to": "E4/B2",
+          "fromFull": "E3|B2|-|-|0",
+          "toFull": "E4|B2|-|-|0"
+        }
+      ],
+      "primitives": [
+        "R2"
+      ],
+      "terminal": "E4/B2",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-E2.5",
+      "side": "ETH",
+      "cause": "bd",
+      "state": "ED/B1",
+      "trigger": "timelock-boundary contention near $T_B$; dispute opened",
+      "stateReached": "ED/B1",
+      "fullReached": "ED|B1|-|-|0",
+      "faultVerified": true,
+      "steps": 2,
+      "rollbackGas": 122670,
+      "ops": [
+        "R1:mirrorBtcRefund",
+        "R4:resolveDispute"
+      ],
+      "opGas": [
+        {
+          "op": "R1:mirrorBtcRefund",
+          "gas": 77770
+        },
+        {
+          "op": "R4:resolveDispute",
+          "gas": 44900
+        }
+      ],
+      "trace": [
+        {
+          "from": "ED/B1",
+          "op": "R1:mirrorBtcRefund",
+          "to": "ED/B3",
+          "fromFull": "ED|B1|-|-|0",
+          "toFull": "ED|B3|-|-|0"
+        },
+        {
+          "from": "ED/B3",
+          "op": "R4:resolveDispute",
+          "to": "E5/B3",
+          "fromFull": "ED|B3|-|-|0",
+          "toFull": "E5|B3|-|-|0"
+        }
+      ],
+      "primitives": [
+        "R1",
+        "R4"
+      ],
+      "terminal": "E5/B3",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-E2.6",
+      "side": "ETH",
+      "cause": "rc",
+      "state": "ED/B1",
+      "trigger": "concurrent settle attempts; dispute arbitrates",
+      "stateReached": "ED/B1",
+      "fullReached": "ED|B1|-|-|0",
+      "faultVerified": true,
+      "steps": 2,
+      "rollbackGas": 122670,
+      "ops": [
+        "R1:mirrorBtcRefund",
+        "R4:resolveDispute"
+      ],
+      "opGas": [
+        {
+          "op": "R1:mirrorBtcRefund",
+          "gas": 77770
+        },
+        {
+          "op": "R4:resolveDispute",
+          "gas": 44900
+        }
+      ],
+      "trace": [
+        {
+          "from": "ED/B1",
+          "op": "R1:mirrorBtcRefund",
+          "to": "ED/B3",
+          "fromFull": "ED|B1|-|-|0",
+          "toFull": "ED|B3|-|-|0"
+        },
+        {
+          "from": "ED/B3",
+          "op": "R4:resolveDispute",
+          "to": "E5/B3",
+          "fromFull": "ED|B3|-|-|0",
+          "toFull": "E5|B3|-|-|0"
+        }
+      ],
+      "primitives": [
+        "R1",
+        "R4"
+      ],
+      "terminal": "E5/B3",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-E2.7",
+      "side": "ETH",
+      "cause": "rg",
+      "state": "ER[E2]/B1",
+      "trigger": "Ethereum reorg hold opened at $E_2$",
+      "stateReached": "ER/B1",
+      "fullReached": "ER|B1|E2|-|1",
+      "faultVerified": true,
+      "steps": 2,
+      "rollbackGas": 127039,
+      "ops": [
+        "R1:mirrorBtcRefund",
+        "R3e:reorgEscape"
+      ],
+      "opGas": [
+        {
+          "op": "R1:mirrorBtcRefund",
+          "gas": 77770
+        },
+        {
+          "op": "R3e:reorgEscape",
+          "gas": 49269
+        }
+      ],
+      "trace": [
+        {
+          "from": "ER/B1",
+          "op": "R1:mirrorBtcRefund",
+          "to": "ER/B3",
+          "fromFull": "ER|B1|E2|-|1",
+          "toFull": "ER|B3|E2|-|1"
+        },
+        {
+          "from": "ER/B3",
+          "op": "R3e:reorgEscape",
+          "to": "E5/B3",
+          "fromFull": "ER|B3|E2|-|1",
+          "toFull": "E5|B3|-|-|1"
+        }
+      ],
+      "primitives": [
+        "R1",
+        "R3e"
+      ],
+      "terminal": "E5/B3",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-E2.8",
+      "side": "ETH",
+      "cause": "ab",
+      "state": "E2/B3",
+      "trigger": "responder took the CLTV refund; escrow still open",
+      "stateReached": "E2/B3",
+      "fullReached": "E2|B3|-|-|0",
+      "faultVerified": true,
+      "steps": 1,
+      "rollbackGas": 45417,
+      "ops": [
+        "R1:refund"
+      ],
+      "opGas": [
+        {
+          "op": "R1:refund",
+          "gas": 45417
+        }
+      ],
+      "trace": [
+        {
+          "from": "E2/B3",
+          "op": "R1:refund",
+          "to": "E5/B3",
+          "fromFull": "E2|B3|-|-|0",
+          "toFull": "E5|B3|-|-|0"
+        }
+      ],
+      "primitives": [
+        "R1"
+      ],
+      "terminal": "E5/B3",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-E3.1",
+      "side": "ETH",
+      "cause": "st",
+      "state": "E3/B2",
+      "trigger": "nobody calls the permissionless settlement",
+      "stateReached": "E3/B2",
+      "fullReached": "E3|B2|-|-|0",
+      "faultVerified": true,
+      "steps": 1,
+      "rollbackGas": 47000,
+      "ops": [
+        "R2:finalizeRedeem"
+      ],
+      "opGas": [
+        {
+          "op": "R2:finalizeRedeem",
+          "gas": 47000
+        }
+      ],
+      "trace": [
+        {
+          "from": "E3/B2",
+          "op": "R2:finalizeRedeem",
+          "to": "E4/B2",
+          "fromFull": "E3|B2|-|-|0",
+          "toFull": "E4|B2|-|-|0"
+        }
+      ],
+      "primitives": [
+        "R2"
+      ],
+      "terminal": "E4/B2",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-E3.3",
+      "side": "ETH",
+      "cause": "rg",
+      "state": "ER[E3]/B2",
+      "trigger": "Ethereum reorg hold opened at $E_3$",
+      "stateReached": "ER/B2",
+      "fullReached": "ER|B2|E3|-|1",
+      "faultVerified": true,
+      "steps": 1,
+      "rollbackGas": 49229,
+      "ops": [
+        "R3e:reorgEscape"
+      ],
+      "opGas": [
+        {
+          "op": "R3e:reorgEscape",
+          "gas": 49229
+        }
+      ],
+      "trace": [
+        {
+          "from": "ER/B2",
+          "op": "R3e:reorgEscape",
+          "to": "E4/B2",
+          "fromFull": "ER|B2|E3|-|1",
+          "toFull": "E4|B2|-|-|1"
+        }
+      ],
+      "primitives": [
+        "R3e"
+      ],
+      "terminal": "E4/B2",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-BR.1",
+      "side": "BTC",
+      "cause": "rg",
+      "state": "E2/BR[B1]",
+      "trigger": "block carrying the mirrored LOCK orphaned",
+      "stateReached": "E2/BR",
+      "fullReached": "E2|BR|-|B1|0",
+      "faultVerified": true,
+      "steps": 2,
+      "rollbackGas": 88248,
+      "ops": [
+        "R3b:resolveBtcReorg",
+        "R1:refund"
+      ],
+      "opGas": [
+        {
+          "op": "R3b:resolveBtcReorg",
+          "gas": 41018
+        },
+        {
+          "op": "R1:refund",
+          "gas": 47230
+        }
+      ],
+      "trace": [
+        {
+          "from": "E2/BR",
+          "op": "R3b:resolveBtcReorg",
+          "to": "E1/B0",
+          "fromFull": "E2|BR|-|B1|0",
+          "toFull": "E1|B0|-|-|0"
+        },
+        {
+          "from": "E1/B0",
+          "op": "R1:refund",
+          "to": "E5/B0",
+          "fromFull": "E1|B0|-|-|0",
+          "toFull": "E5|B0|-|-|0"
+        }
+      ],
+      "primitives": [
+        "R3b",
+        "R1"
+      ],
+      "terminal": "E5/B0",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-BR.2",
+      "side": "BTC",
+      "cause": "rg",
+      "state": "E3/BR[B2]",
+      "trigger": "block carrying the mirrored REDEEM orphaned",
+      "stateReached": "E3/BR",
+      "fullReached": "E3|BR|-|B2|0",
+      "faultVerified": true,
+      "steps": 3,
+      "rollbackGas": 168817,
+      "ops": [
+        "R3b:resolveBtcReorg",
+        "R2:re-mirrorRedeem",
+        "R2:finalizeRedeem"
+      ],
+      "opGas": [
+        {
+          "op": "R3b:resolveBtcReorg",
+          "gas": 40741
+        },
+        {
+          "op": "R2:re-mirrorRedeem",
+          "gas": 81088
+        },
+        {
+          "op": "R2:finalizeRedeem",
+          "gas": 46988
+        }
+      ],
+      "trace": [
+        {
+          "from": "E3/BR",
+          "op": "R3b:resolveBtcReorg",
+          "to": "E2/B1",
+          "fromFull": "E3|BR|-|B2|0",
+          "toFull": "E2|B1|-|-|0"
+        },
+        {
+          "from": "E2/B1",
+          "op": "R2:re-mirrorRedeem",
+          "to": "E3/B2",
+          "fromFull": "E2|B1|-|-|0",
+          "toFull": "E3|B2|-|-|0"
+        },
+        {
+          "from": "E3/B2",
+          "op": "R2:finalizeRedeem",
+          "to": "E4/B2",
+          "fromFull": "E3|B2|-|-|0",
+          "toFull": "E4|B2|-|-|0"
+        }
+      ],
+      "primitives": [
+        "R3b",
+        "R2"
+      ],
+      "terminal": "E4/B2",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-BR.3",
+      "side": "BTC",
+      "cause": "rg",
+      "state": "E2/BR[B3]",
+      "trigger": "block carrying the mirrored CLTV REFUND orphaned",
+      "stateReached": "E2/BR",
+      "fullReached": "E2|BR|-|B3|0",
+      "faultVerified": true,
+      "steps": 3,
+      "rollbackGas": 163918,
+      "ops": [
+        "R3b:resolveBtcReorg",
+        "R1:re-mirrorRefund",
+        "R1:refund"
+      ],
+      "opGas": [
+        {
+          "op": "R3b:resolveBtcReorg",
+          "gas": 40731
+        },
+        {
+          "op": "R1:re-mirrorRefund",
+          "gas": 77770
+        },
+        {
+          "op": "R1:refund",
+          "gas": 45417
+        }
+      ],
+      "trace": [
+        {
+          "from": "E2/BR",
+          "op": "R3b:resolveBtcReorg",
+          "to": "E2/B1",
+          "fromFull": "E2|BR|-|B3|0",
+          "toFull": "E2|B1|-|-|0"
+        },
+        {
+          "from": "E2/B1",
+          "op": "R1:re-mirrorRefund",
+          "to": "E2/B3",
+          "fromFull": "E2|B1|-|-|0",
+          "toFull": "E2|B3|-|-|0"
+        },
+        {
+          "from": "E2/B3",
+          "op": "R1:refund",
+          "to": "E5/B3",
+          "fromFull": "E2|B3|-|-|0",
+          "toFull": "E5|B3|-|-|0"
+        }
+      ],
+      "primitives": [
+        "R3b",
+        "R1"
+      ],
+      "terminal": "E5/B3",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-BR.4",
+      "side": "BTC",
+      "cause": "rg",
+      "state": "ED/BR[B1]",
+      "trigger": "Bitcoin reorg while a dispute is open",
+      "stateReached": "ED/BR",
+      "fullReached": "ED|BR|-|B1|0",
+      "faultVerified": true,
+      "steps": 2,
+      "rollbackGas": 88485,
+      "ops": [
+        "R3b:resolveBtcReorg",
+        "R1:refund"
+      ],
+      "opGas": [
+        {
+          "op": "R3b:resolveBtcReorg",
+          "gas": 41255
+        },
+        {
+          "op": "R1:refund",
+          "gas": 47230
+        }
+      ],
+      "trace": [
+        {
+          "from": "ED/BR",
+          "op": "R3b:resolveBtcReorg",
+          "to": "E1/B0",
+          "fromFull": "ED|BR|-|B1|0",
+          "toFull": "E1|B0|-|-|0"
+        },
+        {
+          "from": "E1/B0",
+          "op": "R1:refund",
+          "to": "E5/B0",
+          "fromFull": "E1|B0|-|-|0",
+          "toFull": "E5|B0|-|-|0"
+        }
+      ],
+      "primitives": [
+        "R3b",
+        "R1"
+      ],
+      "terminal": "E5/B0",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-BR.5",
+      "side": "BTC",
+      "cause": "rg",
+      "state": "ER[E2]/BR[B1]",
+      "trigger": "Bitcoin and Ethereum holds in force together",
+      "stateReached": "ER/BR",
+      "fullReached": "ER|BR|E2|B1|1",
+      "faultVerified": true,
+      "steps": 2,
+      "rollbackGas": 90664,
+      "ops": [
+        "R3b:resolveBtcReorg",
+        "R3e:reorgEscape"
+      ],
+      "opGas": [
+        {
+          "op": "R3b:resolveBtcReorg",
+          "gas": 41216
+        },
+        {
+          "op": "R3e:reorgEscape",
+          "gas": 49448
+        }
+      ],
+      "trace": [
+        {
+          "from": "ER/BR",
+          "op": "R3b:resolveBtcReorg",
+          "to": "ER/B0",
+          "fromFull": "ER|BR|E2|B1|1",
+          "toFull": "ER|B0|E1|-|1"
+        },
+        {
+          "from": "ER/B0",
+          "op": "R3e:reorgEscape",
+          "to": "E5/B0",
+          "fromFull": "ER|B0|E1|-|1",
+          "toFull": "E5|B0|-|-|1"
+        }
+      ],
+      "primitives": [
+        "R3b",
+        "R3e"
+      ],
+      "terminal": "E5/B0",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-BR.6",
+      "side": "BTC",
+      "cause": "rg",
+      "state": "ER[E3]/BR[B2]",
+      "trigger": "redeem orphaned under an Ethereum hold",
+      "stateReached": "ER/BR",
+      "fullReached": "ER|BR|E3|B2|1",
+      "faultVerified": true,
+      "steps": 3,
+      "rollbackGas": 169320,
+      "ops": [
+        "R3b:resolveBtcReorg",
+        "R2:re-mirrorRedeem",
+        "R2:finalizeRedeem"
+      ],
+      "opGas": [
+        {
+          "op": "R3b:resolveBtcReorg",
+          "gas": 40980
+        },
+        {
+          "op": "R2:re-mirrorRedeem",
+          "gas": 81340
+        },
+        {
+          "op": "R2:finalizeRedeem",
+          "gas": 47000
+        }
+      ],
+      "trace": [
+        {
+          "from": "ER/BR",
+          "op": "R3b:resolveBtcReorg",
+          "to": "ER/B1",
+          "fromFull": "ER|BR|E3|B2|1",
+          "toFull": "ER|B1|E2|-|1"
+        },
+        {
+          "from": "ER/B1",
+          "op": "R2:re-mirrorRedeem",
+          "to": "E3/B2",
+          "fromFull": "ER|B1|E2|-|1",
+          "toFull": "E3|B2|-|-|1"
+        },
+        {
+          "from": "E3/B2",
+          "op": "R2:finalizeRedeem",
+          "to": "E4/B2",
+          "fromFull": "E3|B2|-|-|1",
+          "toFull": "E4|B2|-|-|1"
+        }
+      ],
+      "primitives": [
+        "R3b",
+        "R2"
+      ],
+      "terminal": "E4/B2",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-BR.7",
+      "side": "BTC",
+      "cause": "vf",
+      "state": "E2/B1",
+      "trigger": "flagBtcReorg refused while the block is still canonical",
+      "stateReached": "E2/B1",
+      "fullReached": "E2|B1|-|-|0",
+      "faultVerified": true,
+      "steps": 2,
+      "rollbackGas": 123175,
+      "ops": [
+        "R1:mirrorBtcRefund",
+        "R1:refund"
+      ],
+      "opGas": [
+        {
+          "op": "R1:mirrorBtcRefund",
+          "gas": 77758
+        },
+        {
+          "op": "R1:refund",
+          "gas": 45417
+        }
+      ],
+      "trace": [
+        {
+          "from": "E2/B1",
+          "op": "R1:mirrorBtcRefund",
+          "to": "E2/B3",
+          "fromFull": "E2|B1|-|-|0",
+          "toFull": "E2|B3|-|-|0"
+        },
+        {
+          "from": "E2/B3",
+          "op": "R1:refund",
+          "to": "E5/B3",
+          "fromFull": "E2|B3|-|-|0",
+          "toFull": "E5|B3|-|-|0"
+        }
+      ],
+      "primitives": [
+        "R1"
+      ],
+      "terminal": "E5/B3",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-B1.1",
+      "side": "BTC",
+      "cause": "ab",
+      "state": "E2/B1",
+      "trigger": "redeem leaf never spent; CLTV refund taken at $T_B$",
+      "stateReached": "E2/B1",
+      "fullReached": "E2|B1|-|-|0",
+      "faultVerified": true,
+      "steps": 2,
+      "rollbackGas": 123163,
+      "ops": [
+        "R1:re-mirrorRefund",
+        "R1:refund"
+      ],
+      "opGas": [
+        {
+          "op": "R1:re-mirrorRefund",
+          "gas": 77758
+        },
+        {
+          "op": "R1:refund",
+          "gas": 45405
+        }
+      ],
+      "trace": [
+        {
+          "from": "E2/B1",
+          "op": "R1:re-mirrorRefund",
+          "to": "E2/B3",
+          "fromFull": "E2|B1|-|-|0",
+          "toFull": "E2|B3|-|-|0"
+        },
+        {
+          "from": "E2/B3",
+          "op": "R1:refund",
+          "to": "E5/B3",
+          "fromFull": "E2|B3|-|-|0",
+          "toFull": "E5|B3|-|-|0"
+        }
+      ],
+      "primitives": [
+        "R1"
+      ],
+      "terminal": "E5/B3",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-B1.2",
+      "side": "BTC",
+      "cause": "vf",
+      "state": "E2/B1",
+      "trigger": "claim carries an invalid preimage; Bitcoin script rejects",
+      "stateReached": "E2/B1",
+      "fullReached": "E2|B1|-|-|0",
+      "faultVerified": true,
+      "steps": 2,
+      "rollbackGas": 123187,
+      "ops": [
+        "R1:mirrorBtcRefund",
+        "R1:refund"
+      ],
+      "opGas": [
+        {
+          "op": "R1:mirrorBtcRefund",
+          "gas": 77770
+        },
+        {
+          "op": "R1:refund",
+          "gas": 45417
+        }
+      ],
+      "trace": [
+        {
+          "from": "E2/B1",
+          "op": "R1:mirrorBtcRefund",
+          "to": "E2/B3",
+          "fromFull": "E2|B1|-|-|0",
+          "toFull": "E2|B3|-|-|0"
+        },
+        {
+          "from": "E2/B3",
+          "op": "R1:refund",
+          "to": "E5/B3",
+          "fromFull": "E2|B3|-|-|0",
+          "toFull": "E5|B3|-|-|0"
+        }
+      ],
+      "primitives": [
+        "R1"
+      ],
+      "terminal": "E5/B3",
+      "resolved": true,
+      "fundConserved": true
+    }
+  ]
+}

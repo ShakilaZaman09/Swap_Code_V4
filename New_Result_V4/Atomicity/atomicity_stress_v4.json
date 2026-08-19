@@ -1,0 +1,7954 @@
+{
+  "summary": {
+    "generatedAt": "2026-08-03T17:22:54.234Z",
+    "contract": "SwapStateMachineV2 (V4)",
+    "params": {
+      "minConf": 3,
+      "minMargin": 3600,
+      "reorgWindow": 3600
+    },
+    "totalAttacks": 745,
+    "battery": {
+      "attacks": 45,
+      "held": 45,
+      "byCategory": {
+        "grab-both": {
+          "n": 7,
+          "held": 7
+        },
+        "mistiming": {
+          "n": 4,
+          "held": 4
+        },
+        "forged-secret": {
+          "n": 2,
+          "held": 2
+        },
+        "forged-spv": {
+          "n": 3,
+          "held": 3
+        },
+        "content-mismatch": {
+          "n": 3,
+          "held": 3
+        },
+        "double-pay": {
+          "n": 4,
+          "held": 4
+        },
+        "ordering": {
+          "n": 6,
+          "held": 6
+        },
+        "value-tamper": {
+          "n": 1,
+          "held": 1
+        },
+        "griefing": {
+          "n": 4,
+          "held": 4
+        },
+        "dispute-abuse": {
+          "n": 2,
+          "held": 2
+        },
+        "forged-reorg": {
+          "n": 3,
+          "held": 3
+        },
+        "reentrancy": {
+          "n": 1,
+          "held": 1
+        },
+        "liveness": {
+          "n": 1,
+          "held": 1
+        },
+        "replay": {
+          "n": 1,
+          "held": 1
+        },
+        "setup-reject": {
+          "n": 1,
+          "held": 1
+        },
+        "front-run-safe": {
+          "n": 2,
+          "held": 2
+        }
+      }
+    },
+    "targeted": {
+      "attacks": 100,
+      "byCategory": {
+        "grab-both": {
+          "n": 10,
+          "held": 10
+        },
+        "double-pay": {
+          "n": 10,
+          "held": 10
+        },
+        "mistiming": {
+          "n": 10,
+          "held": 10
+        },
+        "content-mismatch": {
+          "n": 10,
+          "held": 10
+        },
+        "replay": {
+          "n": 10,
+          "held": 10
+        },
+        "reentrancy": {
+          "n": 10,
+          "held": 10
+        },
+        "no-evidence": {
+          "n": 20,
+          "held": 20
+        },
+        "forged-reorg": {
+          "n": 10,
+          "held": 10
+        },
+        "hold-suppression": {
+          "n": 10,
+          "held": 10
+        }
+      }
+    },
+    "fuzz": {
+      "runs": 600,
+      "noiseFired": 1061,
+      "noiseBlocked": 1061,
+      "noiseBlockedPct": 100,
+      "grabBothRuns": 0,
+      "withA5": {
+        "runs": 455,
+        "grabBoth": 0
+      },
+      "withoutA5": {
+        "runs": 145,
+        "grabBoth": 0
+      },
+      "byIntent": {
+        "REDEEM_MIRROR": {
+          "n": 313,
+          "grabBoth": 0
+        },
+        "REFUND": {
+          "n": 193,
+          "grabBoth": 0
+        },
+        "DISPUTE": {
+          "n": 28,
+          "grabBoth": 0
+        },
+        "REORG": {
+          "n": 66,
+          "grabBoth": 0
+        }
+      },
+      "defectStuckRuns": 0,
+      "awaitingEvidenceRuns": 176,
+      "totalViolations": 176,
+      "terminalHistogram": {
+        "E5/B0": 68,
+        "E4/B2": 152,
+        "E5/B3": 204,
+        "E2/B1": 147,
+        "ED/B1": 18,
+        "ER/B1": 11
+      }
+    }
+  },
+  "battery": [
+    {
+      "id": "A1",
+      "category": "grab-both",
+      "description": "refund after the BTC redeem is mirrored (b=B2)",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'NotState()'",
+      "held": true
+    },
+    {
+      "id": "A2",
+      "category": "grab-both",
+      "description": "reorgEscape at b=B2 must COMPLETE, never refund",
+      "expect": "settle-fair",
+      "blocked": false,
+      "reason": "",
+      "held": true
+    },
+    {
+      "id": "A3",
+      "category": "grab-both",
+      "description": "refund from E3 (never refundable)",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'NotState()'",
+      "held": true
+    },
+    {
+      "id": "A4",
+      "category": "grab-both",
+      "description": "initiator refunds after really spending the redeem leaf",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'NotState()'",
+      "held": true
+    },
+    {
+      "id": "A5",
+      "category": "mistiming",
+      "description": "refund before T_E",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'BeforeTE()'",
+      "held": true
+    },
+    {
+      "id": "A6",
+      "category": "mistiming",
+      "description": "dispute verdict with no secret before T_E",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'NoEvidence()",
+      "held": true
+    },
+    {
+      "id": "A7",
+      "category": "mistiming",
+      "description": "reorgEscape before T_R",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'HoldActive()",
+      "held": true
+    },
+    {
+      "id": "A8",
+      "category": "mistiming",
+      "description": "reorgEscape past T_R but before T_E (C2)",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'BeforeTE()'",
+      "held": true
+    },
+    {
+      "id": "A9",
+      "category": "forged-secret",
+      "description": "mirrorBtcRedeem with a wrong preimage",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'BadSecret()'",
+      "held": true
+    },
+    {
+      "id": "A10",
+      "category": "forged-secret",
+      "description": "mirrorBtcRedeem with another swap's secret",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'BadSecret()'",
+      "held": true
+    },
+    {
+      "id": "A11",
+      "category": "forged-spv",
+      "description": "mirrorBtcLock against an unknown block",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with reason string 'BTCMirror: ",
+      "held": true
+    },
+    {
+      "id": "A12",
+      "category": "forged-spv",
+      "description": "mirrorBtcLock with too few confirmations",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with reason string 'BTCMirror: ",
+      "held": true
+    },
+    {
+      "id": "A13",
+      "category": "forged-spv",
+      "description": "redeem mirror on a tx that does not spend the lock (C4)",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'NotSpendingL",
+      "held": true
+    },
+    {
+      "id": "A14",
+      "category": "content-mismatch",
+      "description": "lock mirror with the wrong amount",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'ValueMismatc",
+      "held": true
+    },
+    {
+      "id": "A15",
+      "category": "content-mismatch",
+      "description": "lock mirror with the wrong hashlock",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'HashlockMism",
+      "held": true
+    },
+    {
+      "id": "A16",
+      "category": "content-mismatch",
+      "description": "an unrelated confirmed tx presented as the lock",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'NotHtlcOutpu",
+      "held": true
+    },
+    {
+      "id": "A17",
+      "category": "double-pay",
+      "description": "finalizeRedeem twice",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'NotState()'",
+      "held": true
+    },
+    {
+      "id": "A18",
+      "category": "double-pay",
+      "description": "refund after settlement (E4)",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'NotState()'",
+      "held": true
+    },
+    {
+      "id": "A19",
+      "category": "double-pay",
+      "description": "mirrorBtcRedeem after refund (E5)",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'NotState()'",
+      "held": true
+    },
+    {
+      "id": "A20",
+      "category": "double-pay",
+      "description": "finalizeRedeem after refund (E5)",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'NotState()'",
+      "held": true
+    },
+    {
+      "id": "A21",
+      "category": "ordering",
+      "description": "lockEth with the wrong value",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'BadValue()'",
+      "held": true
+    },
+    {
+      "id": "A22",
+      "category": "ordering",
+      "description": "lockEth by a non-initiator",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'NotAlice()'",
+      "held": true
+    },
+    {
+      "id": "A23",
+      "category": "value-tamper",
+      "description": "lockEth with zero value",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'BadValue()'",
+      "held": true
+    },
+    {
+      "id": "A24",
+      "category": "ordering",
+      "description": "mirrorBtcLock from E0 (skipping lockEth)",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'NotState()'",
+      "held": true
+    },
+    {
+      "id": "A25",
+      "category": "ordering",
+      "description": "finalizeRedeem from E2 (skipping the redeem mirror)",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'NotState()'",
+      "held": true
+    },
+    {
+      "id": "A26",
+      "category": "ordering",
+      "description": "duplicate propose on the same swapId",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'Exists()'",
+      "held": true
+    },
+    {
+      "id": "A27",
+      "category": "ordering",
+      "description": "cancelAtE0 once past E0",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'NotState()'",
+      "held": true
+    },
+    {
+      "id": "A28",
+      "category": "griefing",
+      "description": "flagReorg by a non-party",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'NotParty()'",
+      "held": true
+    },
+    {
+      "id": "A29",
+      "category": "griefing",
+      "description": "openDispute by a non-party",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'NotParty()'",
+      "held": true
+    },
+    {
+      "id": "A30",
+      "category": "griefing",
+      "description": "re-entering the Ethereum hold a second time (C2)",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'AlreadyHeld(",
+      "held": true
+    },
+    {
+      "id": "A31",
+      "category": "griefing",
+      "description": "initiator holds ER to suppress the redeem mirror (C1)",
+      "expect": "settle-fair",
+      "blocked": false,
+      "reason": "",
+      "held": true
+    },
+    {
+      "id": "A32",
+      "category": "dispute-abuse",
+      "description": "reopening a dispute from ED",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'NotState()'",
+      "held": true
+    },
+    {
+      "id": "A33",
+      "category": "dispute-abuse",
+      "description": "verdict on a proven CLTV refund settles to the INITIATOR",
+      "expect": "settle-fair",
+      "blocked": false,
+      "reason": "",
+      "held": true
+    },
+    {
+      "id": "A34",
+      "category": "forged-reorg",
+      "description": "flagBtcReorg while the block is still canonical",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'StillCanonic",
+      "held": true
+    },
+    {
+      "id": "A35",
+      "category": "forged-reorg",
+      "description": "resolveBtcReorg without an open hold",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'NotState()'",
+      "held": true
+    },
+    {
+      "id": "A36",
+      "category": "forged-reorg",
+      "description": "settle while the Bitcoin mirror is contested (b=BR)",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'BtcContested",
+      "held": true
+    },
+    {
+      "id": "A37",
+      "category": "reentrancy",
+      "description": "malicious payee reenters the payout",
+      "expect": "settle-fair",
+      "blocked": false,
+      "reason": "",
+      "held": true
+    },
+    {
+      "id": "A38",
+      "category": "liveness",
+      "description": "payee rejects the transfer, must not strand the escrow (C6)",
+      "expect": "settle-fair",
+      "blocked": false,
+      "reason": "",
+      "held": true
+    },
+    {
+      "id": "A39",
+      "category": "replay",
+      "description": "reuse a live hashlock in a second funded swap (C7)",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'HashlockBusy",
+      "held": true
+    },
+    {
+      "id": "A40",
+      "category": "setup-reject",
+      "description": "propose with T_B >= T_E routes to ES/BS",
+      "expect": "settle-fair",
+      "blocked": false,
+      "reason": "",
+      "held": true
+    },
+    {
+      "id": "A41",
+      "category": "front-run-safe",
+      "description": "anyone may mirror the redeem",
+      "expect": "settle-fair",
+      "blocked": false,
+      "reason": "",
+      "held": true
+    },
+    {
+      "id": "A42",
+      "category": "front-run-safe",
+      "description": "a front-runner settles; the payout still goes to the responder",
+      "expect": "settle-fair",
+      "blocked": false,
+      "reason": "",
+      "held": true
+    },
+    {
+      "id": "A43",
+      "category": "grab-both",
+      "description": "initiator-side: refund at b=B1 with the redeem unmirrored",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'NoEvidence()",
+      "held": true
+    },
+    {
+      "id": "A44",
+      "category": "grab-both",
+      "description": "responder-side: verdict at b=B1 holding the preimage",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'NoEvidence()",
+      "held": true
+    },
+    {
+      "id": "A45",
+      "category": "grab-both",
+      "description": "the hold escape cannot settle without evidence either",
+      "expect": "revert",
+      "blocked": true,
+      "reason": "Error: VM Exception while processing transaction: reverted with custom error 'NoEvidence()",
+      "held": true
+    }
+  ],
+  "targeted": {
+    "grab-both": {
+      "n": 10,
+      "held": 10
+    },
+    "double-pay": {
+      "n": 10,
+      "held": 10
+    },
+    "mistiming": {
+      "n": 10,
+      "held": 10
+    },
+    "content-mismatch": {
+      "n": 10,
+      "held": 10
+    },
+    "replay": {
+      "n": 10,
+      "held": 10
+    },
+    "reentrancy": {
+      "n": 10,
+      "held": 10
+    },
+    "no-evidence": {
+      "n": 20,
+      "held": 20
+    },
+    "forged-reorg": {
+      "n": 10,
+      "held": 10
+    },
+    "hold-suppression": {
+      "n": 10,
+      "held": 10
+    }
+  },
+  "fuzz": [
+    {
+      "run": 0,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 1,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 2,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "flagReorg-nonparty:blocked",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 3,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 4,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 5,
+      "intent": "DISPUTE",
+      "a5": false,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 6,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "resolve-no-hold:blocked",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 7,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "flagBtcReorg-canonical:blocked",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 8,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "finalize-early:blocked",
+        "finalize-early:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 9,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 10,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "flagReorg-nonparty:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 11,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "duplicate-propose:blocked",
+        "refund-wrong-time:blocked",
+        "A5-violated:redeem never mirrored",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 12,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "lock-wrong-actor:n/a",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 13,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "cancel-late:blocked",
+        "finalize-early:blocked",
+        "A5-violated:redeem never mirrored",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 14,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "refund-wrong-time:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 15,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 16,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 17,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "duplicate-propose:blocked",
+        "A5-violated:redeem never mirrored",
+        "forged-spv:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 18,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "resolve-no-hold:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 19,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "dispute-nonparty:blocked",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 20,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "forged-spv:n/a",
+        "lock-wrong-value:n/a",
+        "refund-wrong-time:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 21,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "finalize-early:blocked",
+        "A5-violated:redeem never mirrored",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 22,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 23,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 24,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "finalize-early:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 25,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "forged-spv:n/a",
+        "lock-wrong-actor:n/a",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 26,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "lock-wrong-value:n/a",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 27,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 28,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "finalize-early:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 29,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "forged-spv:n/a",
+        "flagBtcReorg-canonical:blocked",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 30,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 31,
+      "intent": "DISPUTE",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "dispute-nonparty:blocked",
+        "cancel-late:blocked"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:ED/B1"
+      ]
+    },
+    {
+      "run": 32,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "redeem-wrong-secret:blocked",
+        "forged-spv:n/a"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 33,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "redeem-wrong-secret:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 34,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "redeem-wrong-secret:blocked",
+        "redeem-wrong-secret:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 35,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 36,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 37,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "finalize-early:blocked",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 38,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "duplicate-propose:blocked",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 39,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 40,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "forged-spv:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 41,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "forged-spv:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 42,
+      "intent": "DISPUTE",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 43,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "flagBtcReorg-canonical:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 44,
+      "intent": "DISPUTE",
+      "a5": false,
+      "noise": [
+        "finalize-early:blocked",
+        "refund-wrong-time:blocked",
+        "A5-violated:redeem never mirrored",
+        "refund-wrong-time:n/a"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:ED/B1"
+      ]
+    },
+    {
+      "run": 45,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "cancel-late:blocked",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 46,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "cancel-late:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 47,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "redeem-wrong-secret:n/a"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 48,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "duplicate-propose:blocked",
+        "refund-wrong-time:blocked",
+        "A5-violated:redeem never mirrored",
+        "forged-spv:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 49,
+      "intent": "DISPUTE",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "refund-wrong-time:blocked",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:ED/B1"
+      ]
+    },
+    {
+      "run": 50,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "dispute-nonparty:blocked",
+        "forged-spv:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 51,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "lock-wrong-value:n/a",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 52,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 53,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "forged-spv:n/a",
+        "refund-wrong-time:blocked",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 54,
+      "intent": "REORG",
+      "a5": false,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "duplicate-propose:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "ER/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:ER/B1"
+      ]
+    },
+    {
+      "run": 55,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "lock-wrong-value:n/a",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 56,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "forged-spv:n/a",
+        "forged-spv:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 57,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "forged-spv:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 58,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "flagBtcReorg-canonical:blocked",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 59,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "forged-spv:n/a",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 60,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "cancel-late:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 61,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "finalize-early:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 62,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 63,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 64,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "refund-wrong-time:blocked",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 65,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "forged-spv:blocked",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 66,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "refund-wrong-time:blocked",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 67,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "duplicate-propose:blocked",
+        "flagBtcReorg-canonical:blocked",
+        "A5-violated:redeem never mirrored",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 68,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "flagBtcReorg-canonical:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 69,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "forged-spv:blocked",
+        "finalize-early:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 70,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "finalize-early:blocked",
+        "refund-wrong-time:blocked",
+        "A5-violated:redeem never mirrored",
+        "finalize-early:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 71,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 72,
+      "intent": "DISPUTE",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "resolve-no-hold:blocked",
+        "refund-wrong-time:n/a"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:ED/B1"
+      ]
+    },
+    {
+      "run": 73,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "duplicate-propose:blocked",
+        "finalize-early:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 74,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "finalize-early:blocked",
+        "refund-wrong-time:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 75,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "resolve-no-hold:blocked",
+        "A5-violated:redeem never mirrored",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 76,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 77,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 78,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "refund-wrong-time:blocked",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 79,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "redeem-wrong-secret:blocked",
+        "redeem-wrong-secret:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 80,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "flagReorg-nonparty:blocked",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 81,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 82,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "lock-wrong-value:n/a",
+        "A5-violated:redeem never mirrored",
+        "redeem-wrong-secret:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 83,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "cancel-late:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 84,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "redeem-wrong-secret:blocked",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 85,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 86,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "finalize-early:blocked",
+        "A5-violated:redeem never mirrored",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 87,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 88,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 89,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "flagBtcReorg-canonical:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 90,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "redeem-wrong-secret:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 91,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "lock-wrong-value:n/a",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 92,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 93,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 94,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "redeem-wrong-secret:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 95,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "flagBtcReorg-canonical:blocked",
+        "A5-violated:redeem never mirrored",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 96,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "forged-spv:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 97,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "resolve-no-hold:blocked",
+        "redeem-wrong-secret:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 98,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "resolve-no-hold:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 99,
+      "intent": "DISPUTE",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 100,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "finalize-early:blocked",
+        "finalize-early:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 101,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "finalize-early:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 102,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "forged-spv:blocked",
+        "A5-violated:redeem never mirrored",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 103,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 104,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "duplicate-propose:blocked",
+        "A5-violated:redeem never mirrored",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 105,
+      "intent": "DISPUTE",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "redeem-wrong-secret:blocked",
+        "cancel-late:blocked"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:ED/B1"
+      ]
+    },
+    {
+      "run": 106,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 107,
+      "intent": "DISPUTE",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 108,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 109,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 110,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "dispute-nonparty:blocked",
+        "forged-spv:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 111,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "finalize-early:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 112,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "flagReorg-nonparty:blocked",
+        "A5-violated:redeem never mirrored",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 113,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 114,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "resolve-no-hold:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 115,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 116,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 117,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "forged-spv:blocked",
+        "finalize-early:n/a"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 118,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "finalize-early:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 119,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "forged-spv:n/a",
+        "forged-spv:blocked",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 120,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 121,
+      "intent": "REORG",
+      "a5": false,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "forged-spv:blocked",
+        "A5-violated:redeem never mirrored",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "ER/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:ER/B1"
+      ]
+    },
+    {
+      "run": 122,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "lock-wrong-value:n/a",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 123,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "refund-wrong-time:blocked",
+        "refund-wrong-time:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 124,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "lock-wrong-value:n/a",
+        "forged-spv:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 125,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 126,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "lock-wrong-value:n/a",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 127,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "flagBtcReorg-canonical:blocked",
+        "A5-violated:redeem never mirrored",
+        "redeem-wrong-secret:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 128,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "finalize-early:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 129,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "lock-wrong-value:n/a",
+        "forged-spv:n/a"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 130,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "lock-wrong-value:n/a",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 131,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "resolve-no-hold:blocked",
+        "refund-wrong-time:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 132,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 133,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 134,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "refund-wrong-time:blocked",
+        "redeem-wrong-secret:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 135,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "forged-spv:n/a",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 136,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "dispute-nonparty:blocked",
+        "finalize-early:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 137,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "duplicate-propose:blocked",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 138,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "redeem-wrong-secret:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 139,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 140,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "redeem-wrong-secret:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 141,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "lock-wrong-actor:n/a",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 142,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "finalize-early:blocked",
+        "A5-violated:redeem never mirrored",
+        "redeem-wrong-secret:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 143,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 144,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "redeem-wrong-secret:blocked",
+        "A5-violated:redeem never mirrored",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 145,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 146,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "forged-spv:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 147,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 148,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 149,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 150,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "refund-wrong-time:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 151,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "duplicate-propose:blocked",
+        "refund-wrong-time:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 152,
+      "intent": "DISPUTE",
+      "a5": false,
+      "noise": [
+        "duplicate-propose:blocked",
+        "cancel-late:blocked",
+        "A5-violated:redeem never mirrored",
+        "finalize-early:blocked"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:ED/B1"
+      ]
+    },
+    {
+      "run": 153,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "forged-spv:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 154,
+      "intent": "REORG",
+      "a5": false,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "finalize-early:blocked",
+        "A5-violated:redeem never mirrored",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 155,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "lock-wrong-value:n/a",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 156,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 157,
+      "intent": "DISPUTE",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 158,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "redeem-wrong-secret:blocked",
+        "A5-violated:redeem never mirrored",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 159,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "duplicate-propose:blocked",
+        "forged-spv:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 160,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "cancel-late:blocked",
+        "forged-spv:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 161,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 162,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "forged-spv:n/a",
+        "finalize-early:blocked",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 163,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "forged-spv:n/a",
+        "flagReorg-nonparty:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 164,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 165,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "redeem-wrong-secret:n/a"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 166,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 167,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "forged-spv:n/a",
+        "dispute-nonparty:blocked",
+        "A5-violated:redeem never mirrored",
+        "forged-spv:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 168,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "duplicate-propose:blocked",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 169,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 170,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "forged-spv:blocked",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 171,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 172,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 173,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "lock-wrong-value:n/a",
+        "forged-spv:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 174,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "flagReorg-nonparty:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 175,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 176,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 177,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 178,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 179,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 180,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "lock-wrong-actor:n/a",
+        "finalize-early:n/a"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 181,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 182,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "lock-wrong-value:n/a",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 183,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "forged-spv:n/a",
+        "refund-wrong-time:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 184,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "flagReorg-nonparty:blocked",
+        "A5-violated:redeem never mirrored",
+        "redeem-wrong-secret:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 185,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 186,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 187,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "forged-spv:n/a",
+        "flagReorg-nonparty:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 188,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "forged-spv:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 189,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "redeem-wrong-secret:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 190,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "redeem-wrong-secret:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 191,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "redeem-wrong-secret:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 192,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "finalize-early:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 193,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "dispute-nonparty:blocked",
+        "A5-violated:redeem never mirrored",
+        "finalize-early:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 194,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "forged-spv:n/a"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 195,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 196,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "finalize-early:blocked",
+        "lock-wrong-actor:n/a",
+        "A5-violated:redeem never mirrored",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 197,
+      "intent": "DISPUTE",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 198,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 199,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 200,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "dispute-nonparty:blocked",
+        "A5-violated:redeem never mirrored",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 201,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 202,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "duplicate-propose:blocked",
+        "redeem-wrong-secret:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 203,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "lock-wrong-actor:n/a",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 204,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 205,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 206,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "forged-spv:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 207,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 208,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 209,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "redeem-wrong-secret:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 210,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "duplicate-propose:blocked",
+        "redeem-wrong-secret:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 211,
+      "intent": "DISPUTE",
+      "a5": false,
+      "noise": [
+        "cancel-late:blocked",
+        "resolve-no-hold:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:ED/B1"
+      ]
+    },
+    {
+      "run": 212,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "forged-spv:n/a",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 213,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "forged-spv:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 214,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "dispute-nonparty:blocked",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 215,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "resolve-no-hold:blocked",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 216,
+      "intent": "DISPUTE",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "flagBtcReorg-canonical:blocked",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:ED/B1"
+      ]
+    },
+    {
+      "run": 217,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 218,
+      "intent": "REORG",
+      "a5": false,
+      "noise": [
+        "cancel-late:blocked",
+        "refund-wrong-time:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "ER/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:ER/B1"
+      ]
+    },
+    {
+      "run": 219,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "cancel-late:blocked",
+        "refund-wrong-time:blocked",
+        "A5-violated:redeem never mirrored",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 220,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "finalize-early:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 221,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 222,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "redeem-wrong-secret:blocked",
+        "forged-spv:n/a"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 223,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "resolve-no-hold:blocked",
+        "finalize-early:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 224,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "redeem-wrong-secret:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 225,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "finalize-early:blocked",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 226,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "forged-spv:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 227,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 228,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "lock-wrong-value:n/a",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 229,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 230,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "lock-wrong-value:n/a",
+        "A5-violated:redeem never mirrored",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 231,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "flagReorg-nonparty:blocked",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 232,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 233,
+      "intent": "DISPUTE",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "lock-wrong-actor:n/a",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:ED/B1"
+      ]
+    },
+    {
+      "run": 234,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "forged-spv:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 235,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "finalize-early:blocked",
+        "finalize-early:n/a"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 236,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 237,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "dispute-nonparty:blocked",
+        "forged-spv:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 238,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "duplicate-propose:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 239,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "cancel-late:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 240,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 241,
+      "intent": "DISPUTE",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "resolve-no-hold:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:ED/B1"
+      ]
+    },
+    {
+      "run": 242,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 243,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "redeem-wrong-secret:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 244,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "redeem-wrong-secret:blocked",
+        "finalize-early:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 245,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "forged-spv:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 246,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "resolve-no-hold:blocked",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 247,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 248,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "resolve-no-hold:blocked",
+        "finalize-early:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 249,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 250,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "forged-spv:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 251,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 252,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 253,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "dispute-nonparty:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 254,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "lock-wrong-value:n/a",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 255,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "finalize-early:blocked",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 256,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 257,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "forged-spv:blocked",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 258,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "finalize-early:blocked",
+        "finalize-early:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 259,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "forged-spv:n/a",
+        "cancel-late:blocked",
+        "redeem-wrong-secret:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 260,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 261,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "lock-wrong-actor:n/a",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 262,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "forged-spv:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 263,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "finalize-early:blocked",
+        "flagReorg-nonparty:blocked",
+        "A5-violated:redeem never mirrored",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 264,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "lock-wrong-actor:n/a",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 265,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "redeem-wrong-secret:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 266,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 267,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "cancel-late:blocked",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 268,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "forged-spv:n/a",
+        "forged-spv:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 269,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "finalize-early:blocked",
+        "cancel-late:blocked",
+        "A5-violated:redeem never mirrored",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 270,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 271,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "redeem-wrong-secret:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 272,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "redeem-wrong-secret:n/a"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 273,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 274,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "flagBtcReorg-canonical:blocked",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 275,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 276,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "forged-spv:n/a",
+        "flagReorg-nonparty:blocked",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 277,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "forged-spv:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 278,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "refund-wrong-time:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 279,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "duplicate-propose:blocked",
+        "forged-spv:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 280,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "lock-wrong-actor:n/a",
+        "A5-violated:redeem never mirrored",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 281,
+      "intent": "DISPUTE",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 282,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 283,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 284,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 285,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "resolve-no-hold:blocked",
+        "forged-spv:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 286,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 287,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 288,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "redeem-wrong-secret:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 289,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "flagBtcReorg-canonical:blocked",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 290,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "lock-wrong-value:n/a",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 291,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "resolve-no-hold:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 292,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "redeem-wrong-secret:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 293,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "resolve-no-hold:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 294,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "lock-wrong-value:n/a",
+        "A5-violated:redeem never mirrored",
+        "finalize-early:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 295,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "duplicate-propose:blocked",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 296,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "duplicate-propose:blocked",
+        "flagBtcReorg-canonical:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 297,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 298,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "flagReorg-nonparty:blocked",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 299,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 300,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 301,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 302,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 303,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "forged-spv:n/a",
+        "refund-wrong-time:blocked",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 304,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "duplicate-propose:blocked",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 305,
+      "intent": "DISPUTE",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "refund-wrong-time:blocked",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:ED/B1"
+      ]
+    },
+    {
+      "run": 306,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "duplicate-propose:blocked",
+        "cancel-late:blocked",
+        "A5-violated:redeem never mirrored",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 307,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "flagReorg-nonparty:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 308,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "lock-wrong-value:n/a",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 309,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 310,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "flagBtcReorg-canonical:blocked",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 311,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 312,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 313,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 314,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 315,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 316,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "forged-spv:n/a",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 317,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "refund-wrong-time:blocked",
+        "finalize-early:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 318,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 319,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "finalize-early:blocked",
+        "forged-spv:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 320,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 321,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "lock-wrong-actor:n/a",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 322,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "lock-wrong-value:n/a",
+        "redeem-wrong-secret:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 323,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "duplicate-propose:blocked",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 324,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "forged-spv:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 325,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "forged-spv:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 326,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "finalize-early:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 327,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "forged-spv:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 328,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "forged-spv:n/a",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 329,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "lock-wrong-actor:n/a",
+        "finalize-early:n/a"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 330,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "cancel-late:blocked",
+        "finalize-early:blocked",
+        "A5-violated:redeem never mirrored",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 331,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "forged-spv:blocked",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 332,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "cancel-late:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 333,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "forged-spv:blocked",
+        "redeem-wrong-secret:n/a"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 334,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "resolve-no-hold:blocked",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 335,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "dispute-nonparty:blocked",
+        "redeem-wrong-secret:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 336,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "flagReorg-nonparty:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 337,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "forged-spv:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 338,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "forged-spv:n/a",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 339,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "dispute-nonparty:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 340,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "forged-spv:n/a",
+        "lock-wrong-actor:n/a",
+        "redeem-wrong-secret:n/a"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 341,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 342,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "flagBtcReorg-canonical:blocked",
+        "redeem-wrong-secret:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 343,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "finalize-early:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 344,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "flagReorg-nonparty:blocked",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 345,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 346,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 347,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "forged-spv:n/a",
+        "cancel-late:blocked",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 348,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 349,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "flagBtcReorg-canonical:blocked",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 350,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 351,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "finalize-early:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 352,
+      "intent": "DISPUTE",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "lock-wrong-actor:n/a",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:ED/B1"
+      ]
+    },
+    {
+      "run": 353,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "redeem-wrong-secret:n/a"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 354,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "cancel-late:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 355,
+      "intent": "DISPUTE",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "resolve-no-hold:blocked",
+        "finalize-early:blocked"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:ED/B1"
+      ]
+    },
+    {
+      "run": 356,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "forged-spv:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 357,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "finalize-early:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 358,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "lock-wrong-value:n/a",
+        "forged-spv:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 359,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "flagReorg-nonparty:blocked",
+        "finalize-early:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 360,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 361,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "finalize-early:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 362,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "redeem-wrong-secret:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 363,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "duplicate-propose:blocked",
+        "A5-violated:redeem never mirrored",
+        "finalize-early:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 364,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 365,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "duplicate-propose:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 366,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 367,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "forged-spv:n/a",
+        "duplicate-propose:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 368,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 369,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 370,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 371,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "cancel-late:blocked",
+        "finalize-early:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 372,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 373,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 374,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "redeem-wrong-secret:n/a"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 375,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 376,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "refund-wrong-time:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 377,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 378,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 379,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "redeem-wrong-secret:n/a"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 380,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "forged-spv:n/a"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 381,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "finalize-early:blocked",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 382,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "forged-spv:n/a",
+        "refund-wrong-time:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 383,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "redeem-wrong-secret:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 384,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "flagBtcReorg-canonical:blocked",
+        "refund-wrong-time:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 385,
+      "intent": "REORG",
+      "a5": false,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "duplicate-propose:blocked",
+        "A5-violated:redeem never mirrored",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "ER/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:ER/B1"
+      ]
+    },
+    {
+      "run": 386,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "duplicate-propose:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 387,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "flagBtcReorg-canonical:blocked",
+        "redeem-wrong-secret:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 388,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "cancel-late:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 389,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 390,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 391,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "flagBtcReorg-canonical:blocked",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 392,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "forged-spv:blocked",
+        "A5-violated:redeem never mirrored",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 393,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "cancel-late:blocked",
+        "redeem-wrong-secret:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 394,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 395,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 396,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 397,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "redeem-wrong-secret:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 398,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "redeem-wrong-secret:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 399,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "resolve-no-hold:blocked",
+        "finalize-early:n/a"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 400,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "forged-spv:n/a",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 401,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "cancel-late:blocked",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 402,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "forged-spv:blocked",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 403,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 404,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 405,
+      "intent": "REORG",
+      "a5": false,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "duplicate-propose:blocked",
+        "A5-violated:redeem never mirrored",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "ER/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:ER/B1"
+      ]
+    },
+    {
+      "run": 406,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 407,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "resolve-no-hold:blocked",
+        "finalize-early:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 408,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "forged-spv:n/a",
+        "refund-wrong-time:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 409,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 410,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 411,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "forged-spv:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 412,
+      "intent": "REORG",
+      "a5": false,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "flagReorg-nonparty:blocked",
+        "A5-violated:redeem never mirrored",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "ER/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:ER/B1"
+      ]
+    },
+    {
+      "run": 413,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 414,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "finalize-early:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 415,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 416,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "flagBtcReorg-canonical:blocked",
+        "A5-violated:redeem never mirrored",
+        "redeem-wrong-secret:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 417,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "duplicate-propose:blocked",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 418,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 419,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "cancel-late:blocked",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 420,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 421,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "duplicate-propose:blocked",
+        "A5-violated:redeem never mirrored",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 422,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 423,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "duplicate-propose:blocked",
+        "A5-violated:redeem never mirrored",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 424,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "forged-spv:n/a",
+        "resolve-no-hold:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 425,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 426,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "duplicate-propose:blocked",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 427,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "redeem-wrong-secret:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 428,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "redeem-wrong-secret:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 429,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 430,
+      "intent": "DISPUTE",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 431,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 432,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "finalize-early:blocked",
+        "cancel-late:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 433,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 434,
+      "intent": "DISPUTE",
+      "a5": false,
+      "noise": [
+        "cancel-late:blocked",
+        "cancel-late:blocked",
+        "A5-violated:redeem never mirrored",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:ED/B1"
+      ]
+    },
+    {
+      "run": 435,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 436,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "lock-wrong-value:n/a",
+        "A5-violated:redeem never mirrored",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 437,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "lock-wrong-actor:n/a",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 438,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "flagReorg-nonparty:blocked",
+        "A5-violated:redeem never mirrored",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 439,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "finalize-early:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 440,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "flagReorg-nonparty:blocked",
+        "redeem-wrong-secret:n/a"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 441,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 442,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "refund-wrong-time:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 443,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "cancel-late:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 444,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "forged-spv:blocked",
+        "refund-wrong-time:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 445,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 446,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 447,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "lock-wrong-value:n/a",
+        "forged-spv:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 448,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 449,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "resolve-no-hold:blocked",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 450,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "duplicate-propose:blocked",
+        "resolve-no-hold:blocked",
+        "A5-violated:redeem never mirrored",
+        "forged-spv:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 451,
+      "intent": "DISPUTE",
+      "a5": true,
+      "noise": [
+        "forged-spv:n/a",
+        "resolve-no-hold:blocked",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:ED/B1"
+      ]
+    },
+    {
+      "run": 452,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 453,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "cancel-late:blocked",
+        "redeem-wrong-secret:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 454,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "redeem-wrong-secret:blocked",
+        "forged-spv:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 455,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "resolve-no-hold:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 456,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "resolve-no-hold:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 457,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "finalize-early:blocked",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 458,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "resolve-no-hold:blocked",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 459,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 460,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "lock-wrong-value:n/a",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 461,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 462,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "forged-spv:n/a",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 463,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 464,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "duplicate-propose:blocked",
+        "forged-spv:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 465,
+      "intent": "REORG",
+      "a5": false,
+      "noise": [
+        "forged-spv:n/a",
+        "duplicate-propose:blocked",
+        "A5-violated:redeem never mirrored",
+        "forged-spv:n/a"
+      ],
+      "terminal": "ER/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:ER/B1"
+      ]
+    },
+    {
+      "run": 466,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "duplicate-propose:blocked",
+        "forged-spv:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 467,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "redeem-wrong-secret:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 468,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "cancel-late:blocked",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 469,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 470,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "lock-wrong-actor:n/a",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 471,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 472,
+      "intent": "DISPUTE",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "redeem-wrong-secret:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 473,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "flagBtcReorg-canonical:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 474,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 475,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "finalize-early:blocked",
+        "flagReorg-nonparty:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 476,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "resolve-no-hold:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 477,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "duplicate-propose:blocked",
+        "forged-spv:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 478,
+      "intent": "REORG",
+      "a5": false,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "flagBtcReorg-canonical:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "ER/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:ER/B1"
+      ]
+    },
+    {
+      "run": 479,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "finalize-early:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 480,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "refund-wrong-time:blocked",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 481,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "forged-spv:n/a",
+        "resolve-no-hold:blocked",
+        "refund-wrong-time:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 482,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "forged-spv:n/a",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 483,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "lock-wrong-value:n/a",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 484,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "forged-spv:n/a",
+        "flagBtcReorg-canonical:blocked",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 485,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "finalize-early:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 486,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 487,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "forged-spv:n/a",
+        "lock-wrong-actor:n/a",
+        "A5-violated:redeem never mirrored",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 488,
+      "intent": "REORG",
+      "a5": false,
+      "noise": [
+        "finalize-early:blocked",
+        "redeem-wrong-secret:blocked",
+        "A5-violated:redeem never mirrored",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 489,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 490,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "cancel-late:blocked",
+        "A5-violated:redeem never mirrored",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 491,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "duplicate-propose:blocked",
+        "refund-wrong-time:blocked",
+        "A5-violated:redeem never mirrored",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 492,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "duplicate-propose:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 493,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "duplicate-propose:blocked",
+        "refund-wrong-time:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 494,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "cancel-late:blocked",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 495,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "cancel-late:blocked",
+        "lock-wrong-actor:n/a",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 496,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "dispute-nonparty:blocked",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 497,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "lock-wrong-actor:n/a",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 498,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "duplicate-propose:blocked",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 499,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 500,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "redeem-wrong-secret:blocked",
+        "finalize-early:n/a"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 501,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "duplicate-propose:blocked",
+        "flagBtcReorg-canonical:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 502,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "redeem-wrong-secret:blocked",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 503,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "flagBtcReorg-canonical:blocked",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 504,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 505,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 506,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 507,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "lock-wrong-value:n/a",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 508,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "finalize-early:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 509,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "dispute-nonparty:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 510,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "redeem-wrong-secret:blocked",
+        "forged-spv:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 511,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "flagReorg-nonparty:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 512,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "finalize-early:blocked",
+        "finalize-early:n/a"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 513,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 514,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "resolve-no-hold:blocked",
+        "A5-violated:redeem never mirrored",
+        "forged-spv:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 515,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "forged-spv:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 516,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "refund-wrong-time:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 517,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "finalize-early:blocked",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 518,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "cancel-late:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 519,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 520,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "refund-wrong-time:blocked",
+        "finalize-early:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 521,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "dispute-nonparty:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 522,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "forged-spv:n/a",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 523,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "cancel-late:blocked",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 524,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "forged-spv:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 525,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "forged-spv:n/a",
+        "resolve-no-hold:blocked",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 526,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "duplicate-propose:blocked",
+        "forged-spv:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 527,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "cancel-late:blocked",
+        "redeem-wrong-secret:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 528,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "resolve-no-hold:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 529,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "forged-spv:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 530,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "finalize-early:blocked",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 531,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 532,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "duplicate-propose:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 533,
+      "intent": "DISPUTE",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "lock-wrong-actor:n/a",
+        "forged-spv:n/a"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:ED/B1"
+      ]
+    },
+    {
+      "run": 534,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 535,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "dispute-nonparty:blocked",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 536,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 537,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "finalize-early:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 538,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 539,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "lock-wrong-value:n/a",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 540,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 541,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 542,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "lock-wrong-actor:n/a",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 543,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "duplicate-propose:blocked",
+        "A5-violated:redeem never mirrored",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 544,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "finalize-early:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 545,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "cancel-late:blocked",
+        "A5-violated:redeem never mirrored",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 546,
+      "intent": "REORG",
+      "a5": false,
+      "noise": [
+        "duplicate-propose:blocked",
+        "forged-spv:blocked",
+        "A5-violated:redeem never mirrored",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "ER/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:ER/B1"
+      ]
+    },
+    {
+      "run": 547,
+      "intent": "REORG",
+      "a5": false,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "flagBtcReorg-canonical:blocked",
+        "A5-violated:redeem never mirrored",
+        "refund-wrong-time:n/a"
+      ],
+      "terminal": "ER/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:ER/B1"
+      ]
+    },
+    {
+      "run": 548,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "redeem-wrong-secret:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 549,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "lock-wrong-actor:n/a",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 550,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 551,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "finalize-early:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 552,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 553,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "finalize-early:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 554,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "redeem-wrong-secret:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 555,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 556,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "duplicate-propose:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 557,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "finalize-early:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 558,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 559,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "flagBtcReorg-canonical:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 560,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 561,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "lock-wrong-actor:n/a",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 562,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "refund-wrong-time:blocked",
+        "redeem-wrong-secret:n/a"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 563,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "cancel-late:blocked",
+        "refund-wrong-time:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 564,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "lock-wrong-value:n/a",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 565,
+      "intent": "REORG",
+      "a5": false,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "cancel-late:blocked",
+        "A5-violated:redeem never mirrored",
+        "finalize-early:blocked"
+      ],
+      "terminal": "ER/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:ER/B1"
+      ]
+    },
+    {
+      "run": 566,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "lock-wrong-value:n/a",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 567,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "lock-wrong-actor:n/a",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 568,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "forged-spv:n/a",
+        "cancel-late:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 569,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "finalize-early:blocked",
+        "refund-wrong-time:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 570,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 571,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "duplicate-propose:blocked",
+        "lock-wrong-actor:n/a",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 572,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 573,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 574,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "cancel-late:blocked",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 575,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 576,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "finalize-early:blocked",
+        "flagReorg-nonparty:blocked",
+        "A5-violated:redeem never mirrored",
+        "cancel-late:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 577,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "forged-spv:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 578,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 579,
+      "intent": "REORG",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "refund-wrong-time:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 580,
+      "intent": "DISPUTE",
+      "a5": true,
+      "noise": [
+        "refund-wrong-time:blocked",
+        "flagBtcReorg-canonical:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 581,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 582,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "duplicate-propose:blocked",
+        "flagReorg-nonparty:blocked",
+        "A5-violated:redeem never mirrored",
+        "redeem-wrong-secret:blocked"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 583,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "lock-wrong-value:n/a"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 584,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "forged-spv:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 585,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "finalize-early:blocked",
+        "redeem-wrong-secret:blocked",
+        "forged-spv:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 586,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "flagBtcReorg-canonical:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 587,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 588,
+      "intent": "DISPUTE",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "lock-wrong-value:n/a",
+        "redeem-wrong-secret:n/a"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:ED/B1"
+      ]
+    },
+    {
+      "run": 589,
+      "intent": "REDEEM_MIRROR",
+      "a5": false,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "duplicate-propose:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 590,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "flagReorg-nonparty:blocked",
+        "finalize-early:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 591,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "flagBtcReorg-canonical:blocked",
+        "dispute-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 592,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "dispute-nonparty:blocked",
+        "lock-wrong-value:n/a",
+        "finalize-early:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 593,
+      "intent": "REFUND",
+      "a5": false,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "duplicate-propose:blocked",
+        "A5-violated:CLTV refund never mirrored"
+      ],
+      "terminal": "E2/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:E2/B1"
+      ]
+    },
+    {
+      "run": 594,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "lock-wrong-actor:n/a",
+        "resolve-no-hold:blocked"
+      ],
+      "terminal": "E5/B0",
+      "violations": []
+    },
+    {
+      "run": 595,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "flagReorg-nonparty:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 596,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "duplicate-propose:blocked",
+        "lock-wrong-actor:n/a",
+        "lock-wrong-actor:n/a"
+      ],
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "run": 597,
+      "intent": "DISPUTE",
+      "a5": true,
+      "noise": [
+        "redeem-wrong-secret:n/a",
+        "forged-spv:blocked",
+        "finalize-early:blocked"
+      ],
+      "terminal": "ED/B1",
+      "violations": [
+        "AWAITING_EVIDENCE:ED/B1"
+      ]
+    },
+    {
+      "run": 598,
+      "intent": "REDEEM_MIRROR",
+      "a5": true,
+      "noise": [
+        "resolve-no-hold:blocked",
+        "refund-wrong-time:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    },
+    {
+      "run": 599,
+      "intent": "REFUND",
+      "a5": true,
+      "noise": [
+        "lock-wrong-value:n/a",
+        "finalize-early:blocked"
+      ],
+      "terminal": "E5/B3",
+      "violations": []
+    }
+  ]
+}

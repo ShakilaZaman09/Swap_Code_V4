@@ -1,0 +1,14 @@
+{
+  "_comment": "Fee-market snapshot used ONLY to add a secondary USD axis to fig_cost_latency. Gas and vbyte counts are the reproducible results; these four numbers are a point-in-time quote and must be restated (or refreshed) at camera-ready.",
+  "asOf": "2026-08-10",
+  "ethUsd": 1900.0,
+  "gasGwei": 0.064,
+  "btcUsd": 65000.0,
+  "satPerVb": 4.0,
+  "sources": {
+    "ethUsd": "coingecko.com/en/coins/ethereum",
+    "gasGwei": "etherscan.io/gastracker",
+    "btcUsd": "fortune.com/article/price-of-bitcoin-08-10-2026/",
+    "satPerVb": "mempool.space"
+  }
+}

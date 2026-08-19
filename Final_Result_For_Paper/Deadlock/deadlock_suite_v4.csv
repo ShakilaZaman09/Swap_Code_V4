@@ -1,0 +1,31 @@
+id,side,cause,state,stateReached,trigger,primitives,steps,rollbackGas,terminal,faultVerified,resolved,fundConserved
+D-E0.1,ETH,vf,E0/B0,ES/BS,malformed terms (zero value / zero hashlock),,0,0,ES/BS,true,true,true
+D-E0.2,ETH,vf,E0/B0,ES/BS,timelock invariant violated: $T_B\ge T_E$,,0,0,ES/BS,true,true,true
+D-E0.3,ETH,vf,E0/B0,ES/BS,margin $T_E-T_B<\Delta$ (A4 as invariant),,0,0,ES/BS,true,true,true
+D-E0.4,ETH,ab,E0/B0,E0/B0,initiator never escrows by the proposal deadline,R5,1,31990,ES/BS,true,true,true
+D-E1.1,ETH,ab,E1/B0,E1/B0,responder never funds the HTLC,R1,1,47230,E5/B0,true,true,true
+D-E1.2,ETH,ev,E1/B0,E1/B0,funding tx never confirms (evicted before burial),R1,1,47218,E5/B0,true,true,true
+D-E1.3,ETH,vf,E1/B0,E1/B0,observed lock $\ne$ agreed $v_B$; content check reverts,R1,1,47230,E5/B0,true,true,true
+D-E1.4,ETH,vf,E1/B0,E1/B0,lock carries a different hashlock $H'$; mirror reverts,R1,1,47230,E5/B0,true,true,true
+D-E1.5,ETH,st,E1/B0,E1/B0,SPV headers never anchored; proof unusable,R1,1,47230,E5/B0,true,true,true
+D-E1.6,ETH,vf,E1/B0,E1/B0,block anchored but not buried to $k$ confirmations,R1,1,47230,E5/B0,true,true,true
+D-E1.7,ETH,rg,ER[E1]/B0,ER/B0,Ethereum reorg hold opened at $E_1$,R3e,1,49448,E5/B0,true,true,true
+D-E2.1,ETH,ab,E2/B1,E2/B1,initiator never spends the redeem leaf,R1,2,123199,E5/B3,true,true,true
+D-E2.2,ETH,vf,E2/B1,E2/B1,redeem mirror carries a wrong preimage; reverts,R2,2,128100,E4/B2,true,true,true
+D-E2.3,ETH,ev,E2/B1,E2/B1,redeem tx evicted; CLTV path taken instead,R1,2,123175,E5/B3,true,true,true
+D-E2.4,ETH,st,E2/B1,E2/B1,redeem confirmed on BTC but never mirrored,R2,2,128076,E4/B2,true,true,true
+D-E2.5,ETH,bd,ED/B1,ED/B1,timelock-boundary contention near $T_B$; dispute opened,R1|R4,2,122670,E5/B3,true,true,true
+D-E2.6,ETH,rc,ED/B1,ED/B1,concurrent settle attempts; dispute arbitrates,R1|R4,2,122670,E5/B3,true,true,true
+D-E2.7,ETH,rg,ER[E2]/B1,ER/B1,Ethereum reorg hold opened at $E_2$,R1|R3e,2,127039,E5/B3,true,true,true
+D-E2.8,ETH,ab,E2/B3,E2/B3,responder took the CLTV refund; escrow still open,R1,1,45417,E5/B3,true,true,true
+D-E3.1,ETH,st,E3/B2,E3/B2,nobody calls the permissionless settlement,R2,1,47000,E4/B2,true,true,true
+D-E3.3,ETH,rg,ER[E3]/B2,ER/B2,Ethereum reorg hold opened at $E_3$,R3e,1,49229,E4/B2,true,true,true
+D-BR.1,BTC,rg,E2/BR[B1],E2/BR,block carrying the mirrored LOCK orphaned,R3b|R1,2,88248,E5/B0,true,true,true
+D-BR.2,BTC,rg,E3/BR[B2],E3/BR,block carrying the mirrored REDEEM orphaned,R3b|R2,3,168817,E4/B2,true,true,true
+D-BR.3,BTC,rg,E2/BR[B3],E2/BR,block carrying the mirrored CLTV REFUND orphaned,R3b|R1,3,163918,E5/B3,true,true,true
+D-BR.4,BTC,rg,ED/BR[B1],ED/BR,Bitcoin reorg while a dispute is open,R3b|R1,2,88485,E5/B0,true,true,true
+D-BR.5,BTC,rg,ER[E2]/BR[B1],ER/BR,Bitcoin and Ethereum holds in force together,R3b|R3e,2,90664,E5/B0,true,true,true
+D-BR.6,BTC,rg,ER[E3]/BR[B2],ER/BR,redeem orphaned under an Ethereum hold,R3b|R2,3,169320,E4/B2,true,true,true
+D-BR.7,BTC,vf,E2/B1,E2/B1,flagBtcReorg refused while the block is still canonical,R1,2,123175,E5/B3,true,true,true
+D-B1.1,BTC,ab,E2/B1,E2/B1,redeem leaf never spent; CLTV refund taken at $T_B$,R1,2,123163,E5/B3,true,true,true
+D-B1.2,BTC,vf,E2/B1,E2/B1,claim carries an invalid preimage; Bitcoin script rejects,R1,2,123187,E5/B3,true,true,true

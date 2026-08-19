@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-08-07T19:47:54.028Z",
+  "network": "chainId 31337",
+  "contract": "HtlcVanilla",
+  "purpose": "Cost floor for the ETH leg of a classic atomic swap: hashlock + timelock only, no cross-chain state mirror, no SPV, no dependability layer. NOT a dependable protocol — quoted only to size what V4 buys and what it costs.",
+  "ethAmountWei": "1000000000000000000",
+  "solc": "0.8.24",
+  "optimizer": {
+    "enabled": true,
+    "runs": 200,
+    "viaIR": true
+  },
+  "evmVersion": "cancun",
+  "correctness": {
+    "redeemPaidRecipient": true,
+    "refundPaidSender": true
+  },
+  "gas": {
+    "deploy": 380868,
+    "lock": 138152,
+    "redeem": 64410,
+    "refund": 60991
+  },
+  "paths": {
+    "completion": 202562,
+    "abort": 199143
+  }
+}

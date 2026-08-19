@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-08-03T16:08:36.677Z",
+  "solc": "0.8.24",
+  "optimizer": {
+    "enabled": true,
+    "runs": 200,
+    "viaIR": true
+  },
+  "evmVersion": "cancun",
+  "minConf": 3,
+  "deploy": {
+    "BTCMirror": 654595,
+    "SwapStateMachineV2": 3014561,
+    "SwapStateMachineBase": 903325
+  },
+  "ethGasByState": {
+    "propose": 138239,
+    "lockEth": 58618,
+    "submitHeader": 98488,
+    "mirrorBtcLock": 107250,
+    "mirrorBtcRedeem": 79146,
+    "finalizeRedeem": 47096,
+    "refund": 47084
+  },
+  "fullSwapTotal": 627325,
+  "fullSwapTotalExcludingHeaders": 430349
+}

@@ -1,0 +1,481 @@
+{
+  "summary": {
+    "generatedAt": "2026-08-05T18:57:09.543Z",
+    "contract": "SwapStateMachineV2 (V4)",
+    "minConf": 3,
+    "reorgWindow": 3600,
+    "reps": 3,
+    "fuzzRuns": 300,
+    "race": {
+      "rows": 42,
+      "classes": [
+        "rho_1",
+        "rho_2",
+        "rho_3",
+        "rho_4",
+        "rho_5",
+        "rho_6"
+      ],
+      "violations": 0,
+      "byClass": {
+        "rho_1": {
+          "runs": 6,
+          "violations": 0,
+          "terminals": [
+            "E4/B2"
+          ]
+        },
+        "rho_2": {
+          "runs": 6,
+          "violations": 0,
+          "terminals": [
+            "E4/B2"
+          ]
+        },
+        "rho_3": {
+          "runs": 6,
+          "violations": 0,
+          "terminals": [
+            "E4/B2"
+          ]
+        },
+        "rho_4": {
+          "runs": 12,
+          "violations": 0,
+          "terminals": [
+            "E4/B2",
+            "E2/B1"
+          ]
+        },
+        "rho_5": {
+          "runs": 6,
+          "violations": 0,
+          "terminals": [
+            "E3/BR",
+            "E4/B2"
+          ]
+        },
+        "rho_6": {
+          "runs": 6,
+          "violations": 0,
+          "terminals": [
+            "E4/B2"
+          ]
+        }
+      }
+    },
+    "atomicity": {
+      "runs": 300,
+      "grabBothRuns": 0,
+      "withA5": {
+        "runs": 223,
+        "grabBoth": 0
+      },
+      "withoutA5": {
+        "runs": 77,
+        "grabBoth": 0
+      },
+      "totalViolations": 0,
+      "stuckRuns": 146,
+      "terminalHistogram": {
+        "E4/B2": 99,
+        "ED/B1": 42,
+        "E5/B0": 55,
+        "E2/B1": 95,
+        "ER/B1": 9
+      }
+    }
+  },
+  "rows": [
+    {
+      "rho": "rho_1",
+      "pair": "refund | finalizeRedeem",
+      "aFirst": true,
+      "rep": 0,
+      "winner": "finalizeRedeem",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_2",
+      "pair": "finalizeRedeem | finalizeRedeem",
+      "aFirst": true,
+      "rep": 0,
+      "winner": "first",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_3",
+      "pair": "mirrorBtcRedeem | refund",
+      "aFirst": true,
+      "rep": 0,
+      "winner": "mirrorBtcRedeem",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_4",
+      "pair": "grab-both attempt, A5 honoured",
+      "aFirst": true,
+      "rep": 0,
+      "a5": true,
+      "winner": "settled to Bob",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_4",
+      "pair": "grab-both attempt, A5 VIOLATED",
+      "aFirst": true,
+      "rep": 0,
+      "a5": false,
+      "winner": "both blocked",
+      "terminal": "E2/B1",
+      "violations": []
+    },
+    {
+      "rho": "rho_5",
+      "pair": "flagBtcReorg | finalizeRedeem",
+      "aFirst": true,
+      "rep": 0,
+      "winner": "flagBtcReorg",
+      "terminal": "E3/BR",
+      "violations": []
+    },
+    {
+      "rho": "rho_6",
+      "pair": "finalizeRedeem front-run by Mallory",
+      "aFirst": true,
+      "rep": 0,
+      "winner": "Mallory's tx (payout still to Bob)",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_1",
+      "pair": "refund | finalizeRedeem",
+      "aFirst": false,
+      "rep": 0,
+      "winner": "finalizeRedeem",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_2",
+      "pair": "finalizeRedeem | finalizeRedeem",
+      "aFirst": false,
+      "rep": 0,
+      "winner": "first",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_3",
+      "pair": "mirrorBtcRedeem | refund",
+      "aFirst": false,
+      "rep": 0,
+      "winner": "mirrorBtcRedeem",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_4",
+      "pair": "grab-both attempt, A5 honoured",
+      "aFirst": false,
+      "rep": 0,
+      "a5": true,
+      "winner": "settled to Bob",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_4",
+      "pair": "grab-both attempt, A5 VIOLATED",
+      "aFirst": false,
+      "rep": 0,
+      "a5": false,
+      "winner": "both blocked",
+      "terminal": "E2/B1",
+      "violations": []
+    },
+    {
+      "rho": "rho_5",
+      "pair": "flagBtcReorg | finalizeRedeem",
+      "aFirst": false,
+      "rep": 0,
+      "winner": "flagBtcReorg",
+      "terminal": "E3/BR",
+      "violations": []
+    },
+    {
+      "rho": "rho_6",
+      "pair": "finalizeRedeem front-run by Mallory",
+      "aFirst": false,
+      "rep": 0,
+      "winner": "Mallory's tx (payout still to Bob)",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_1",
+      "pair": "refund | finalizeRedeem",
+      "aFirst": true,
+      "rep": 1,
+      "winner": "finalizeRedeem",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_2",
+      "pair": "finalizeRedeem | finalizeRedeem",
+      "aFirst": true,
+      "rep": 1,
+      "winner": "first",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_3",
+      "pair": "mirrorBtcRedeem | refund",
+      "aFirst": true,
+      "rep": 1,
+      "winner": "mirrorBtcRedeem",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_4",
+      "pair": "grab-both attempt, A5 honoured",
+      "aFirst": true,
+      "rep": 1,
+      "a5": true,
+      "winner": "settled to Bob",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_4",
+      "pair": "grab-both attempt, A5 VIOLATED",
+      "aFirst": true,
+      "rep": 1,
+      "a5": false,
+      "winner": "both blocked",
+      "terminal": "E2/B1",
+      "violations": []
+    },
+    {
+      "rho": "rho_5",
+      "pair": "flagBtcReorg | finalizeRedeem",
+      "aFirst": true,
+      "rep": 1,
+      "winner": "flagBtcReorg",
+      "terminal": "E3/BR",
+      "violations": []
+    },
+    {
+      "rho": "rho_6",
+      "pair": "finalizeRedeem front-run by Mallory",
+      "aFirst": true,
+      "rep": 1,
+      "winner": "Mallory's tx (payout still to Bob)",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_1",
+      "pair": "refund | finalizeRedeem",
+      "aFirst": false,
+      "rep": 1,
+      "winner": "finalizeRedeem",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_2",
+      "pair": "finalizeRedeem | finalizeRedeem",
+      "aFirst": false,
+      "rep": 1,
+      "winner": "first",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_3",
+      "pair": "mirrorBtcRedeem | refund",
+      "aFirst": false,
+      "rep": 1,
+      "winner": "mirrorBtcRedeem",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_4",
+      "pair": "grab-both attempt, A5 honoured",
+      "aFirst": false,
+      "rep": 1,
+      "a5": true,
+      "winner": "settled to Bob",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_4",
+      "pair": "grab-both attempt, A5 VIOLATED",
+      "aFirst": false,
+      "rep": 1,
+      "a5": false,
+      "winner": "both blocked",
+      "terminal": "E2/B1",
+      "violations": []
+    },
+    {
+      "rho": "rho_5",
+      "pair": "flagBtcReorg | finalizeRedeem",
+      "aFirst": false,
+      "rep": 1,
+      "winner": "flagBtcReorg",
+      "terminal": "E3/BR",
+      "violations": []
+    },
+    {
+      "rho": "rho_6",
+      "pair": "finalizeRedeem front-run by Mallory",
+      "aFirst": false,
+      "rep": 1,
+      "winner": "Mallory's tx (payout still to Bob)",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_1",
+      "pair": "refund | finalizeRedeem",
+      "aFirst": true,
+      "rep": 2,
+      "winner": "finalizeRedeem",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_2",
+      "pair": "finalizeRedeem | finalizeRedeem",
+      "aFirst": true,
+      "rep": 2,
+      "winner": "first",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_3",
+      "pair": "mirrorBtcRedeem | refund",
+      "aFirst": true,
+      "rep": 2,
+      "winner": "mirrorBtcRedeem",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_4",
+      "pair": "grab-both attempt, A5 honoured",
+      "aFirst": true,
+      "rep": 2,
+      "a5": true,
+      "winner": "settled to Bob",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_4",
+      "pair": "grab-both attempt, A5 VIOLATED",
+      "aFirst": true,
+      "rep": 2,
+      "a5": false,
+      "winner": "both blocked",
+      "terminal": "E2/B1",
+      "violations": []
+    },
+    {
+      "rho": "rho_5",
+      "pair": "flagBtcReorg | finalizeRedeem",
+      "aFirst": true,
+      "rep": 2,
+      "winner": "finalizeRedeem",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_6",
+      "pair": "finalizeRedeem front-run by Mallory",
+      "aFirst": true,
+      "rep": 2,
+      "winner": "Mallory's tx (payout still to Bob)",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_1",
+      "pair": "refund | finalizeRedeem",
+      "aFirst": false,
+      "rep": 2,
+      "winner": "finalizeRedeem",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_2",
+      "pair": "finalizeRedeem | finalizeRedeem",
+      "aFirst": false,
+      "rep": 2,
+      "winner": "first",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_3",
+      "pair": "mirrorBtcRedeem | refund",
+      "aFirst": false,
+      "rep": 2,
+      "winner": "mirrorBtcRedeem",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_4",
+      "pair": "grab-both attempt, A5 honoured",
+      "aFirst": false,
+      "rep": 2,
+      "a5": true,
+      "winner": "settled to Bob",
+      "terminal": "E4/B2",
+      "violations": []
+    },
+    {
+      "rho": "rho_4",
+      "pair": "grab-both attempt, A5 VIOLATED",
+      "aFirst": false,
+      "rep": 2,
+      "a5": false,
+      "winner": "both blocked",
+      "terminal": "E2/B1",
+      "violations": []
+    },
+    {
+      "rho": "rho_5",
+      "pair": "flagBtcReorg | finalizeRedeem",
+      "aFirst": false,
+      "rep": 2,
+      "winner": "flagBtcReorg",
+      "terminal": "E3/BR",
+      "violations": []
+    },
+    {
+      "rho": "rho_6",
+      "pair": "finalizeRedeem front-run by Mallory",
+      "aFirst": false,
+      "rep": 2,
+      "winner": "Mallory's tx (payout still to Bob)",
+      "terminal": "E4/B2",
+      "violations": []
+    }
+  ]
+}

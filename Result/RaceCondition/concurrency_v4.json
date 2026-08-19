@@ -1,0 +1,200 @@
+{
+  "testbed": "live Hardhat EVM + Bitcoin Core regtest; real P2WSH HTLCs; real SPV proofs buried to minConf",
+  "method": "automine OFF, whole batch into the mempool, ONE block mined containing all of it; settlement in the HI priority lane, conflicting refunds in the LO lane",
+  "blockGasLimitRef": 30000000,
+  "swapScaling": [
+    {
+      "N": 1,
+      "blocksUsed": [
+        2606
+      ],
+      "singleBlock": true,
+      "settlementsCommitted": 1,
+      "attacksBlocked": 1,
+      "gasPerSettlement": 47000,
+      "gasBurnedByBlockedAttacks": 25051,
+      "wastedGasShare": 0.3476842791911285,
+      "blockGasUsed": 72051,
+      "swapsPerMainnetBlock": 416,
+      "allFair": true,
+      "bobCreditedWei": "1000000000000000000",
+      "bobCreditedExact": true
+    },
+    {
+      "N": 2,
+      "blocksUsed": [
+        2627
+      ],
+      "singleBlock": true,
+      "settlementsCommitted": 2,
+      "attacksBlocked": 2,
+      "gasPerSettlement": 47000,
+      "gasBurnedByBlockedAttacks": 50102,
+      "wastedGasShare": 0.3476842791911285,
+      "blockGasUsed": 144102,
+      "swapsPerMainnetBlock": 416,
+      "allFair": true,
+      "bobCreditedWei": "2000000000000000000",
+      "bobCreditedExact": true
+    },
+    {
+      "N": 4,
+      "blocksUsed": [
+        2668
+      ],
+      "singleBlock": true,
+      "settlementsCommitted": 4,
+      "attacksBlocked": 4,
+      "gasPerSettlement": 47000,
+      "gasBurnedByBlockedAttacks": 100204,
+      "wastedGasShare": 0.3476842791911285,
+      "blockGasUsed": 288204,
+      "swapsPerMainnetBlock": 416,
+      "allFair": true,
+      "bobCreditedWei": "4000000000000000000",
+      "bobCreditedExact": true
+    },
+    {
+      "N": 8,
+      "blocksUsed": [
+        2749
+      ],
+      "singleBlock": true,
+      "settlementsCommitted": 8,
+      "attacksBlocked": 8,
+      "gasPerSettlement": 46993,
+      "gasBurnedByBlockedAttacks": 200348,
+      "wastedGasShare": 0.3476525626075851,
+      "blockGasUsed": 576288,
+      "swapsPerMainnetBlock": 416,
+      "allFair": true,
+      "bobCreditedWei": "8000000000000000000",
+      "bobCreditedExact": true
+    },
+    {
+      "N": 16,
+      "blocksUsed": [
+        2910
+      ],
+      "singleBlock": true,
+      "settlementsCommitted": 16,
+      "attacksBlocked": 16,
+      "gasPerSettlement": 46999,
+      "gasBurnedByBlockedAttacks": 400792,
+      "wastedGasShare": 0.3476779369309349,
+      "blockGasUsed": 1152768,
+      "swapsPerMainnetBlock": 416,
+      "allFair": true,
+      "bobCreditedWei": "16000000000000000000",
+      "bobCreditedExact": true
+    },
+    {
+      "N": 32,
+      "blocksUsed": [
+        3231
+      ],
+      "singleBlock": true,
+      "settlementsCommitted": 32,
+      "attacksBlocked": 32,
+      "gasPerSettlement": 46999,
+      "gasBurnedByBlockedAttacks": 801584,
+      "wastedGasShare": 0.3476779369309349,
+      "blockGasUsed": 2305536,
+      "swapsPerMainnetBlock": 416,
+      "allFair": true,
+      "bobCreditedWei": "32000000000000000000",
+      "bobCreditedExact": true
+    }
+  ],
+  "attackerScaling": [
+    {
+      "k": 1,
+      "blocksUsed": [
+        3242
+      ],
+      "singleBlock": true,
+      "settlementsCommitted": 1,
+      "attacksBlocked": 1,
+      "exactlyOneSettlement": true,
+      "gasPerSettlement": 47000,
+      "attackerGasBurned": 25051,
+      "attackerCostPerBlockedAttempt": 25051
+    },
+    {
+      "k": 2,
+      "blocksUsed": [
+        3253
+      ],
+      "singleBlock": true,
+      "settlementsCommitted": 1,
+      "attacksBlocked": 2,
+      "exactlyOneSettlement": true,
+      "gasPerSettlement": 47000,
+      "attackerGasBurned": 50102,
+      "attackerCostPerBlockedAttempt": 25051
+    },
+    {
+      "k": 4,
+      "blocksUsed": [
+        3264
+      ],
+      "singleBlock": true,
+      "settlementsCommitted": 1,
+      "attacksBlocked": 4,
+      "exactlyOneSettlement": true,
+      "gasPerSettlement": 47000,
+      "attackerGasBurned": 100204,
+      "attackerCostPerBlockedAttempt": 25051
+    },
+    {
+      "k": 8,
+      "blocksUsed": [
+        3275
+      ],
+      "singleBlock": true,
+      "settlementsCommitted": 1,
+      "attacksBlocked": 8,
+      "exactlyOneSettlement": true,
+      "gasPerSettlement": 46988,
+      "attackerGasBurned": 200312,
+      "attackerCostPerBlockedAttempt": 25039
+    },
+    {
+      "k": 16,
+      "blocksUsed": [
+        3286
+      ],
+      "singleBlock": true,
+      "settlementsCommitted": 1,
+      "attacksBlocked": 16,
+      "exactlyOneSettlement": true,
+      "gasPerSettlement": 47000,
+      "attackerGasBurned": 400816,
+      "attackerCostPerBlockedAttempt": 25051
+    }
+  ],
+  "summary": {
+    "swapLevels": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "attackerLevels": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "allSingleBlock": true,
+    "allSettlementsCorrect": true,
+    "exactlyOneSettlementAlways": true,
+    "gasPerSettlementSpread": {
+      "min": 46993,
+      "max": 47000
+    }
+  }
+}

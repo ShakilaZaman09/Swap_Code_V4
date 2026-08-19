@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2026-08-07T19:46:37.255Z",
+  "network": {
+    "evm": "hardhat localhost (chainId 31337)",
+    "btc": "bitcoin core regtest"
+  },
+  "contracts": {
+    "BTCMirror": "0x8013Dd64084e9c9122567563AA86981F4C20576B",
+    "SwapStateMachineV2": "0xcd34D0833406Bff8073e18AAFa3DC34EE48Df9BA",
+    "EthLockVerifier": "0x12087c013f6269A90F113F8935f51C713a09b173"
+  },
+  "params": {
+    "minConf": 3,
+    "minMargin": 3600,
+    "reorgWindow": 3600
+  },
+  "solc": "0.8.24",
+  "optimizer": {
+    "enabled": true,
+    "runs": 200,
+    "viaIR": true
+  },
+  "evmVersion": "cancun",
+  "ethAmountWei": "1000000000000000000",
+  "vBsats": 1000000,
+  "ethGasByState": {
+    "propose": 138227,
+    "lockEth": 58606,
+    "submitHeader": 98488,
+    "mirrorBtcLock": 110533,
+    "mirrorBtcRedeem": 81088,
+    "finalizeRedeem": 46988,
+    "mirrorBtcRefund": 77782,
+    "refund": 45417,
+    "refundNoBtcLock": 47230
+  },
+  "headersPerMirroredFact": 3,
+  "btcVbytesByState": {
+    "Lock (no OP_RETURN)": 153,
+    "Lock (+OP_RETURN)": 196,
+    "Redeem": 142,
+    "Refund": 133
+  },
+  "opReturnOverheadVbytes": 43,
+  "notes": {
+    "submitHeader": "gas for ONE 80-byte header. V4's mirror requires 3 of them per mirrored Bitcoin fact (canonical + buried), where v2's required one.",
+    "refund": "measured at (E2,B3), i.e. AFTER mirrorBtcRefund — V4's actual abort path.",
+    "refundNoBtcLock": "measured at b == B0, t >= T_E: the route v2's refund row used.",
+    "btcVsize": "real vsize reported by Bitcoin Core for fully signed transactions; the two Lock variants share one UTXO and one output set, so the delta is the OP_RETURN alone."
+  }
+}

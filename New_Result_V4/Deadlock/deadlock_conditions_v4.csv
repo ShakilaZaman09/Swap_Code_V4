@@ -1,0 +1,33 @@
+id,side,state,e,b,reorgPrev,bPrev,heldE,cause,trigger,recovery,steps_to_settle,escrow_outcomes,settles
+D-E0.1,ETH,E0/B0,E0,B0,-,-,0,ab,initiator never escrows,R5,1,E4|E5|ES,yes
+D-E1.1,ETH,E1/B0,E1,B0,-,-,0,ab,"responder never funds the HTLC, or its lock is never mirrored",R1|R3e,1,E4|E5,yes
+D-E1.2,ETH,E1/B0*,E1,B0,-,-,1,ab,"responder never funds the HTLC, or its lock is never mirrored",R1,1,E4|E5,yes
+D-E2.1,ETH,E2/B1,E2,B1,-,-,0,st,"initiator never spends the redeem leaf, or the redeem is never mirrored",R1|R3b|R3e|R4,2,E4|E5,yes
+D-E2.2,ETH,E2/B1*,E2,B1,-,-,1,st,"initiator never spends the redeem leaf, or the redeem is never mirrored",R1|R3b|R4,2,E4|E5,yes
+D-E2.3,ETH,E2/B3,E2,B3,-,-,0,st,"initiator never spends the redeem leaf, or the redeem is never mirrored",R1|R3b|R3e|R4,1,E4|E5,yes
+D-E2.4,ETH,E2/B3*,E2,B3,-,-,1,st,"initiator never spends the redeem leaf, or the redeem is never mirrored",R1|R3b|R4,1,E4|E5,yes
+D-BR.1,BTC,E2/BR[B1],E2,BR,-,B1,0,rg,the block carrying the mirrored Bitcoin fact was orphaned,R3b|R3e|R4,2,E4|E5,yes
+D-BR.2,BTC,E2/BR[B1]*,E2,BR,-,B1,1,rg,the block carrying the mirrored Bitcoin fact was orphaned,R3b|R4,2,E4|E5,yes
+D-BR.3,BTC,E2/BR[B3],E2,BR,-,B3,0,rg,the block carrying the mirrored Bitcoin fact was orphaned,R3b|R3e|R4,2,E4|E5,yes
+D-BR.4,BTC,E2/BR[B3]*,E2,BR,-,B3,1,rg,the block carrying the mirrored Bitcoin fact was orphaned,R3b|R4,2,E4|E5,yes
+D-E3.1,ETH,E3/B2,E3,B2,-,-,0,st,nobody calls the permissionless settlement,R2|R3b|R3e,1,E4|E5,yes
+D-E3.2,ETH,E3/B2*,E3,B2,-,-,1,st,nobody calls the permissionless settlement,R2|R3b,1,E4|E5,yes
+D-BR.5,BTC,E3/BR[B2],E3,BR,-,B2,0,rg,the block carrying the mirrored Bitcoin fact was orphaned,R3b|R3e,2,E4|E5,yes
+D-BR.6,BTC,E3/BR[B2]*,E3,BR,-,B2,1,rg,the block carrying the mirrored Bitcoin fact was orphaned,R3b,2,E4|E5,yes
+D-ED.1,ETH,ED/B0,ED,B0,-,-,0,rc,"dispute open, verdict not yet delivered",-,1,E5,yes
+D-ED.2,ETH,ED/B0*,ED,B0,-,-,1,rc,"dispute open, verdict not yet delivered",-,1,E5,yes
+D-ED.3,ETH,ED/B1,ED,B1,-,-,0,rc,"dispute open, verdict not yet delivered",R1|R3b,2,E5,yes
+D-ED.4,ETH,ED/B1*,ED,B1,-,-,1,rc,"dispute open, verdict not yet delivered",R1|R3b,2,E5,yes
+D-ED.5,ETH,ED/B3,ED,B3,-,-,0,rc,"dispute open, verdict not yet delivered",R3b,1,E5,yes
+D-ED.6,ETH,ED/B3*,ED,B3,-,-,1,rc,"dispute open, verdict not yet delivered",R3b,1,E5,yes
+D-BR.7,BTC,ED/BR[B1],ED,BR,-,B1,0,rg,the block carrying the mirrored Bitcoin fact was orphaned,R3b,2,E5,yes
+D-BR.8,BTC,ED/BR[B1]*,ED,BR,-,B1,1,rg,the block carrying the mirrored Bitcoin fact was orphaned,R3b,2,E5,yes
+D-BR.9,BTC,ED/BR[B3],ED,BR,-,B3,0,rg,the block carrying the mirrored Bitcoin fact was orphaned,R3b,2,E5,yes
+D-BR.10,BTC,ED/BR[B3]*,ED,BR,-,B3,1,rg,the block carrying the mirrored Bitcoin fact was orphaned,R3b,2,E5,yes
+D-ER.1,ETH,ER[E1]/B0*,ER,B0,E1,-,1,rg,Ethereum reorg hold in force,R1|R3e,1,E4|E5,yes
+D-ER.2,ETH,ER[E2]/B1*,ER,B1,E2,-,1,rg,Ethereum reorg hold in force,R1|R3b|R3e,2,E4|E5,yes
+D-ER.3,ETH,ER[E3]/B2*,ER,B2,E3,-,1,rg,Ethereum reorg hold in force,R2|R3b|R3e,1,E4|E5,yes
+D-ER.4,ETH,ER[E2]/B3*,ER,B3,E2,-,1,rg,Ethereum reorg hold in force,R1|R3b|R3e,1,E4|E5,yes
+D-BR.11,BTC,ER[E2]/BR[B1]*,ER,BR,E2,B1,1,rg,the block carrying the mirrored Bitcoin fact was orphaned,R3b|R3e,2,E4|E5,yes
+D-BR.12,BTC,ER[E2]/BR[B3]*,ER,BR,E2,B3,1,rg,the block carrying the mirrored Bitcoin fact was orphaned,R3b|R3e,2,E4|E5,yes
+D-BR.13,BTC,ER[E3]/BR[B2]*,ER,BR,E3,B2,1,rg,the block carrying the mirrored Bitcoin fact was orphaned,R3b|R3e,2,E4|E5,yes

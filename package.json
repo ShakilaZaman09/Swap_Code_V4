@@ -1,0 +1,27 @@
+{
+  "name": "sm-atomic-swap-v2",
+  "version": "2.0.0",
+  "description": "State-machine cross-chain atomic swap (Ethereum <-> Bitcoin), redesigned around a mirror-first lifecycle: E0 propose -> E1 lock ETH -> E3 BTC-lock mirror (SPV) -> E4 BTC-redeem mirror (SPV) -> E5 ETH redeem, with E6 timelock refund.",
+  "license": "MIT",
+  "scripts": {
+    "build": "hardhat compile",
+    "node": "hardhat node",
+    "deploy": "hardhat run scripts/deploy.ts --network localhost",
+    "swap": "hardhat run scripts/runSwap.ts --network localhost",
+    "test": "hardhat test"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@types/node": "^20.11.0",
+    "dotenv": "^16.4.5",
+    "hardhat": "^2.22.10",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "axios": "^1.7.2",
+    "bitcoinjs-lib": "^6.1.5",
+    "ecpair": "^2.1.0",
+    "tiny-secp256k1": "^2.2.3"
+  }
+}

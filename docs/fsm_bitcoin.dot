@@ -1,0 +1,16 @@
+digraph M {
+rankdir=LR; splines=true; overlap=false;
+nodesep=0.45; ranksep=0.85; labelloc="t"; fontname="Helvetica-Bold"; fontsize=14;
+label="Bitcoin automaton  M_B  (happy path + timeout refund)   event [guard] / action";
+node [fontname="Helvetica-Bold", fontsize=12, style="filled", color="#2C3E50", penwidth=1.6];
+edge [fontname="Helvetica", fontsize=9.5, color="#34495E", penwidth=1.4];
+__start [shape=point, width=0.10, color="#2C3E50"];
+__start -> "B0" [label="start", fontsize=9];
+"B0" [label="B0\nProposed", shape=ellipse, fillcolor="#EAF2FB"];
+"B1" [label="B1\nBTC Locked", shape=ellipse, fillcolor="#EAF2FB"];
+"B2" [label="B2\nBTC Redeemed", shape=doublecircle, fillcolor="#8ECFA4"];
+"B3" [label="B3\nBTC Refunded", shape=doublecircle, fillcolor="#9DC3E6"];
+"B0" -> "B1" [label="fund P2WSH HTLC + OP_RETURN  [ETH lock verified] / lock v_B under H"];
+"B1" -> "B2" [label="spend redeem-leaf  OP_IF(x)  [sha256(x)=H] / Alice claims BTC, reveals x"];
+"B1" -> "B3" [label="spend refund-leaf  OP_ELSE+CLTV  [t>=T_B] / Bob refunds BTC (timeout)"];
+}

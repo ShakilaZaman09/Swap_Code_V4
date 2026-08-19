@@ -1,0 +1,49 @@
+TLC MODEL CHECK  x  PYTHON MODEL  x  LIVE RUN   --   V4 product automaton
+==============================================================================
+
+1. TLC (independent exhaustive check of SwapV4.tla)
+   TLC reported no error                 : True
+   reachable states                      : 37
+   transitions (self-loops excluded)     : 87  (93 action-labelled)
+   final states (escrow settled)         : 7
+   states with no successor              : 0   (must be 0)
+   states that cannot reach a final      : 0   (must be 0)
+   grab-both states (E5/B2 or E4/B3)     : 0   (must be 0)
+   checked by TLC itself: TypeOK, NoGrabBoth, HoldTag, BtcHoldTag,
+   NoSettleUnderHold, HoldOnce, plus <>Settled and deadlock-freedom.
+
+2. RECOVERY BOUND (recomputed from TLC's dump, not from its console output)
+   optimistic diameter (all actions)     : 2
+   guaranteed diameter (no RestoreBtc)   : 3   <- use this one
+   worst-case states at the bound        : E2/BR[B3], E2/BR[B3]*, E3/BR[B2], E3/BR[B2]*, ED/BR[B3], ED/BR[B3]*, ER[E2]/BR[B3]*, ER[E3]/BR[B2]*
+   states stuck without RestoreBtc       : 0   (must be 0)
+   RestoreBtc returns a Bitcoin hold to its previous state only if the orphaned
+   block re-enters the canonical chain -- an environment event the protocol
+   cannot force.  A liveness bound may not assume it.
+
+3. AGREEMENT WITH THE PYTHON MODEL (docs/reachability_v4.py)
+   python states / edges                 : 37 / 87  (93 labelled)
+   states only in TLC                    : 0   (must be 0)
+   states only in the python model       : 0   (must be 0)
+   edges only in TLC                     : 0   (must be 0)
+   edges only in the python model        : 0   (must be 0)
+
+4. AGREEMENT WITH THE LIVE RUN (30 conditions, Hardhat + Bitcoin regtest)
+   conditions replayed against TLC       : 30
+   conditions whose path TLC rejects     : 0   (must be 0)
+   observed transitions absent from TLC  : 0   (must be 0)
+   observed states absent from TLC       : 0   (must be 0)
+   measured max steps to terminal        : 3   (guaranteed bound 3)
+
+5. COVERAGE  (projected to the (e,b) granularity observable on-chain)
+   TLC (e,b) states                      : 19
+   exercised by the live run             : 19/19
+       E0/B0, E1/B0, E2/B1, E2/B3, E2/BR, E3/B2, E3/BR, E4/B2, E5/B0, E5/B3, ED/B1, ED/B3, ED/BR, ER/B0, ER/B1, ER/B2, ER/B3, ER/BR, ES/BS
+   model only                            : 0
+       (none)
+
+==============================================================================
+VERDICT: PASS
+   TLC, our model and the measured run describe the same automaton; it has no
+   sink, every reachable state reaches a settled escrow, and no state lets a
+   party hold both legs.  Guaranteed recovery within 3 steps.

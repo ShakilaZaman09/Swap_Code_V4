@@ -1,0 +1,57 @@
+% Per-state deadlock -> rollback table for SwapStateMachineV2 (two-column figure*).
+% Needs: booktabs, xcolor with the [table] option.
+% Cause classes (7): ab=abandon, ev=evict, st=stall, vf=verify, rg=reorg, rc=race, bd=boundary.
+\begin{table*}[!t]
+\centering
+\caption{Per-state deadlock-to-rollback mapping for the product automaton
+$\mathcal{M}_E \otimes \mathcal{M}_B$ of \textsc{SwapStateMachineV2}. All \textbf{28} reachable
+deadlock conditions are enumerated across the seven cause classes; each admits an explicit rollback
+to a terminal in $\mathcal{T}_f=\{E_4,E_5,E_S;B_2,B_3,B_S\}$ within $\tau^{\max}=\max(T_E,T_R)$, and
+the machine-checked recovery diameter is $k{=}2$. Cause classes: \emph{ab}=abandon, \emph{ev}=evict,
+\emph{st}=stall, \emph{vf}=verify, \emph{rg}=reorg, \emph{rc}=race, \emph{bd}=boundary. Two features
+of this design shorten recovery: once the redeem is synced ($b{=}B_2$) the refund guard makes every
+$E_3$ fault settle to $E_4$ (Bob paid), and the direct \textsc{redeemWithSecret} route lets Bob claim
+in one transaction without waiting on SPV. On the Bitcoin side $R_1$ is the native CLTV refund.}
+\label{tab:deadlock-v2}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{@{}c l c l c l c@{}}
+\toprule
+\textbf{State} & \textbf{ID} & \textbf{Cause} & \textbf{Trigger / condition} &
+\textbf{$R_k$} & \textbf{Rollback path} & \textbf{$\mathcal{T}_f$}\\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Ethereum-side $\mathcal{M}_E$ (18 conditions):}}\\
+$E_0$ & D-E0.1 & vf & malformed invitation $\mathcal{I}$ & \cellcolor{gray!15}$R_5$ & $E_0\!\to\!E_S$ & $E_S$\\
+$E_0$ & D-E0.2 & vf & timelock invariant violated: $T_B\!\ge\!T_E$ & \cellcolor{gray!15}$R_5$ & $E_0\!\to\!E_S$ & $E_S$\\
+$E_0$ & D-E0.3 & vf & hashlock $H$ collides with an active swap & \cellcolor{gray!15}$R_5$ & $E_0\!\to\!E_S$ & $E_S$\\
+$E_0$ & D-E0.4 & ab & Alice abandons (no ETH lock) & \cellcolor{gray!15}$R_5$ & $E_0\!\xrightarrow{\text{deadline}}\!E_S$ & $E_S$\\
+$E_1$ & D-E1.1 & ab & Bob never locks BTC; mirror never fires & \cellcolor{red!12}$R_1$ & $E_1\!\xrightarrow{t\ge T_E}\!E_5$ & $E_5$\\
+$E_1$ & D-E1.2 & ev & Bob's BTC lock evicted from mempool & \cellcolor{red!12}$R_1$ & $E_1\!\to\!E_5$ & $E_5$\\
+$E_1$ & D-E1.3 & vf & BTC lock $\ne$ agreed $(H,v_B,T_B)$ (content-check) & \cellcolor{red!12}$R_1$ & $E_1\!\to\!E_5$ & $E_5$\\
+$E_1$ & D-E1.4 & st & SPV proof never submitted to $\mathcal{L}_E$ & \cellcolor{red!12}$R_1$ & $E_1\!\to\!E_5$ & $E_5$\\
+$E_1$ & D-E1.5 & vf & SPV proof submitted but malformed & \cellcolor{red!12}$R_1$ & $E_1\!\to\!E_5$ & $E_5$\\
+$E_1$ & D-E1.6 & rg & Ethereum reorg invalidates $E_1$ & \cellcolor{orange!15}$R_3{\to}R_1$ & $E_1\!\to\!E_R\!\to\!E_5$ & $E_5$\\
+$E_2$ & D-E2.1 & ab,st & Alice never reveals secret (sore-loser) & \cellcolor{red!12}$R_1$ & $E_2\!\to\!E_5$ & $E_5$\\
+$E_2$ & D-E2.2 & vf & Alice's claim carries a wrong preimage; reverts & \cellcolor{red!12}$R_1$ & $E_2\!\to\!E_5$ & $E_5$\\
+$E_2$ & D-E2.3 & rg & Bitcoin reorg invalidates the lock mirror & \cellcolor{orange!15}$R_3$ & $E_2\!\to\!E_R\!\to\!\{E_2,E_5\}$ & resume/$E_5$\\
+$E_2$ & D-E2.4 & rc,bd & boundary race near $T_B-\epsilon$ & \cellcolor{purple!12}$R_4$ & $E_2\!\to\!E_D\!\to\!\{E_4,E_5\}$ & $E_4$/$E_5$\\
+$E_3$ & D-E3.1 & st,ev & Bob never finalizes; claim tx evicted & \cellcolor{cyan!12}$R_2$ & $E_3\!\to\!E_4$ (permissionless) & $E_4$\\
+$E_3$ & D-E3.2 & rg & reorg eats the redeem-mirror evidence & \cellcolor{orange!15}$R_3$ & $E_3\!\to\!E_R\!\to\!E_2$ & resume\\
+$E_R$ & D-ER.1 & rg & reorg unresolved before $T_R$ & \cellcolor{red!12}$R_1$ & $E_R\!\xrightarrow{t\ge T_R}\!E_5$ & $E_5$\\
+$E_D$ & D-ED.1 & bd & verdict stalls (no admissible evidence) & \cellcolor{red!12}$R_1$ & $E_D\!\xrightarrow{t\ge T_E}\!E_5$ & $E_5$\\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Bitcoin-side $\mathcal{M}_B$ (10 conditions):}}\\
+$B_0$ & D-B0.1 & ab & Bob abandons (no $\mathsf{tx}_B$ broadcast) & \cellcolor{gray!15}--- & $B_0$ idle; ETH $R_1$ & $(E_5)$\\
+$B_0$ & D-B0.2 & vf & invalid P2WSH HTLC script $\mathcal{S}_B$ & \cellcolor{gray!15}$R_5$ & $B_0\!\to\!B_S$ & $B_S$\\
+$B_0$ & D-B0.3 & vf & Bob detects invitation mismatch & \cellcolor{gray!15}$R_5$ & $B_0\!\to\!B_S$ & $B_S$\\
+$B_1$ & D-B1.1 & ab & Alice never claims the redeem-leaf & \cellcolor{red!12}$R_1$ & $B_1\!\xrightarrow{t\ge T_B}\!B_3$ & $B_3$\\
+$B_1$ & D-B1.2 & rg & Bitcoin reorg invalidates $B_1$ & \cellcolor{orange!15}$R_3$ & $B_1\!\to\!B_R\!\to\!\{B_1,B_3\}$ & resume/$B_3$\\
+$B_1$ & D-B1.3 & ev & redeem tx evicted from mempool & \cellcolor{red!12}$R_1{+}\mathit{RBF}$ & $B_1\!\to\!B_3$ & $B_3$\\
+$B_1$ & D-B1.4 & vf & Alice's claim: invalid sig/preimage & \cellcolor{red!12}$R_1$ & $B_1\!\to\!B_3$ & $B_3$\\
+$B_2$ & D-B2.1 & ab,st & secret $x$ not relayed to $\mathcal{L}_E$ & \cellcolor{cyan!12}$R_2$ & $B_2$ stable; $E_2\!\to\!E_4$ & $(E_4,B_2)$\\
+$B_2$ & D-B2.2 & rg & reorg removes the redeem-leaf spend & \cellcolor{orange!15}$R_3$ & $B_2\!\to\!B_R\!\to\!B_1$ & resume\\
+$B_R$ & D-BR.1 & rg & reorg unresolved before $T_R$ & \cellcolor{red!12}$R_1$ & $B_R\!\xrightarrow{t\ge T_R}\!B_3$ & $B_3$\\
+\bottomrule
+\end{tabular}
+\end{table*}

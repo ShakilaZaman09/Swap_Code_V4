@@ -1,0 +1,56 @@
+{
+  "model": {
+    "states": 37,
+    "transitions": 93,
+    "finals": 7,
+    "sinks": 0,
+    "cannot_reach_final": 0,
+    "diameter_optimistic": 2,
+    "diameter_guaranteed": 3,
+    "worst_case_states": [
+      "E2/BR[B3]",
+      "E2/BR[B3]*",
+      "E3/BR[B2]",
+      "E3/BR[B2]*",
+      "ED/BR[B3]",
+      "ED/BR[B3]*",
+      "ER[E2]/BR[B3]*",
+      "ER[E3]/BR[B2]*"
+    ]
+  },
+  "run": {
+    "conditions": 30,
+    "states": 19,
+    "transitions": 19,
+    "max_steps": 3
+  },
+  "soundness": {
+    "unmodelled_transitions": [],
+    "unknown_states": []
+  },
+  "coverage": {
+    "exercised": [
+      "E0/B0",
+      "E1/B0",
+      "E2/B1",
+      "E2/B3",
+      "E2/BR",
+      "E3/B2",
+      "E3/BR",
+      "E4/B2",
+      "E5/B0",
+      "E5/B3",
+      "ED/B1",
+      "ED/B3",
+      "ED/BR",
+      "ER/B0",
+      "ER/B1",
+      "ER/B2",
+      "ER/B3",
+      "ER/BR",
+      "ES/BS"
+    ],
+    "not_exercised": []
+  },
+  "verdict": "PASS"
+}

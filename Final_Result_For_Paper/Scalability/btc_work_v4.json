@@ -1,0 +1,70 @@
+{
+ "version": "V4",
+ "what": "Bitcoin-side work per level, wallet reset to a comparable UTXO shape before each level so the number is protocol cost and not coin-selection cost",
+ "notLatency": "Regtest mines on demand; there is no block interval to measure. Confirmation latency is a network parameter and enters the projection separately as k_B*tau_B.",
+ "btc": {
+  "real": true,
+  "regtest": true,
+  "wallet": "swapwallet3",
+  "minConf": 3
+ },
+ "levels": [
+  100,
+  200,
+  300,
+  400,
+  500
+ ],
+ "rows": [
+  {
+   "swaps": 100,
+   "utxosBefore": 180,
+   "btcWorkMs": 1044,
+   "btcWorkPerSwapMs": 10.44,
+   "evmExecMs": 219,
+   "lockHeight": 2545,
+   "redeemHeight": 2546,
+   "wallMs": 2804
+  },
+  {
+   "swaps": 200,
+   "utxosBefore": 280,
+   "btcWorkMs": 2172,
+   "btcWorkPerSwapMs": 10.86,
+   "evmExecMs": 457,
+   "lockHeight": 2552,
+   "redeemHeight": 2553,
+   "wallMs": 3744
+  },
+  {
+   "swaps": 300,
+   "utxosBefore": 380,
+   "btcWorkMs": 3506,
+   "btcWorkPerSwapMs": 11.687,
+   "evmExecMs": 577,
+   "lockHeight": 2559,
+   "redeemHeight": 2560,
+   "wallMs": 5205
+  },
+  {
+   "swaps": 400,
+   "utxosBefore": 480,
+   "btcWorkMs": 4919,
+   "btcWorkPerSwapMs": 12.297,
+   "evmExecMs": 786,
+   "lockHeight": 2566,
+   "redeemHeight": 2567,
+   "wallMs": 6883
+  },
+  {
+   "swaps": 500,
+   "utxosBefore": 580,
+   "btcWorkMs": 6278,
+   "btcWorkPerSwapMs": 12.556,
+   "evmExecMs": 1020,
+   "lockHeight": 2573,
+   "redeemHeight": 2574,
+   "wallMs": 8668
+  }
+ ]
+}

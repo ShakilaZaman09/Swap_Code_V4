@@ -1,0 +1,979 @@
+{
+  "summary": {
+    "generatedAt": "2026-08-12T01:07:50.198Z",
+    "network": {
+      "evm": "hardhat localhost",
+      "btc": "bitcoin core regtest"
+    },
+    "contract": "SwapStateMachineV2 (V4)",
+    "catalogue": "docs/deadlock_conditions_v4.csv",
+    "minConf": 3,
+    "reorgWindow": 3600,
+    "conditions": 30,
+    "resolved": 30,
+    "conserved": 30,
+    "maxSteps": 3,
+    "stepBound": 8
+  },
+  "rows": [
+    {
+      "id": "D-E0.1",
+      "state": "E0/B0",
+      "cause": "ab",
+      "recovery": "R5",
+      "catalogueSteps": 1,
+      "stateReached": "E0/B0",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 1,
+      "rollbackGas": 49090,
+      "ops": [
+        "R5:cancelAtE0"
+      ],
+      "opGas": [
+        {
+          "op": "R5:cancelAtE0",
+          "gas": 49090
+        }
+      ],
+      "primitives": [
+        "R5"
+      ],
+      "terminal": "ES/BS",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-E1.1",
+      "state": "E1/B0",
+      "cause": "ab",
+      "recovery": "R1|R3e",
+      "catalogueSteps": 1,
+      "stateReached": "E1/B0",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 1,
+      "rollbackGas": 47230,
+      "ops": [
+        "R1:refund"
+      ],
+      "opGas": [
+        {
+          "op": "R1:refund",
+          "gas": 47230
+        }
+      ],
+      "primitives": [
+        "R1"
+      ],
+      "terminal": "E5/B0",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-E1.2",
+      "state": "E1/B0*",
+      "cause": "ab",
+      "recovery": "R1",
+      "catalogueSteps": 1,
+      "stateReached": "E1/B0",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 1,
+      "rollbackGas": 47230,
+      "ops": [
+        "R1:refund"
+      ],
+      "opGas": [
+        {
+          "op": "R1:refund",
+          "gas": 47230
+        }
+      ],
+      "primitives": [
+        "R1"
+      ],
+      "terminal": "E5/B0",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-E2.1",
+      "state": "E2/B1",
+      "cause": "st",
+      "recovery": "R1|R3b|R3e|R4",
+      "catalogueSteps": 2,
+      "stateReached": "E2/B1",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 2,
+      "rollbackGas": 123211,
+      "ops": [
+        "R1:mirrorBtcRefund",
+        "R1:refund"
+      ],
+      "opGas": [
+        {
+          "op": "R1:mirrorBtcRefund",
+          "gas": 77794
+        },
+        {
+          "op": "R1:refund",
+          "gas": 45417
+        }
+      ],
+      "primitives": [
+        "R1"
+      ],
+      "terminal": "E5/B3",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-E2.2",
+      "state": "E2/B1*",
+      "cause": "st",
+      "recovery": "R1|R3b|R4",
+      "catalogueSteps": 2,
+      "stateReached": "E2/B1",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 2,
+      "rollbackGas": 123199,
+      "ops": [
+        "R1:mirrorBtcRefund",
+        "R1:refund"
+      ],
+      "opGas": [
+        {
+          "op": "R1:mirrorBtcRefund",
+          "gas": 77782
+        },
+        {
+          "op": "R1:refund",
+          "gas": 45417
+        }
+      ],
+      "primitives": [
+        "R1"
+      ],
+      "terminal": "E5/B3",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-E2.3",
+      "state": "E2/B3",
+      "cause": "st",
+      "recovery": "R1|R3b|R3e|R4",
+      "catalogueSteps": 1,
+      "stateReached": "E2/B3",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 1,
+      "rollbackGas": 45417,
+      "ops": [
+        "R1:refund"
+      ],
+      "opGas": [
+        {
+          "op": "R1:refund",
+          "gas": 45417
+        }
+      ],
+      "primitives": [
+        "R1"
+      ],
+      "terminal": "E5/B3",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-E2.4",
+      "state": "E2/B3*",
+      "cause": "st",
+      "recovery": "R1|R3b|R4",
+      "catalogueSteps": 1,
+      "stateReached": "E2/B3",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 1,
+      "rollbackGas": 45417,
+      "ops": [
+        "R1:refund"
+      ],
+      "opGas": [
+        {
+          "op": "R1:refund",
+          "gas": 45417
+        }
+      ],
+      "primitives": [
+        "R1"
+      ],
+      "terminal": "E5/B3",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-BR.1",
+      "state": "E2/BR[B1]",
+      "cause": "rg",
+      "recovery": "R3b|R3e|R4",
+      "catalogueSteps": 2,
+      "stateReached": "E2/BR",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 2,
+      "rollbackGas": 88248,
+      "ops": [
+        "R3b:resolveBtcReorg",
+        "R1:refund"
+      ],
+      "opGas": [
+        {
+          "op": "R3b:resolveBtcReorg",
+          "gas": 41018
+        },
+        {
+          "op": "R1:refund",
+          "gas": 47230
+        }
+      ],
+      "primitives": [
+        "R3b",
+        "R1"
+      ],
+      "terminal": "E5/B0",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-BR.2",
+      "state": "E2/BR[B1]*",
+      "cause": "rg",
+      "recovery": "R3b|R4",
+      "catalogueSteps": 2,
+      "stateReached": "E2/BR",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 2,
+      "rollbackGas": 88248,
+      "ops": [
+        "R3b:resolveBtcReorg",
+        "R1:refund"
+      ],
+      "opGas": [
+        {
+          "op": "R3b:resolveBtcReorg",
+          "gas": 41018
+        },
+        {
+          "op": "R1:refund",
+          "gas": 47230
+        }
+      ],
+      "primitives": [
+        "R3b",
+        "R1"
+      ],
+      "terminal": "E5/B0",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-BR.3",
+      "state": "E2/BR[B3]",
+      "cause": "rg",
+      "recovery": "R3b|R3e|R4",
+      "catalogueSteps": 2,
+      "stateReached": "E2/BR",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 3,
+      "rollbackGas": 163930,
+      "ops": [
+        "R3b:resolveBtcReorg",
+        "R1:re-mirrorBtcRefund",
+        "R1:refund"
+      ],
+      "opGas": [
+        {
+          "op": "R3b:resolveBtcReorg",
+          "gas": 40731
+        },
+        {
+          "op": "R1:re-mirrorBtcRefund",
+          "gas": 77782
+        },
+        {
+          "op": "R1:refund",
+          "gas": 45417
+        }
+      ],
+      "primitives": [
+        "R3b",
+        "R1"
+      ],
+      "terminal": "E5/B3",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-BR.4",
+      "state": "E2/BR[B3]*",
+      "cause": "rg",
+      "recovery": "R3b|R4",
+      "catalogueSteps": 2,
+      "stateReached": "E2/BR",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 3,
+      "rollbackGas": 163930,
+      "ops": [
+        "R3b:resolveBtcReorg",
+        "R1:re-mirrorBtcRefund",
+        "R1:refund"
+      ],
+      "opGas": [
+        {
+          "op": "R3b:resolveBtcReorg",
+          "gas": 40731
+        },
+        {
+          "op": "R1:re-mirrorBtcRefund",
+          "gas": 77782
+        },
+        {
+          "op": "R1:refund",
+          "gas": 45417
+        }
+      ],
+      "primitives": [
+        "R3b",
+        "R1"
+      ],
+      "terminal": "E5/B3",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-E3.1",
+      "state": "E3/B2",
+      "cause": "st",
+      "recovery": "R2|R3b|R3e",
+      "catalogueSteps": 1,
+      "stateReached": "E3/B2",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 1,
+      "rollbackGas": 47000,
+      "ops": [
+        "R2:finalizeRedeem"
+      ],
+      "opGas": [
+        {
+          "op": "R2:finalizeRedeem",
+          "gas": 47000
+        }
+      ],
+      "primitives": [
+        "R2"
+      ],
+      "terminal": "E4/B2",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-E3.2",
+      "state": "E3/B2*",
+      "cause": "st",
+      "recovery": "R2|R3b",
+      "catalogueSteps": 1,
+      "stateReached": "E3/B2",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 1,
+      "rollbackGas": 47000,
+      "ops": [
+        "R2:finalizeRedeem"
+      ],
+      "opGas": [
+        {
+          "op": "R2:finalizeRedeem",
+          "gas": 47000
+        }
+      ],
+      "primitives": [
+        "R2"
+      ],
+      "terminal": "E4/B2",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-BR.5",
+      "state": "E3/BR[B2]",
+      "cause": "rg",
+      "recovery": "R3b|R3e",
+      "catalogueSteps": 2,
+      "stateReached": "E3/BR",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 3,
+      "rollbackGas": 168841,
+      "ops": [
+        "R3b:resolveBtcReorg",
+        "R3b:re-mirrorBtcRedeem",
+        "R2:finalizeRedeem"
+      ],
+      "opGas": [
+        {
+          "op": "R3b:resolveBtcReorg",
+          "gas": 40753
+        },
+        {
+          "op": "R3b:re-mirrorBtcRedeem",
+          "gas": 81088
+        },
+        {
+          "op": "R2:finalizeRedeem",
+          "gas": 47000
+        }
+      ],
+      "primitives": [
+        "R3b",
+        "R2"
+      ],
+      "terminal": "E4/B2",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-BR.6",
+      "state": "E3/BR[B2]*",
+      "cause": "rg",
+      "recovery": "R3b",
+      "catalogueSteps": 2,
+      "stateReached": "E3/BR",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 3,
+      "rollbackGas": 168853,
+      "ops": [
+        "R3b:resolveBtcReorg",
+        "R3b:re-mirrorBtcRedeem",
+        "R2:finalizeRedeem"
+      ],
+      "opGas": [
+        {
+          "op": "R3b:resolveBtcReorg",
+          "gas": 40753
+        },
+        {
+          "op": "R3b:re-mirrorBtcRedeem",
+          "gas": 81100
+        },
+        {
+          "op": "R2:finalizeRedeem",
+          "gas": 47000
+        }
+      ],
+      "primitives": [
+        "R3b",
+        "R2"
+      ],
+      "terminal": "E4/B2",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-ED.1",
+      "state": "ED/B1",
+      "cause": "rc",
+      "recovery": "R1|R3b",
+      "catalogueSteps": 2,
+      "stateReached": "ED/B1",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 2,
+      "rollbackGas": 122682,
+      "ops": [
+        "R1:mirrorBtcRefund",
+        "R4:resolveDispute"
+      ],
+      "opGas": [
+        {
+          "op": "R1:mirrorBtcRefund",
+          "gas": 77782
+        },
+        {
+          "op": "R4:resolveDispute",
+          "gas": 44900
+        }
+      ],
+      "primitives": [
+        "R1",
+        "R4"
+      ],
+      "terminal": "E5/B3",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-ED.2",
+      "state": "ED/B1*",
+      "cause": "rc",
+      "recovery": "R1|R3b",
+      "catalogueSteps": 2,
+      "stateReached": "ED/B1",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 2,
+      "rollbackGas": 122670,
+      "ops": [
+        "R1:mirrorBtcRefund",
+        "R4:resolveDispute"
+      ],
+      "opGas": [
+        {
+          "op": "R1:mirrorBtcRefund",
+          "gas": 77770
+        },
+        {
+          "op": "R4:resolveDispute",
+          "gas": 44900
+        }
+      ],
+      "primitives": [
+        "R1",
+        "R4"
+      ],
+      "terminal": "E5/B3",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-ED.3",
+      "state": "ED/B3",
+      "cause": "rc",
+      "recovery": "R1|R3b",
+      "catalogueSteps": 1,
+      "stateReached": "ED/B3",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 1,
+      "rollbackGas": 44900,
+      "ops": [
+        "R4:resolveDispute"
+      ],
+      "opGas": [
+        {
+          "op": "R4:resolveDispute",
+          "gas": 44900
+        }
+      ],
+      "primitives": [
+        "R4"
+      ],
+      "terminal": "E5/B3",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-ED.4",
+      "state": "ED/B3*",
+      "cause": "rc",
+      "recovery": "R1|R3b",
+      "catalogueSteps": 1,
+      "stateReached": "ED/B3",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 1,
+      "rollbackGas": 44900,
+      "ops": [
+        "R4:resolveDispute"
+      ],
+      "opGas": [
+        {
+          "op": "R4:resolveDispute",
+          "gas": 44900
+        }
+      ],
+      "primitives": [
+        "R4"
+      ],
+      "terminal": "E5/B3",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-BR.7",
+      "state": "ED/BR[B1]",
+      "cause": "rg",
+      "recovery": "R3b",
+      "catalogueSteps": 2,
+      "stateReached": "ED/BR",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 2,
+      "rollbackGas": 88485,
+      "ops": [
+        "R3b:resolveBtcReorg",
+        "R1:refund"
+      ],
+      "opGas": [
+        {
+          "op": "R3b:resolveBtcReorg",
+          "gas": 41255
+        },
+        {
+          "op": "R1:refund",
+          "gas": 47230
+        }
+      ],
+      "primitives": [
+        "R3b",
+        "R1"
+      ],
+      "terminal": "E5/B0",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-BR.8",
+      "state": "ED/BR[B1]*",
+      "cause": "rg",
+      "recovery": "R3b",
+      "catalogueSteps": 2,
+      "stateReached": "ED/BR",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 2,
+      "rollbackGas": 88461,
+      "ops": [
+        "R3b:resolveBtcReorg",
+        "R1:refund"
+      ],
+      "opGas": [
+        {
+          "op": "R3b:resolveBtcReorg",
+          "gas": 41243
+        },
+        {
+          "op": "R1:refund",
+          "gas": 47218
+        }
+      ],
+      "primitives": [
+        "R3b",
+        "R1"
+      ],
+      "terminal": "E5/B0",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-BR.9",
+      "state": "ED/BR[B3]",
+      "cause": "rg",
+      "recovery": "R3b",
+      "catalogueSteps": 2,
+      "stateReached": "ED/BR",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 3,
+      "rollbackGas": 163495,
+      "ops": [
+        "R3b:resolveBtcReorg",
+        "R1:re-mirrorBtcRefund",
+        "R4:resolveDispute"
+      ],
+      "opGas": [
+        {
+          "op": "R3b:resolveBtcReorg",
+          "gas": 40825
+        },
+        {
+          "op": "R1:re-mirrorBtcRefund",
+          "gas": 77770
+        },
+        {
+          "op": "R4:resolveDispute",
+          "gas": 44900
+        }
+      ],
+      "primitives": [
+        "R3b",
+        "R1",
+        "R4"
+      ],
+      "terminal": "E5/B3",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-BR.10",
+      "state": "ED/BR[B3]*",
+      "cause": "rg",
+      "recovery": "R3b",
+      "catalogueSteps": 2,
+      "stateReached": "ED/BR",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 3,
+      "rollbackGas": 163483,
+      "ops": [
+        "R3b:resolveBtcReorg",
+        "R1:re-mirrorBtcRefund",
+        "R4:resolveDispute"
+      ],
+      "opGas": [
+        {
+          "op": "R3b:resolveBtcReorg",
+          "gas": 40813
+        },
+        {
+          "op": "R1:re-mirrorBtcRefund",
+          "gas": 77782
+        },
+        {
+          "op": "R4:resolveDispute",
+          "gas": 44888
+        }
+      ],
+      "primitives": [
+        "R3b",
+        "R1",
+        "R4"
+      ],
+      "terminal": "E5/B3",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-ER.1",
+      "state": "ER[E1]/B0*",
+      "cause": "rg",
+      "recovery": "R1|R3e",
+      "catalogueSteps": 1,
+      "stateReached": "ER/B0",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 1,
+      "rollbackGas": 49460,
+      "ops": [
+        "R3e:reorgEscape"
+      ],
+      "opGas": [
+        {
+          "op": "R3e:reorgEscape",
+          "gas": 49460
+        }
+      ],
+      "primitives": [
+        "R3e"
+      ],
+      "terminal": "E5/B0",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-ER.2",
+      "state": "ER[E2]/B1*",
+      "cause": "rg",
+      "recovery": "R1|R3b|R3e",
+      "catalogueSteps": 2,
+      "stateReached": "ER/B1",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 2,
+      "rollbackGas": 127051,
+      "ops": [
+        "R1:mirrorBtcRefund",
+        "R3e:reorgEscape"
+      ],
+      "opGas": [
+        {
+          "op": "R1:mirrorBtcRefund",
+          "gas": 77782
+        },
+        {
+          "op": "R3e:reorgEscape",
+          "gas": 49269
+        }
+      ],
+      "primitives": [
+        "R1",
+        "R3e"
+      ],
+      "terminal": "E5/B3",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-ER.3",
+      "state": "ER[E3]/B2*",
+      "cause": "rg",
+      "recovery": "R2|R3b|R3e",
+      "catalogueSteps": 1,
+      "stateReached": "ER/B2",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 1,
+      "rollbackGas": 49229,
+      "ops": [
+        "R3e:reorgEscape"
+      ],
+      "opGas": [
+        {
+          "op": "R3e:reorgEscape",
+          "gas": 49229
+        }
+      ],
+      "primitives": [
+        "R3e"
+      ],
+      "terminal": "E4/B2",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-ER.4",
+      "state": "ER[E2]/B3*",
+      "cause": "rg",
+      "recovery": "R1|R3b|R3e",
+      "catalogueSteps": 1,
+      "stateReached": "ER/B3",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 1,
+      "rollbackGas": 49269,
+      "ops": [
+        "R3e:reorgEscape"
+      ],
+      "opGas": [
+        {
+          "op": "R3e:reorgEscape",
+          "gas": 49269
+        }
+      ],
+      "primitives": [
+        "R3e"
+      ],
+      "terminal": "E5/B3",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-BR.11",
+      "state": "ER[E2]/BR[B1]*",
+      "cause": "rg",
+      "recovery": "R3b|R3e",
+      "catalogueSteps": 2,
+      "stateReached": "ER/BR",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 2,
+      "rollbackGas": 90688,
+      "ops": [
+        "R3b:resolveBtcReorg",
+        "R3e:reorgEscape"
+      ],
+      "opGas": [
+        {
+          "op": "R3b:resolveBtcReorg",
+          "gas": 41228
+        },
+        {
+          "op": "R3e:reorgEscape",
+          "gas": 49460
+        }
+      ],
+      "primitives": [
+        "R3b",
+        "R3e"
+      ],
+      "terminal": "E5/B0",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-BR.12",
+      "state": "ER[E2]/BR[B3]*",
+      "cause": "rg",
+      "recovery": "R3b|R3e",
+      "catalogueSteps": 2,
+      "stateReached": "ER/BR",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 3,
+      "rollbackGas": 167827,
+      "ops": [
+        "R3b:resolveBtcReorg",
+        "R1:re-mirrorBtcRefund",
+        "R3e:reorgEscape"
+      ],
+      "opGas": [
+        {
+          "op": "R3b:resolveBtcReorg",
+          "gas": 40788
+        },
+        {
+          "op": "R1:re-mirrorBtcRefund",
+          "gas": 77782
+        },
+        {
+          "op": "R3e:reorgEscape",
+          "gas": 49257
+        }
+      ],
+      "primitives": [
+        "R3b",
+        "R1",
+        "R3e"
+      ],
+      "terminal": "E5/B3",
+      "resolved": true,
+      "fundConserved": true
+    },
+    {
+      "id": "D-BR.13",
+      "state": "ER[E3]/BR[B2]*",
+      "cause": "rg",
+      "recovery": "R3b|R3e",
+      "catalogueSteps": 2,
+      "stateReached": "ER/BR",
+      "stateMatches": true,
+      "faultVerified": true,
+      "steps": 3,
+      "rollbackGas": 169296,
+      "ops": [
+        "R3b:resolveBtcReorg",
+        "R3b:re-mirrorBtcRedeem",
+        "R2:finalizeRedeem"
+      ],
+      "opGas": [
+        {
+          "op": "R3b:resolveBtcReorg",
+          "gas": 40968
+        },
+        {
+          "op": "R3b:re-mirrorBtcRedeem",
+          "gas": 81340
+        },
+        {
+          "op": "R2:finalizeRedeem",
+          "gas": 46988
+        }
+      ],
+      "primitives": [
+        "R3b",
+        "R2"
+      ],
+      "terminal": "E4/B2",
+      "resolved": true,
+      "fundConserved": true
+    }
+  ]
+}

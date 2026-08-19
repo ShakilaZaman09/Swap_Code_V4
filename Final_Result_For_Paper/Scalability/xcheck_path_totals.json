@@ -1,0 +1,97 @@
+{
+  "generatedAt": "2026-08-07T19:22:04.933Z",
+  "purpose": "Attribute the gap between Scalability's per-state gas (real bitcoind txs) and the completion/abort path totals quoted from measureV4Gas.ts / newpaper/tab_direction_cost.tex (synthetic minimal txs). Same contract bytecode, same process, two Bitcoin-data regimes.",
+  "network": {
+    "evm": "chainId 31337",
+    "btc": "bitcoin core regtest"
+  },
+  "contract": "SwapStateMachineV2",
+  "params": {
+    "minConf": 3,
+    "minMargin": 3600,
+    "reorgWindow": 3600
+  },
+  "solc": "0.8.24",
+  "optimizer": {
+    "enabled": true,
+    "runs": 200,
+    "viaIR": true
+  },
+  "evmVersion": "cancun",
+  "correctness": {
+    "synthetic": {
+      "happy": true,
+      "abort": true
+    },
+    "real": {
+      "happy": true,
+      "abort": true
+    }
+  },
+  "syntheticGas": {
+    "propose": 138239,
+    "lockEth": 58618,
+    "submitHeader": 98476,
+    "mirrorBtcLock": 107168,
+    "mirrorBtcRedeem": 79164,
+    "finalizeRedeem": 47000,
+    "mirrorBtcRefund": 75837,
+    "refund": 45405
+  },
+  "realGas": {
+    "propose": 138239,
+    "lockEth": 58618,
+    "submitHeader": 98488,
+    "mirrorBtcLock": 112054,
+    "mirrorBtcRedeem": 81088,
+    "finalizeRedeem": 47000,
+    "mirrorBtcRefund": 77782,
+    "refund": 45417
+  },
+  "diff": {
+    "propose": 0,
+    "lockEth": 0,
+    "mirrorBtcLock": 4886,
+    "mirrorBtcRedeem": 1924,
+    "finalizeRedeem": 0,
+    "mirrorBtcRefund": 1945,
+    "refund": 12,
+    "submitHeader": 12
+  },
+  "rawTxBytes": {
+    "synthetic": {
+      "lockRawTx": 94,
+      "lockProofLen": 0,
+      "redeemRawTx": 82,
+      "redeemProofLen": 0,
+      "refundRawTx": 82,
+      "refundProofLen": 0
+    },
+    "real": {
+      "lockRawTx": 219,
+      "lockProofLen": 1,
+      "lockNumOutputs": 2,
+      "redeemRawTx": 82,
+      "redeemProofLen": 1,
+      "refundRawTx": 82,
+      "refundProofLen": 1
+    }
+  },
+  "paths": {
+    "synthetic": {
+      "completion": 430189,
+      "abort": 425267
+    },
+    "real": {
+      "completion": 436999,
+      "abort": 432110
+    },
+    "completionGap": 6810,
+    "abortGap": 6843
+  },
+  "attribution": {
+    "gapInMirrorCallsHappy": 6810,
+    "gapInNonMirrorCalls": 12,
+    "note": "propose / lockEth / finalizeRedeem / refund take no raw Bitcoin transaction, so they should agree to the gas across regimes; the whole gap should sit in mirrorBtcLock / mirrorBtcRedeem / mirrorBtcRefund, which take the raw tx as calldata, hash it and parse its outputs on-chain."
+  }
+}

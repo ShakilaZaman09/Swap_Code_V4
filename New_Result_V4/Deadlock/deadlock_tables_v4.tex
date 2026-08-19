@@ -1,0 +1,82 @@
+% ============================================================================
+%  Deadlock-condition tables — SwapStateMachineV2 (V4)
+%
+%  Standalone rendering of the two GENERATED tables, for review. In the paper,
+%  \input the two .tex files directly rather than this wrapper:
+%      deadlock_table_v4.tex        compact, main text
+%      deadlock_table_v4_full.tex   full catalogue, appendix
+%
+%  Build:  tectonic deadlock_tables_v4.tex
+% ============================================================================
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,xcolor,float,hyperref}
+\restylefloat{table}
+% the generated table carries [t] for the paper; pin it here so this review copy
+% shows each table under its own heading
+\makeatletter
+\let\origtable\table \let\endorigtable\endtable
+\renewenvironment{table}[1][]{\origtable[H]}{\endorigtable}
+\makeatother
+\hypersetup{hidelinks}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+% the paper's reachability figure lives elsewhere; give the \ref a target here
+\makeatletter
+\def\@currentlabel{1}\makeatother
+
+\title{\textbf{Deadlock Conditions}\\[2pt]
+\large SwapStateMachineV2 (V4) --- generated from the reachability model}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2em}
+
+\begin{center}
+\fbox{\parbox{0.95\linewidth}{\small
+Both tables are emitted by \texttt{deadlock\_conditions\_v4.py}, which imports the
+transition relation from \texttt{reachability\_v4.py}. The catalogue, the appendix and
+the reachability figure therefore share a single source and cannot disagree. The
+consistency identity is
+\[
+  \underbrace{39}_{\text{reachable states}} \;-\; \underbrace{7}_{\text{final states}}
+  \;=\; \underbrace{32}_{\text{deadlock conditions}}
+\]
+one condition per non-final reachable state. Every condition settles the escrow, in at
+most \textbf{2} on-chain steps.}}
+\end{center}
+
+\section*{Notation}
+
+A recovery hold is written with the state it suspends: $E_R[E_2]$ is the Ethereum hold
+entered from $E_2$, and $B_R[B_1]$ is the Bitcoin hold contesting a mirrored lock.
+Which transitions a hold preserves depends on that suspended state, so it cannot be
+elided --- a single row for $E_R$ cannot distinguish the hold that strands the escrow
+from the one that does not, which is precisely the defect the previous, hand-written
+catalogue could not express. A trailing $\ast$ marks a swap whose Ethereum hold has
+already been used, so it may not be entered again; compare \texttt{D-E1.1}
+(recovers via R1 or R3e) with \texttt{D-E1.2} (R1 only).
+
+Cause codes: \emph{abandon} a party stops acting; \emph{stall} an enabled step is not
+taken; \emph{reorg} a chain reorganisation; \emph{race} a contested boundary under
+dispute.
+
+\section*{Compact catalogue (main text)}
+
+\input{deadlock_table_v4.tex}
+
+\vspace{1em}
+Of the 32 conditions, 19 are states in which the Ethereum axis is waiting and 13 are
+states in which the mirrored Bitcoin axis is contested. $B_R$ is the largest single
+group. In the previous version it was one hand-written row describing a state no code
+path could write; it is now reachable, evidence-gated, and resolves within one window.
+
+\clearpage
+\section*{Full catalogue (appendix)}
+
+\input{deadlock_table_v4_full.tex}
+
+\end{document}

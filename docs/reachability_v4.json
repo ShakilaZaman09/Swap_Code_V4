@@ -1,0 +1,39 @@
+{
+ "states": 37,
+ "transitions": 93,
+ "finals": 7,
+ "sinks": 0,
+ "cannot_finish": 0,
+ "diameter": 2,
+ "all_states_have_incoming_edge": true,
+ "E_states": [
+  "E0",
+  "E1",
+  "E2",
+  "E3",
+  "E4",
+  "E5",
+  "ED",
+  "ER",
+  "ES"
+ ],
+ "B_states": [
+  "B0",
+  "B1",
+  "B2",
+  "B3",
+  "BR",
+  "BS"
+ ],
+ "grab_both_E5_B2": [],
+ "grab_both_E4_B3": [],
+ "final_states": [
+  "E4/B2",
+  "E4/B2*",
+  "E5/B0",
+  "E5/B0*",
+  "E5/B3",
+  "E5/B3*",
+  "ES/BS"
+ ]
+}

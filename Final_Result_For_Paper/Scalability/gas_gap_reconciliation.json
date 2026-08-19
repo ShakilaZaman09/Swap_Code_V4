@@ -1,0 +1,661 @@
+{
+  "generatedAt": "2026-08-10T14:46:38.557Z",
+  "purpose": "Exact, measured account of the difference between base_vs_full.json's single-swap completion path (435,478 gas) and concurrent_runs.json's ~467k gas/swap.",
+  "method": "Same real pipeline as benchmarkConcurrent.ts (real P2WSH HTLCs, real redeem-leaf spends, real blocks, real Merkle proofs), run at a ladder of small N so Merkle branch length walks 1..7, with every transaction's gas attributed to its phase and split into Cancun intrinsic calldata cost (21000 + 16/nonzero + 4/zero) and execution gas.",
+  "evm": {
+    "mode": "in-process",
+    "network": "hardhat",
+    "chainId": 31337
+  },
+  "btc": {
+    "real": true,
+    "regtest": true,
+    "minConf": 3,
+    "work": {
+      "p2wshFunded": 128,
+      "redeemLeafSpent": 128,
+      "blocksMined": 32,
+      "merkleProofs": 256
+    }
+  },
+  "params": {
+    "minConf": 3,
+    "minMargin": 3600,
+    "reorgWindow": 3600
+  },
+  "ladder": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "levels": [
+    {
+      "N": 1,
+      "fundRoute": "sendtoaddress",
+      "lockBlockTxCount": 2,
+      "redeemBlockTxCount": 2,
+      "lockProofLen": 1,
+      "redeemProofLen": 1,
+      "merkleSiblingsPerSwap": 2,
+      "fundTxShape": {
+        "inputs": 3,
+        "outputs": 2,
+        "strippedBytes": 219
+      },
+      "fundTxStrippedBytesMean": 219,
+      "fundTxInputsMean": 3,
+      "redeemTxStrippedBytes": 82,
+      "gasByPhase": {
+        "propose": {
+          "n": 1,
+          "mean": 138239,
+          "min": 138239,
+          "max": 138239,
+          "calldataBytes": 260,
+          "intrinsicGas": 23528,
+          "executionGas": 114711
+        },
+        "lockEth": {
+          "n": 1,
+          "mean": 58618,
+          "min": 58618,
+          "max": 58618,
+          "calldataBytes": 36,
+          "intrinsicGas": 21576,
+          "executionGas": 37042
+        },
+        "submitHeader": {
+          "n": 4,
+          "mean": 102769,
+          "min": 98488,
+          "max": 115588,
+          "calldataBytes": 196,
+          "intrinsicGas": 22762,
+          "executionGas": 80007
+        },
+        "mirrorBtcLock": {
+          "n": 1,
+          "mean": 117697,
+          "min": 117697,
+          "max": 117697,
+          "calldataBytes": 676,
+          "intrinsicGas": 28372,
+          "executionGas": 89325
+        },
+        "mirrorBtcRedeem": {
+          "n": 1,
+          "mean": 81112,
+          "min": 81112,
+          "max": 81112,
+          "calldataBytes": 388,
+          "intrinsicGas": 24988,
+          "executionGas": 56124
+        },
+        "finalizeRedeem": {
+          "n": 1,
+          "mean": 47000,
+          "min": 47000,
+          "max": 47000,
+          "calldataBytes": 36,
+          "intrinsicGas": 21576,
+          "executionGas": 25424
+        }
+      },
+      "headerTxCount": 4,
+      "headerGasTotal": 411076,
+      "perSwapGas_fiveTxOnly": 442666,
+      "perSwapGas_withAmortisedHeaders": 853742,
+      "totalGas": 853742
+    },
+    {
+      "N": 1,
+      "fundRoute": "fundraw",
+      "lockBlockTxCount": 2,
+      "redeemBlockTxCount": 2,
+      "lockProofLen": 1,
+      "redeemProofLen": 1,
+      "merkleSiblingsPerSwap": 2,
+      "fundTxShape": {
+        "inputs": 3,
+        "outputs": 2,
+        "strippedBytes": 219
+      },
+      "fundTxStrippedBytesMean": 219,
+      "fundTxInputsMean": 3,
+      "redeemTxStrippedBytes": 82,
+      "gasByPhase": {
+        "propose": {
+          "n": 1,
+          "mean": 138239,
+          "min": 138239,
+          "max": 138239,
+          "calldataBytes": 260,
+          "intrinsicGas": 23528,
+          "executionGas": 114711
+        },
+        "lockEth": {
+          "n": 1,
+          "mean": 58618,
+          "min": 58618,
+          "max": 58618,
+          "calldataBytes": 36,
+          "intrinsicGas": 21576,
+          "executionGas": 37042
+        },
+        "submitHeader": {
+          "n": 4,
+          "mean": 102766,
+          "min": 98476,
+          "max": 115600,
+          "calldataBytes": 196,
+          "intrinsicGas": 22759,
+          "executionGas": 80007
+        },
+        "mirrorBtcLock": {
+          "n": 1,
+          "mean": 112090,
+          "min": 112090,
+          "max": 112090,
+          "calldataBytes": 676,
+          "intrinsicGas": 28324,
+          "executionGas": 83766
+        },
+        "mirrorBtcRedeem": {
+          "n": 1,
+          "mean": 81100,
+          "min": 81100,
+          "max": 81100,
+          "calldataBytes": 388,
+          "intrinsicGas": 24976,
+          "executionGas": 56124
+        },
+        "finalizeRedeem": {
+          "n": 1,
+          "mean": 47000,
+          "min": 47000,
+          "max": 47000,
+          "calldataBytes": 36,
+          "intrinsicGas": 21576,
+          "executionGas": 25424
+        }
+      },
+      "headerTxCount": 4,
+      "headerGasTotal": 411064,
+      "perSwapGas_fiveTxOnly": 437047,
+      "perSwapGas_withAmortisedHeaders": 848111,
+      "totalGas": 848111
+    },
+    {
+      "N": 2,
+      "fundRoute": "fundraw",
+      "lockBlockTxCount": 3,
+      "redeemBlockTxCount": 3,
+      "lockProofLen": 2,
+      "redeemProofLen": 2,
+      "merkleSiblingsPerSwap": 4,
+      "fundTxShape": {
+        "inputs": 3,
+        "outputs": 2,
+        "strippedBytes": 219
+      },
+      "fundTxStrippedBytesMean": 219,
+      "fundTxInputsMean": 3,
+      "redeemTxStrippedBytes": 82,
+      "gasByPhase": {
+        "propose": {
+          "n": 2,
+          "mean": 138233,
+          "min": 138227,
+          "max": 138239,
+          "calldataBytes": 260,
+          "intrinsicGas": 23522,
+          "executionGas": 114711
+        },
+        "lockEth": {
+          "n": 2,
+          "mean": 58612,
+          "min": 58606,
+          "max": 58618,
+          "calldataBytes": 36,
+          "intrinsicGas": 21570,
+          "executionGas": 37042
+        },
+        "submitHeader": {
+          "n": 4,
+          "mean": 102754,
+          "min": 98464,
+          "max": 115576,
+          "calldataBytes": 196,
+          "intrinsicGas": 22747,
+          "executionGas": 80007
+        },
+        "mirrorBtcLock": {
+          "n": 2,
+          "mean": 119579,
+          "min": 119573,
+          "max": 119585,
+          "calldataBytes": 708,
+          "intrinsicGas": 28854,
+          "executionGas": 90725
+        },
+        "mirrorBtcRedeem": {
+          "n": 2,
+          "mean": 83012,
+          "min": 83000,
+          "max": 83024,
+          "calldataBytes": 420,
+          "intrinsicGas": 25488,
+          "executionGas": 57524
+        },
+        "finalizeRedeem": {
+          "n": 2,
+          "mean": 46994,
+          "min": 46988,
+          "max": 47000,
+          "calldataBytes": 36,
+          "intrinsicGas": 21570,
+          "executionGas": 25424
+        }
+      },
+      "headerTxCount": 4,
+      "headerGasTotal": 411016,
+      "perSwapGas_fiveTxOnly": 446430,
+      "perSwapGas_withAmortisedHeaders": 651938,
+      "totalGas": 1303876
+    },
+    {
+      "N": 4,
+      "fundRoute": "fundraw",
+      "lockBlockTxCount": 5,
+      "redeemBlockTxCount": 5,
+      "lockProofLen": 3,
+      "redeemProofLen": 3,
+      "merkleSiblingsPerSwap": 6,
+      "fundTxShape": {
+        "inputs": 4,
+        "outputs": 2,
+        "strippedBytes": 260
+      },
+      "fundTxStrippedBytesMean": 229.25,
+      "fundTxInputsMean": 3.25,
+      "redeemTxStrippedBytes": 82,
+      "gasByPhase": {
+        "propose": {
+          "n": 4,
+          "mean": 138239,
+          "min": 138239,
+          "max": 138239,
+          "calldataBytes": 260,
+          "intrinsicGas": 23528,
+          "executionGas": 114711
+        },
+        "lockEth": {
+          "n": 4,
+          "mean": 58618,
+          "min": 58618,
+          "max": 58618,
+          "calldataBytes": 36,
+          "intrinsicGas": 21576,
+          "executionGas": 37042
+        },
+        "submitHeader": {
+          "n": 4,
+          "mean": 102763,
+          "min": 98476,
+          "max": 115600,
+          "calldataBytes": 196,
+          "intrinsicGas": 22756,
+          "executionGas": 80007
+        },
+        "mirrorBtcLock": {
+          "n": 4,
+          "mean": 120367.75,
+          "min": 115891,
+          "max": 122623,
+          "calldataBytes": 756,
+          "intrinsicGas": 29523,
+          "executionGas": 90844.75
+        },
+        "mirrorBtcRedeem": {
+          "n": 4,
+          "mean": 84909.25,
+          "min": 84886,
+          "max": 84925,
+          "calldataBytes": 452,
+          "intrinsicGas": 25988,
+          "executionGas": 58921.25
+        },
+        "finalizeRedeem": {
+          "n": 4,
+          "mean": 47000,
+          "min": 47000,
+          "max": 47000,
+          "calldataBytes": 36,
+          "intrinsicGas": 21576,
+          "executionGas": 25424
+        }
+      },
+      "headerTxCount": 4,
+      "headerGasTotal": 411052,
+      "perSwapGas_fiveTxOnly": 449134,
+      "perSwapGas_withAmortisedHeaders": 551897,
+      "totalGas": 2207588
+    },
+    {
+      "N": 8,
+      "fundRoute": "fundraw",
+      "lockBlockTxCount": 9,
+      "redeemBlockTxCount": 9,
+      "lockProofLen": 4,
+      "redeemProofLen": 4,
+      "merkleSiblingsPerSwap": 8,
+      "fundTxShape": {
+        "inputs": 3,
+        "outputs": 2,
+        "strippedBytes": 219
+      },
+      "fundTxStrippedBytesMean": 188.25,
+      "fundTxInputsMean": 2.25,
+      "redeemTxStrippedBytes": 82,
+      "gasByPhase": {
+        "propose": {
+          "n": 8,
+          "mean": 138234.5,
+          "min": 138227,
+          "max": 138239,
+          "calldataBytes": 260,
+          "intrinsicGas": 23523.5,
+          "executionGas": 114711
+        },
+        "lockEth": {
+          "n": 8,
+          "mean": 58616.5,
+          "min": 58606,
+          "max": 58618,
+          "calldataBytes": 36,
+          "intrinsicGas": 21574.5,
+          "executionGas": 37042
+        },
+        "submitHeader": {
+          "n": 4,
+          "mean": 102763,
+          "min": 98476,
+          "max": 115588,
+          "calldataBytes": 196,
+          "intrinsicGas": 22756,
+          "executionGas": 80007
+        },
+        "mirrorBtcLock": {
+          "n": 8,
+          "mean": 119842.625,
+          "min": 116794,
+          "max": 123398,
+          "calldataBytes": 748,
+          "intrinsicGas": 29431,
+          "executionGas": 90411.625
+        },
+        "mirrorBtcRedeem": {
+          "n": 8,
+          "mean": 86823.125,
+          "min": 86795,
+          "max": 86849,
+          "calldataBytes": 484,
+          "intrinsicGas": 26507.5,
+          "executionGas": 60315.625
+        },
+        "finalizeRedeem": {
+          "n": 8,
+          "mean": 46998.5,
+          "min": 46988,
+          "max": 47000,
+          "calldataBytes": 36,
+          "intrinsicGas": 21574.5,
+          "executionGas": 25424
+        }
+      },
+      "headerTxCount": 4,
+      "headerGasTotal": 411052,
+      "perSwapGas_fiveTxOnly": 450515.25,
+      "perSwapGas_withAmortisedHeaders": 501896.75,
+      "totalGas": 4015174
+    },
+    {
+      "N": 16,
+      "fundRoute": "fundraw",
+      "lockBlockTxCount": 17,
+      "redeemBlockTxCount": 17,
+      "lockProofLen": 5,
+      "redeemProofLen": 5,
+      "merkleSiblingsPerSwap": 10,
+      "fundTxShape": {
+        "inputs": 3,
+        "outputs": 2,
+        "strippedBytes": 219
+      },
+      "fundTxStrippedBytesMean": 188.25,
+      "fundTxInputsMean": 2.25,
+      "redeemTxStrippedBytes": 82,
+      "gasByPhase": {
+        "propose": {
+          "n": 16,
+          "mean": 138233.75,
+          "min": 138215,
+          "max": 138239,
+          "calldataBytes": 260,
+          "intrinsicGas": 23522.75,
+          "executionGas": 114711
+        },
+        "lockEth": {
+          "n": 16,
+          "mean": 58616.5,
+          "min": 58606,
+          "max": 58618,
+          "calldataBytes": 36,
+          "intrinsicGas": 21574.5,
+          "executionGas": 37042
+        },
+        "submitHeader": {
+          "n": 4,
+          "mean": 102766,
+          "min": 98476,
+          "max": 115600,
+          "calldataBytes": 196,
+          "intrinsicGas": 22759,
+          "executionGas": 80007
+        },
+        "mirrorBtcLock": {
+          "n": 16,
+          "mean": 122086,
+          "min": 118695,
+          "max": 125275,
+          "calldataBytes": 780,
+          "intrinsicGas": 29932.5,
+          "executionGas": 92153.5
+        },
+        "mirrorBtcRedeem": {
+          "n": 16,
+          "mean": 88722.0625,
+          "min": 88693,
+          "max": 88750,
+          "calldataBytes": 516,
+          "intrinsicGas": 27012,
+          "executionGas": 61710.0625
+        },
+        "finalizeRedeem": {
+          "n": 16,
+          "mean": 46998.5,
+          "min": 46988,
+          "max": 47000,
+          "calldataBytes": 36,
+          "intrinsicGas": 21574.5,
+          "executionGas": 25424
+        }
+      },
+      "headerTxCount": 4,
+      "headerGasTotal": 411064,
+      "perSwapGas_fiveTxOnly": 454656.8125,
+      "perSwapGas_withAmortisedHeaders": 480348.3125,
+      "totalGas": 7685573
+    },
+    {
+      "N": 32,
+      "fundRoute": "fundraw",
+      "lockBlockTxCount": 33,
+      "redeemBlockTxCount": 33,
+      "lockProofLen": 6,
+      "redeemProofLen": 6,
+      "merkleSiblingsPerSwap": 12,
+      "fundTxShape": {
+        "inputs": 2,
+        "outputs": 2,
+        "strippedBytes": 178
+      },
+      "fundTxStrippedBytesMean": 186.96875,
+      "fundTxInputsMean": 2.21875,
+      "redeemTxStrippedBytes": 82,
+      "gasByPhase": {
+        "propose": {
+          "n": 32,
+          "mean": 138236.375,
+          "min": 138215,
+          "max": 138239,
+          "calldataBytes": 260,
+          "intrinsicGas": 23525.375,
+          "executionGas": 114711
+        },
+        "lockEth": {
+          "n": 32,
+          "mean": 58616.125,
+          "min": 58594,
+          "max": 58618,
+          "calldataBytes": 36,
+          "intrinsicGas": 21574.125,
+          "executionGas": 37042
+        },
+        "submitHeader": {
+          "n": 4,
+          "mean": 102769,
+          "min": 98488,
+          "max": 115600,
+          "calldataBytes": 196,
+          "intrinsicGas": 22762,
+          "executionGas": 80007
+        },
+        "mirrorBtcLock": {
+          "n": 32,
+          "mean": 124158.25,
+          "min": 120587,
+          "max": 127224,
+          "calldataBytes": 811,
+          "intrinsicGas": 30450.625,
+          "executionGas": 93707.625
+        },
+        "mirrorBtcRedeem": {
+          "n": 32,
+          "mean": 90631.40625,
+          "min": 90585,
+          "max": 90675,
+          "calldataBytes": 548,
+          "intrinsicGas": 27527.375,
+          "executionGas": 63104.03125
+        },
+        "finalizeRedeem": {
+          "n": 32,
+          "mean": 46998.125,
+          "min": 46976,
+          "max": 47000,
+          "calldataBytes": 36,
+          "intrinsicGas": 21574.125,
+          "executionGas": 25424
+        }
+      },
+      "headerTxCount": 4,
+      "headerGasTotal": 411076,
+      "perSwapGas_fiveTxOnly": 458640.28125,
+      "perSwapGas_withAmortisedHeaders": 471486.40625,
+      "totalGas": 15087565
+    },
+    {
+      "N": 64,
+      "fundRoute": "fundraw",
+      "lockBlockTxCount": 65,
+      "redeemBlockTxCount": 65,
+      "lockProofLen": 7,
+      "redeemProofLen": 7,
+      "merkleSiblingsPerSwap": 14,
+      "fundTxShape": {
+        "inputs": 2,
+        "outputs": 2,
+        "strippedBytes": 178
+      },
+      "fundTxStrippedBytesMean": 181.203125,
+      "fundTxInputsMean": 2.078125,
+      "redeemTxStrippedBytes": 82,
+      "gasByPhase": {
+        "propose": {
+          "n": 64,
+          "mean": 138235.625,
+          "min": 138203,
+          "max": 138239,
+          "calldataBytes": 260,
+          "intrinsicGas": 23524.625,
+          "executionGas": 114711
+        },
+        "lockEth": {
+          "n": 64,
+          "mean": 58616.6875,
+          "min": 58606,
+          "max": 58618,
+          "calldataBytes": 36,
+          "intrinsicGas": 21574.6875,
+          "executionGas": 37042
+        },
+        "submitHeader": {
+          "n": 4,
+          "mean": 102769,
+          "min": 98488,
+          "max": 115600,
+          "calldataBytes": 196,
+          "intrinsicGas": 22762,
+          "executionGas": 80007
+        },
+        "mirrorBtcLock": {
+          "n": 64,
+          "mean": 125833.40625,
+          "min": 122491,
+          "max": 128167,
+          "calldataBytes": 838.5,
+          "intrinsicGas": 30879.9375,
+          "executionGas": 94953.46875
+        },
+        "mirrorBtcRedeem": {
+          "n": 64,
+          "mean": 92540.515625,
+          "min": 92489,
+          "max": 92576,
+          "calldataBytes": 580,
+          "intrinsicGas": 28042.75,
+          "executionGas": 64497.765625
+        },
+        "finalizeRedeem": {
+          "n": 64,
+          "mean": 46998.6875,
+          "min": 46988,
+          "max": 47000,
+          "calldataBytes": 36,
+          "intrinsicGas": 21574.6875,
+          "executionGas": 25424
+        }
+      },
+      "headerTxCount": 4,
+      "headerGasTotal": 411076,
+      "perSwapGas_fiveTxOnly": 462224.921875,
+      "perSwapGas_withAmortisedHeaders": 468647.984375,
+      "totalGas": 29993471
+    }
+  ]
+}

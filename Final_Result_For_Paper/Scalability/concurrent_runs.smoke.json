@@ -1,0 +1,59 @@
+{
+  "pool": 64,
+  "counts": [
+    50
+  ],
+  "route": "redeem-mirror",
+  "runs": [
+    [
+      {
+        "swaps": 50,
+        "execMs": 104,
+        "execSec": 0.104,
+        "execPerSwapMs": 2.08,
+        "throughputSwapsPerSec": 480.8,
+        "totalGas": 23266342,
+        "gasPerSwap": 465327,
+        "evmTxs": 254,
+        "headerTxs": 4,
+        "btcPrepMs": 9091,
+        "lockHeight": 78382,
+        "redeemHeight": 78383,
+        "phaseMs": {
+          "proposeSubmit": 16,
+          "proposeMine": 4,
+          "lockEthSubmit": 7,
+          "lockEthMine": 4,
+          "lockHeaders": 1,
+          "mirrorLockSubmit": 15,
+          "mirrorLockMine": 19,
+          "redeemHeaders": 1,
+          "mirrorRedeemSubmit": 12,
+          "mirrorRedeemMine": 13,
+          "finalizeSubmit": 6,
+          "finalizeMine": 6
+        }
+      }
+    ]
+  ],
+  "version": "V4",
+  "evm": {
+    "mode": "in-process",
+    "network": "hardhat",
+    "chainId": 31337,
+    "autominedOff": true,
+    "gasLimitPinned": null
+  },
+  "btc": {
+    "real": true,
+    "regtest": true,
+    "minConf": 3,
+    "work": {
+      "p2wshFunded": 50,
+      "redeemLeafSpent": 50,
+      "blocksMined": 4,
+      "merkleProofs": 100
+    }
+  },
+  "timedWindow": "EVM only: propose, lockEth, submitHeader x(minConf+1), mirrorBtcLock, mirrorBtcRedeem, finalizeRedeem, plus the evm_mine calls that mine them. ALL Bitcoin funding, spending, mining, burial and Merkle-proof construction is outside the timed window, as is contract deployment and receipt collection. No Bitcoin confirmation latency is included."
+}

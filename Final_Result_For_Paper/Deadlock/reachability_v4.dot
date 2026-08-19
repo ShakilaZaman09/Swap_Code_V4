@@ -1,0 +1,47 @@
+digraph R {
+rankdir=LR; splines=true; overlap=false;
+nodesep=0.30; ranksep=0.75; margin=0;
+fontname="Helvetica-Bold"; fontsize=11;
+node [fontname="Helvetica-Bold", fontsize=10, style="filled", penwidth=1.6, color="#2C3E50", shape=box, margin="0.08,0.05"];
+edge [fontname="Helvetica-Bold", fontsize=8, arrowsize=0.75, penwidth=1.5];
+"ES/BS" [label="ES/BS\n(3 cond.)", shape=doublecircle, style="filled", fillcolor="#CFD6D8"];
+"E0/B0" [label="E0/B0\n(1 cond.)", shape=box, style="filled,rounded", fillcolor="#EAF2FB"];
+"E1/B0" [label="E1/B0\n(6 cond.)", shape=box, style="filled,rounded", fillcolor="#EAF2FB"];
+"E5/B0" [label="E5/B0", shape=doublecircle, style="filled", fillcolor="#9DC3E6"];
+"ER/B0" [label="ER/B0\n(1 cond.)", shape=box, style="filled,rounded", fillcolor="#FCE3C0"];
+"E2/B1" [label="E2/B1\n(7 cond.)", shape=box, style="filled,rounded", fillcolor="#EAF2FB"];
+"E2/B3" [label="E2/B3\n(1 cond.)", shape=box, style="filled,rounded", fillcolor="#EAF2FB"];
+"E5/B3" [label="E5/B3", shape=doublecircle, style="filled", fillcolor="#9DC3E6"];
+"E3/B2" [label="E3/B2\n(1 cond.)", shape=box, style="filled,rounded", fillcolor="#EAF2FB"];
+"E4/B2" [label="E4/B2", shape=doublecircle, style="filled", fillcolor="#8ECFA4"];
+"ED/B1" [label="ED/B1\n(2 cond.)", shape=box, style="filled,rounded", fillcolor="#EAF2FB"];
+"ED/B3" [label="ED/B3", shape=box, style="filled,rounded", fillcolor="#EAF2FB"];
+"ER/B1" [label="ER/B1\n(1 cond.)", shape=box, style="filled,rounded", fillcolor="#FCE3C0"];
+"ER/B3" [label="ER/B3", shape=box, style="filled,rounded", fillcolor="#FCE3C0"];
+"ER/B2" [label="ER/B2\n(1 cond.)", shape=box, style="filled,rounded", fillcolor="#FCE3C0"];
+"E2/BR" [label="E2/BR\n(2 cond.)", shape=box, style="filled,rounded", fillcolor="#FCE3C0"];
+"E3/BR" [label="E3/BR\n(1 cond.)", shape=box, style="filled,rounded", fillcolor="#FCE3C0"];
+"ED/BR" [label="ED/BR\n(1 cond.)", shape=box, style="filled,rounded", fillcolor="#FCE3C0"];
+"ER/BR" [label="ER/BR\n(2 cond.)", shape=box, style="filled,rounded", fillcolor="#FCE3C0"];
+"E0/B0" -> "ES/BS" [label="R5", color="#E67E22", fontcolor="#E67E22"];
+"E1/B0" -> "E5/B0" [label="R1", color="#1B5FA6", fontcolor="#1B5FA6"];
+"ER/B0" -> "E5/B0" [label="R3e", color="#E1A730", fontcolor="#E1A730"];
+"E2/B1" -> "E2/B3" [label="R1", color="#1B5FA6", fontcolor="#1B5FA6"];
+"E2/B3" -> "E5/B3" [label="R1", color="#1B5FA6", fontcolor="#1B5FA6"];
+"E2/B1" -> "E3/B2" [label="R2", color="#1E8449", fontcolor="#1E8449"];
+"E3/B2" -> "E4/B2" [label="R2", color="#1E8449", fontcolor="#1E8449"];
+"ED/B1" -> "ED/B3" [label="R1", color="#1B5FA6", fontcolor="#1B5FA6"];
+"ED/B3" -> "E5/B3" [label="R4", color="#7D3C98", fontcolor="#7D3C98"];
+"ER/B1" -> "ER/B3" [label="R1", color="#1B5FA6", fontcolor="#1B5FA6"];
+"ER/B3" -> "E5/B3" [label="R3e", color="#E1A730", fontcolor="#E1A730"];
+"ER/B2" -> "E4/B2" [label="R3e", color="#E1A730", fontcolor="#E1A730"];
+"E2/BR" -> "E1/B0" [label="R3b", color="#C0392B", fontcolor="#C0392B"];
+"E3/BR" -> "E2/B1" [label="R3b", color="#C0392B", fontcolor="#C0392B"];
+"E2/BR" -> "E2/B1" [label="R3b", color="#C0392B", fontcolor="#C0392B"];
+"ED/BR" -> "E1/B0" [label="R3b", color="#C0392B", fontcolor="#C0392B"];
+"ER/BR" -> "ER/B0" [label="R3b", color="#C0392B", fontcolor="#C0392B"];
+"ER/BR" -> "ER/B1" [label="R3b", color="#C0392B", fontcolor="#C0392B"];
+"ER/B1" -> "E3/B2" [label="R2", color="#1E8449", fontcolor="#1E8449"];
+subgraph cluster_key { label="every observed state reaches a terminal"; fontsize=9; style="rounded"; color="#AAAAAA"; margin=6;
+k [shape=plaintext, style="", label="19 states, 19 transitions, diameter 3, sinks 0"]; }
+}
